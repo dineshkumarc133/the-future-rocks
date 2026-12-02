@@ -1,0 +1,106 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['674fbc3fe6a7006a67c511c6'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['674fbc3fe6a7006a67c511c6'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1733278784r3kkJ';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+<style data-foxify-editor="foxify-custom-fonts">
+  @font-face {
+    font-family: BrownProTT-Bold-17071127825LR9n;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Bold.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: BrownProTT-Regular-1707112782cX7wj;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Regular.ttf?v=1707112779');
+  }
+  </style>
+{{ 'foxify-1733278784r3kkJ.css' | asset_url | stylesheet_tag }}
+<div id="f-image-cards-1733278773Jy40m" class="f:sections f:image-cards f-image-cards-1733278773Jy40m"><div class="f:container-full"><div class="f:image-cards__wrapper f:image-cards__layout-3 " style="--f-grid-gap:8px;--f-grid-gap-mobile:8px;--swiper-column-width:66vw"><div id="f-image-card-block-1733278773BYcXx" class="f:blocks f:image-card-block f-image-card-block-1733278773BYcXx f-hover-scale-up">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper f:image-card--mobile-stack" style="--f-aspect-ratio:1.4992636229749632;--f-aspect-ratio-mobile:1"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image f:hidden md:f:block"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1.4992636229749632"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1.webp?v=1736146023 4072w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only_1_900x.webp?v=1736146023" sizes="100vw" alt="Model_-_Ring_Extension_Groupshot_the_ring_727_-_Shopify_Max_model_shot_only (1).webp" loading="lazy" width="4072" height="2716"/></f-image></div><div class="f:image-card__bg f:bg-image f:image-card__image--mobile md:f:hidden"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000.jpg?v=1731904757 2000w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Ring_Extension_Groupshot_the_ring_727_-_2000_x_2000_900x.jpg?v=1731904757" sizes="100vw" alt="Model - Ring Extension Groupshot & the ring_727 - 2000 x 2000.jpg" loading="lazy" width="2000" height="2000"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--left-top f:flex f:inset-full"><div class="f:image-card__content"><h3 id="f-heading-1733278773YCBfc" class="f:blocks f:heading f-heading-1733278773YCBfc f:content-block f:gs-heading-2"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-heading-1733278773YCBfc-text_html' | t }}</span></h3><div id="f-richtext-1733278773CU1k9" class="f:blocks f:richtext f-richtext-1733278773CU1k9 f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1733278784r3kkJ.f-richtext-1733278773CU1k9-text_html' | t }}</div><a id="f-button-1733278773lZYAM" class="f:blocks f:button f-button-1733278773lZYAM f:gs-outline-button f:btn" href="/collections/project-ii-the-ring"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-button-1733278773lZYAM-button_label_html' | t }}</span></a></div></div></div></div></div></div><div id="f-image-card-block-1733278773QiGEu" class="f:blocks f:image-card-block f-image-card-block-1733278773QiGEu f:mobile-hidden f-hover-scale-up">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper f:image-card--mobile-stack" style="--f-aspect-ratio:1;--f-aspect-ratio-mobile:1"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3.png?v=1725590722 3000w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot_-_The_Necklace_1.png-3_900x.png?v=1725590722" sizes="100vw" alt="Packshot_-_The_Necklace_1.png-3.png" loading="lazy" width="3000" height="3000"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--center-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1733278773aDpYV" class="f:blocks f:button f-button-1733278773aDpYV f:gs-outline-button f:btn" href="/products/the-necklace"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-button-1733278773aDpYV-button_label_html' | t }}</span></a></div></div></div></div></div></div><div id="f-image-card-block-1733278773eM2YU" class="f:blocks f:image-card-block f-image-card-block-1733278773eM2YU f:mobile-hidden f-hover-scale-up">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper f:image-card--mobile-stack" style="--f-aspect-ratio:1;--f-aspect-ratio-mobile:1"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3.png?v=1725590722 3000w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Packshot-TheNecklace_1_pink_1.png-3_900x.png?v=1725590722" sizes="100vw" alt="Packshot-TheNecklace_1_pink_1.png-3.png" loading="lazy" width="3000" height="3000"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--center-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1733278773ikh56" class="f:blocks f:button f-button-1733278773ikh56 f:gs-outline-button f:btn" href="/products/the-pink-necklace"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-button-1733278773ikh56-button_label_html' | t }}</span></a></div></div></div></div></div></div><div id="f-image-card-block-1733278773bAlKo" class="f:blocks f:image-card-block f-image-card-block-1733278773bAlKo f-hover-scale-up">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper f:image-card--mobile-stack" style="--f-aspect-ratio:1.7775;--f-aspect-ratio-mobile:1"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image f:hidden md:f:block"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1.7775"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600.jpg?v=1731912565 2844w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2844_x_1600_900x.jpg?v=1731912565" sizes="100vw" alt="_86A1467-Modifica - 2844 x 1600.jpg" loading="lazy" width="2844" height="1600"/></f-image></div><div class="f:image-card__bg f:bg-image f:image-card__image--mobile md:f:hidden"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000.jpg?v=1731912609 2000w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/86A1467-Modifica_-_2000_x_2000_900x.jpg?v=1731912609" sizes="100vw" alt="_86A1467-Modifica - 2000 x 2000.jpg" loading="lazy" width="2000" height="2000"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--left-bottom f:flex f:inset-full"><div class="f:image-card__content"><h3 id="f-heading-1733278773R8tQo" class="f:blocks f:heading f-heading-1733278773R8tQo f:content-block f:gs-heading-2"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-heading-1733278773R8tQo-text_html' | t }}</span></h3><div id="f-richtext-17332787739WWMj" class="f:blocks f:richtext f-richtext-17332787739WWMj f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1733278784r3kkJ.f-richtext-17332787739WWMj-text_html' | t }}</div><a id="f-button-1733278773sbwNh" class="f:blocks f:button f-button-1733278773sbwNh f:gs-outline-button f:btn" href="/collections/new-arrivals"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-button-1733278773sbwNh-button_label_html' | t }}</span></a></div></div></div></div></div></div><div id="f-image-card-block-1733278773dWeQW" class="f:blocks f:image-card-block f-image-card-block-1733278773dWeQW f-hover-scale-up">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper f:image-card--mobile-stack" style="--f-aspect-ratio:1.5;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image f:hidden md:f:block"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:1.5"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV.jpg?v=1733278929 1800w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_homepage_KV_900x.jpg?v=1733278929" sizes="100vw" alt="promo_homepage KV.jpg" loading="lazy" width="1800" height="1200"/></f-image></div><div class="f:image-card__bg f:bg-image f:image-card__image--mobile md:f:hidden"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card.jpg?v=1733279200 1200w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/promo_card_900x.jpg?v=1733279200" sizes="100vw" alt="promo_card.jpg" loading="lazy" width="1200" height="1500"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--left-top f:flex f:inset-full"><div class="f:image-card__content"><h3 id="f-heading-1733278773TMK5J" class="f:blocks f:heading f-heading-1733278773TMK5J f:content-block f:gs-heading-2"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-heading-1733278773TMK5J-text_html' | t }}</span></h3><div id="f-richtext-1733278773lvNfS" class="f:blocks f:richtext f-richtext-1733278773lvNfS f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1733278784r3kkJ.f-richtext-1733278773lvNfS-text_html' | t }}</div><a id="f-button-1733278773qyKK7" class="f:blocks f:button f-button-1733278773qyKK7 f:gs-17102072883wMy9 f:btn" href="/collections/best-sellers"><span>
+{{ 'sections.foxify-1733278784r3kkJ.f-button-1733278773qyKK7-button_label_html' | t }}</span></a></div></div></div></div></div></div></div></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "[Foxify] Holiday 24 KV",
+  "class": "foxify-section f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize section",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1733278784r3kkJ&type=section) to edit this section."
+    }
+  ],
+  "locales": {
+    "en": {
+      "f-heading-1733278773YCBfc-text_html": "THE RING REIMAGINED",
+      "f-richtext-1733278773CU1k9-text_html": "Iconic vision. Future-ready.",
+      "f-button-1733278773lZYAM-button_label_html": "Shop now",
+      "f-button-1733278773aDpYV-button_label_html": "shop now",
+      "f-button-1733278773ikh56-button_label_html": "shop now",
+      "f-heading-1733278773R8tQo-text_html": "New Arrivals",
+      "f-richtext-17332787739WWMj-text_html": "Upgrade your jewelry wardrobe with our latest addition.",
+      "f-button-1733278773sbwNh-button_label_html": "SEE ALL",
+      "f-heading-1733278773TMK5J-text_html": "BESTSELLERS",
+      "f-richtext-1733278773lvNfS-text_html": "Explore our most-loved, elegant staples.",
+      "f-button-1733278773qyKK7-button_label_html": "Shop now"
+    }
+  },
+  "presets": [
+    {
+      "name": "[Foxify] Holiday 24 KV"
+    }
+  ]
+}
+{% endschema %}
+  

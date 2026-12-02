@@ -1,0 +1,208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "foxify_17254167701_i7v4_cDbKNR": {
+      "type": "foxify-17254167701I7v4",
+      "disabled": true,
+      "settings": {}
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "promo_bz4WU4": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/ads_2_1080x1920_nologo.jpg",
+            "show_icon": false,
+            "icon": "star",
+            "title": "15% OFF ON ORDERS $650+",
+            "text": "<p><span style=\"text-decoration:underline\">SHOP GIFTS FOR MOMS</span></p>",
+            "button_label": "",
+            "button_style": "primary",
+            "link": "shopify://collections/gifts-for-moms",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 4,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "#333333",
+            "card_custom_bg": "#f6f6ef",
+            "card_custom_bg_grad": ""
+          }
+        },
+        "promo_UH9tUi": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/ads_4_1080x1920_nologo.jpg",
+            "show_icon": false,
+            "icon": "star",
+            "title": "HEART DUO SET",
+            "text": "<p><span style=\"text-decoration:underline\">SHOP NEW IN</span></p>",
+            "button_label": "",
+            "button_style": "primary",
+            "link": "shopify://products/the-heart-duo-set",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 19,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "#333333",
+            "card_custom_bg": "#f6f6ef",
+            "card_custom_bg_grad": ""
+          }
+        },
+        "promo_UeNgaN": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/wooden_box.png",
+            "show_icon": false,
+            "icon": "star",
+            "title": "FREE WOODEN JEWELRY BOX",
+            "text": "<p>ON ORDERS +$250</p>",
+            "button_label": "",
+            "button_style": "primary",
+            "link": "shopify://collections/all-jewelry",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 37,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "#333333",
+            "card_custom_bg": "#f6f6ef",
+            "card_custom_bg_grad": ""
+          }
+        },
+        "promo_9nmFkC": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/GWP-bag.webp",
+            "show_icon": false,
+            "icon": "heart",
+            "title": "REDEEM YOUR GIFT ON ORDERS OVER USD200",
+            "text": "",
+            "button_label": "",
+            "button_style": "primary",
+            "link": "shopify://pages/promotion-terms-and-conditions",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 9,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "{{ shop.brand.colors.primary[0].foreground }}",
+            "card_custom_bg": "{{ shop.brand.colors.primary[0].background }}",
+            "card_custom_bg_grad": ""
+          }
+        },
+        "promo_DPYedj": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/get.jpg",
+            "show_icon": false,
+            "icon": "heart",
+            "title": "BUY 2 GET 20% OFF YOUR SECOND PIECE",
+            "text": "",
+            "button_label": "",
+            "button_style": "secondary",
+            "link": "shopify://collections/design-lab",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 9,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "#333333",
+            "card_custom_bg": "#f6f6ef",
+            "card_custom_bg_grad": ""
+          }
+        },
+        "promo_jjW9JA": {
+          "type": "promo",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/halo_necklace.jpg",
+            "show_icon": false,
+            "icon": "heart",
+            "title": "",
+            "text": "",
+            "button_label": "Choose your spell",
+            "button_style": "primary",
+            "link": "shopify://collections/pink-jewelry",
+            "text_alignment": "bottom center",
+            "overlay_style": "shadow",
+            "position": 37,
+            "column_width": "single-desk-and-mob",
+            "color_scheme": "1",
+            "card_custom_text": "#333333",
+            "card_custom_bg": "#f6f6ef",
+            "card_custom_bg_grad": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_bz4WU4",
+        "promo_UH9tUi",
+        "promo_UeNgaN",
+        "promo_9nmFkC",
+        "promo_DPYedj",
+        "promo_jjW9JA"
+      ],
+      "custom_css": [],
+      "settings": {
+        "coll_num_per_page_int": 50,
+        "grid": 5,
+        "show_vendor": true,
+        "coll_desc_pos": "above",
+        "heading_layout": "card",
+        "heading_card_filter_button": true,
+        "show_image_behind_heading": false,
+        "overlay_style": "shadow",
+        "color_scheme": "2",
+        "enable_filtering": true,
+        "coll_show_sort": true,
+        "coll_show_best_selling_sort": true,
+        "coll_show_manual_sort": true,
+        "collapse_filters_method": "over-12",
+        "show_filter_counts": true,
+        "show_disabled_filters": true,
+        "ajax_products": true,
+        "filter_two_columns": false
+      }
+    },
+    "collapsible_tabs_HbV8cA": {
+      "type": "collapsible-tabs",
+      "blocks": {
+        "question_yzexmx": {
+          "type": "question",
+          "settings": {
+            "title": "Which is the perfect metal for my bracelet?",
+            "answer": "<p>Rose gold has become increasingly popular in recent years and gives off a warm, romantic vibe. White gold is a classic and timeless option that can complement a range of color tones. Yellow gold has a traditional and luxurious feel and pairs well with classic styles. Alternatively, if you're looking for pieces that are contemporary and bold, sterling silver is a good place to start.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_yzexmx"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "FAQ"
+      }
+    }
+  },
+  "order": [
+    "foxify_17254167701_i7v4_cDbKNR",
+    "main",
+    "collapsible_tabs_HbV8cA"
+  ]
+}

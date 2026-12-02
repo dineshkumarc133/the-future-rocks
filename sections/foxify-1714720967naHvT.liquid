@@ -1,0 +1,235 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['663490c72a28e1411bd5ac0b'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['663490c72a28e1411bd5ac0b'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1714720967naHvT';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+<link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do:wght@400&display=swap" id="Nothing You Could Do" rel="stylesheet">
+<style data-foxify-editor="foxify-custom-fonts">
+  @font-face {
+    font-family: BrownProTT-Regular-1707112782cX7wj;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Regular.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: BrownProTT-Bold-17071127825LR9n;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Bold.ttf?v=1707112779');
+  }
+  </style>
+{{ 'foxify-1714720967naHvT.css' | asset_url | stylesheet_tag }}
+<style>.f\:container {
+  padding: 0px !important;
+border-radius: 30px;
+box-shadow:  20px 20px 60px #d3d3d3,
+             -20px -20px 60px #ffffff;
+}
+body .f\:lookbook-card__product-price .f\:price {
+
+font-family: var(--f-gs-body-text-font-stack, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+
+font-size: 12px;
+
+/*color: var(--f-gs-hot-color, #1b2b27);*/
+color: #1b2b27;
+
+}
+.glow {
+  color: #fff;
+  text-align: right;
+  -webkit-animation: glow .01s ease-in-out infinite alternate;
+  -moz-animation: glow .01s ease-in-out infinite alternate;
+  animation: glow .01s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 1px rgba(255,255,255,0.2), 0 0 2px rgba(255,255,255,0.2), 0 0 3px rgba(255,255,255,0.2), 0 0 4px rgba(255,255,255,0.2), 0 0 5px rgba(255,255,255,0.2), 0 0 6px rgba(255,255,255,0.2), 0 0 7px rgba(255,255,255,0.2);
+  }
+  to {
+    text-shadow: 0 0 2px rgba(255,255,255,0.4), 0 0 3px rgba(255,255,255,0.4), 0 0 4px rgba(255,255,255,0.4), 0 0 5px rgba(255,255,255,0.4), 0 0 6px rgba(255,255,255,0.4), 0 0 7px rgba(255,255,255,0.4), 0 0 8px rgba(255,255,255,0.4);
+  }
+}
+
+/*mover start*/
+@keyframes move-up-down {
+  0% { transform: translateY(8px); }
+  100% { transform: translateY(-8px); }
+}
+@keyframes move-up-down-reverse {
+  0% { transform: translateY(-8px); }
+  100% { transform: translateY(8px); }
+}
+@keyframes move-up-down-middle {
+  0% { transform: translate(-50%, 8px); }
+  100% { transform: translate(-50%, -8px); }
+}
+@keyframes move-left-right {
+  0% { transform: translateX(8px); }
+  100% { transform: translateX(-8px); }
+}
+
+.mover-2 {
+  animation: move-up-down 2s linear infinite alternate;
+}
+.mover-3 {
+  animation: move-up-down 3s linear infinite alternate;
+}
+.mover-3-middle {
+  animation: move-up-down-middle 3s linear infinite alternate;
+}
+.mover-reverse-2 {
+  animation: move-up-down-reverse 2s linear infinite alternate;
+}
+.mover-reverse-3 {
+  animation: move-up-down-reverse 3s linear infinite alternate;
+}
+.mover-4{
+  animation: move-left-right 2s linear infinite alternate;
+}
+/*mover ends*/
+.hard-shadow {
+  box-shadow: rgba(0, 0, 0, 0.2) 60px -16px;
+}
+
+li {
+  line-height: 140% !important;
+}</style>
+<div id="f-custom-section-1714720934dH4Zc" class="f:sections f:custom-section f-custom-section-1714720934dH4Zc" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><div class="f:container"><div id="f-grid-1714720934KEuiC" class="f:blocks f:grid f-grid-1714720934KEuiC f:justify-center f:items-center" style="--f-grid-columns-sm:minmax(0, 11fr) minmax(0, 1fr);--f-grid-columns-md:minmax(0, 8fr) minmax(0, 4fr);--f-grid-columns-lg:minmax(0, 8fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 8fr) minmax(0, 4fr)"><div id="f-col-1714720934pVDYp" class="f:blocks f:col f-col-1714720934pVDYp f:column"><div id="f-image-1714720934JBH1Q" class="f:blocks f-image-1714720934JBH1Q f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.6104218362282878"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689 649w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67_360x.png?v=1714625689" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 10.png" loading="lazy" width="649" height="403"/></f-image></div></div><div id="f-col-1714720934QhuII" class="f:blocks f:col f-col-1714720934QhuII f:column"><div id="f-richtext-17147209340EvR7" class="f:blocks f:richtext f-richtext-17147209340EvR7 f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-17147209340EvR7-text_html' | t }}</div></div><div id="f-col-1714720934ErsR0" class="f:blocks f:col f-col-1714720934ErsR0 f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><h1 id="f-heading-1714720934YDPbn" class="f:blocks f:heading f-heading-1714720934YDPbn f:content-block f:gs-mega-title glow"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714720934YDPbn-text_html' | t }}</span></h1><h3 id="f-heading-1714721651Bt5RU" class="f:blocks f:heading f-heading-1714721651Bt5RU f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714721651Bt5RU-text_html' | t }}</span></h3><div id="f-richtext-1714720934Fthwp" class="f:blocks f:richtext f-richtext-1714720934Fthwp f:content-block f:gs-caption f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714720934Fthwp-text_html' | t }}</div></div></div><div id="f-grid-1714720934spyqV" class="f:blocks f:grid f-grid-1714720934spyqV f:justify-center f:items-center" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1714720934kFYlY" class="f:blocks f:col f-col-1714720934kFYlY f:column"><div id="f-image-1714724337MsqLM" class="f:blocks f-image-1714724337MsqLM f:custom-section__image f:image-block" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInRight"><f-image class="f:image " style="--f-aspect-ratio:1.499815837937385"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa.jpg?v=1729739873 4072w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session4554_1-denoise-severe-noise-Recovered_-_Shopify_Max_model_shot_only_0fce669d-881a-4595-9b30-268afb2074aa_360x.jpg?v=1729739873" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Untitled Session4554 1-denoise-severe-noise-Recovered - Shopify Max (model shot only).jpg" loading="lazy" width="4072" height="2715"/></f-image></div></div><div id="f-col-1714724976BTg6V" class="f:blocks f:col f-col-1714724976BTg6V f:column"><div id="f-lookbook-item-17147249765KCtH" class="f:blocks f:lookbook-item f-lookbook-item-17147249765KCtH">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:1.499815837937385"><f-image class="f:image " style="--f-aspect-ratio:1.499815837937385"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8.jpg?v=1729739959 4072w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Untitled_Session3614_1-denoise-severe-noise_-_Shopify_Max_model_shot_only_4363c88d-0721-4967-a663-ae5088d66bc8_360x.jpg?v=1729739959" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Untitled Session3614 1-denoise-severe-noise - Shopify Max (model shot only).jpg" loading="lazy" width="4072" height="2715"/></f-image></div>
+        {% liquid
+          assign product_f-lookbook-item-17147249765KCtH_0 = all_products['rever-18k-recycled-gold-lab-grown-diamond-grand-spiral-earring']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:36%;left:66%" data-lookbook-top="36" data-lookbook-left="66" data-lookbook-index="0"><span class="f:lookbook-card__pin f:lookbook-card__pin--undefined"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-17147249765KCtH_0.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-17147249765KCtH_0.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-17147249765KCtH_0.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-17147249765KCtH_0.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-17147249765KCtH_0.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-17147249765KCtH_0.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-17147249765KCtH_0 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-17147249765KCtH_0.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-17147249765KCtH_1 = all_products['recycled-gold-lab-grown-diamond-intrepide-grand-arc-pavee-poire-solitaire-ring']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:72%;left:56%" data-lookbook-top="72" data-lookbook-left="56" data-lookbook-index="1"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-17147249765KCtH_1.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-17147249765KCtH_1.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-17147249765KCtH_1.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-17147249765KCtH_1.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-17147249765KCtH_1.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-17147249765KCtH_1.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-17147249765KCtH_1 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-17147249765KCtH_1.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-17147249765KCtH_2 = all_products['loev-18k-recycled-gold-lab-grown-diamond-eternity-pink-enamel-bangle']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:60%;left:48%" data-lookbook-top="60" data-lookbook-left="48" data-lookbook-index="2"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-17147249765KCtH_2.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-17147249765KCtH_2.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-17147249765KCtH_2.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-17147249765KCtH_2.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-17147249765KCtH_2.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-17147249765KCtH_2.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-17147249765KCtH_2 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-17147249765KCtH_2.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon></div></div></div></div></div><div id="f-grid-17147220605ihEx" class="f:blocks f:grid f-grid-17147220605ihEx" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-17147220602EYNU" class="f:blocks f:col f-col-17147220602EYNU f:column"><h3 id="f-heading-1714722088H3T1P" class="f:blocks f:heading f-heading-1714722088H3T1P f:content-block f:gs-heading-1" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714722088H3T1P-text_html' | t }}</span></h3></div></div><div id="f-grid-1714720934QgV8l" class="f:blocks f:grid f-grid-1714720934QgV8l" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1714720934dJiMr" class="f:blocks f:col f-col-1714720934dJiMr f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><h1 id="f-heading-1714729374JSCRQ" class="f:blocks f:heading f-heading-1714729374JSCRQ f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714729374JSCRQ-text_html' | t }}</span></h1><div id="f-block-1714723056QPTSZ" class="f:blocks f:block f-block-1714723056QPTSZ hard-shadow f:block"><div id="f-image-17147294072LRMF" class="f:blocks f-image-17147294072LRMF f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.502824858757062"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash.jpg?v=1714728583 4256w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/getty-images-tdK5QommLkI-unsplash_360x.jpg?v=1714728583" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="getty-images-tdK5QommLkI-unsplash.jpg" loading="lazy" width="4256" height="2832"/></f-image></div><div id="f-richtext-1714723059ZgTfq" class="f:blocks f:richtext f-richtext-1714723059ZgTfq f:content-block f:gs-caption f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714723059ZgTfq-text_html' | t }}</div></div></div><div id="f-col-17147300134tUMM" class="f:blocks f:col f-col-17147300134tUMM f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><h1 id="f-heading-1714730013i8fm1" class="f:blocks f:heading f-heading-1714730013i8fm1 f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714730013i8fm1-text_html' | t }}</span></h1><div id="f-block-1714730013AM6Ts" class="f:blocks f:block f-block-1714730013AM6Ts hard-shadow f:block"><div id="f-image-1714730013pdbDr" class="f:blocks f-image-1714730013pdbDr f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.5003684598378777"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash.jpg?v=1714730188 4072w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/bruce-mars-FWVMhUa_wbY-unsplash_360x.jpg?v=1714730188" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="bruce-mars-FWVMhUa_wbY-unsplash.jpg" loading="lazy" width="4072" height="2714"/></f-image></div><div id="f-richtext-1714730013J82Xv" class="f:blocks f:richtext f-richtext-1714730013J82Xv f:content-block f:gs-caption f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714730013J82Xv-text_html' | t }}</div><div id="f-richtext-1714779279NrMEI" class="f:blocks f:richtext f-richtext-1714779279NrMEI f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714779279NrMEI-text_html' | t }}</div></div></div><div id="f-col-1714730013uJNYd" class="f:blocks f:col f-col-1714730013uJNYd f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><h1 id="f-heading-1714730013OePpI" class="f:blocks f:heading f-heading-1714730013OePpI f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714730013OePpI-text_html' | t }}</span></h1><div id="f-block-1714730013uMGUX" class="f:blocks f:block f-block-1714730013uMGUX hard-shadow f:block"><div id="f-image-1714730013eizfg" class="f:blocks f-image-1714730013eizfg f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.4992636229749632"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png?v=1714966765 4072w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/towfiqu-barbhuiya-bwOAixLG0uc-unsplash_360x.png?v=1714966765" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="towfiqu-barbhuiya-bwOAixLG0uc-unsplash.png" loading="lazy" width="4072" height="2716"/></f-image></div><div id="f-richtext-1714730013kos99" class="f:blocks f:richtext f-richtext-1714730013kos99 f:content-block f:gs-caption f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714730013kos99-text_html' | t }}</div><div id="f-richtext-1714779294xOzej" class="f:blocks f:richtext f-richtext-1714779294xOzej f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1714720967naHvT.f-richtext-1714779294xOzej-text_html' | t }}</div></div></div></div><div id="f-grid-1714723289mydXY" class="f:blocks f:grid f-grid-1714723289mydXY" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-17147232890HqoX" class="f:blocks f:col f-col-17147232890HqoX f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><h3 id="f-heading-17147233155II9n" class="f:blocks f:heading f-heading-17147233155II9n f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-17147233155II9n-text_html' | t }}</span></h3><div id="f-collapsible-tab-1714725270J2CYm" class="f:blocks f:collapsible-tab f-collapsible-tab-1714725270J2CYm">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725270J2CYm-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725270J2CYm-content_html' | t }}</div></div></div></f-collapsible-tab></div><div id="f-collapsible-tab-1714725350AbAUU" class="f:blocks f:collapsible-tab f-collapsible-tab-1714725350AbAUU">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725350AbAUU-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725350AbAUU-content_html' | t }}</div></div></div></f-collapsible-tab></div><div id="f-collapsible-tab-17147253519GR5g" class="f:blocks f:collapsible-tab f-collapsible-tab-17147253519GR5g">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-17147253519GR5g-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-17147253519GR5g-content_html' | t }}</div></div></div></f-collapsible-tab></div><div id="f-collapsible-tab-1714725352fRAFx" class="f:blocks f:collapsible-tab f-collapsible-tab-1714725352fRAFx">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725352fRAFx-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725352fRAFx-content_html' | t }}</div></div></div></f-collapsible-tab></div><div id="f-collapsible-tab-1714725353NxQ4b" class="f:blocks f:collapsible-tab f-collapsible-tab-1714725353NxQ4b">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725353NxQ4b-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725353NxQ4b-content_html' | t }}</div></div></div></f-collapsible-tab></div><div id="f-collapsible-tab-1714725579ULaX6" class="f:blocks f:collapsible-tab f-collapsible-tab-1714725579ULaX6">{{ 'foxify-collapsible-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-collapsible.js' | asset_url }}" defer=""></script><f-collapsible-tab class="f:collapsible__item" data-hide-if-empty="true"><div class="f:collapsible__button" data-trigger="true"><span>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725579ULaX6-heading_html' | t }}</span><span class="f:collapsible__button-icon"><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg width="2" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.333v9.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><div class="f:collapsible__content" data-content="true"><div class="f:collapsible__content-inner"><div>
+{{ 'sections.foxify-1714720967naHvT.f-collapsible-tab-1714725579ULaX6-content_html' | t }}</div></div></div></f-collapsible-tab></div><a id="f-button-1714779061DG6We" class="f:blocks f:button f-button-1714779061DG6We f:gs-17102072883wMy9 f:btn" href="https://portal.thefuturerocks.com" target="_blank" rel="noreferrer"><span>
+{{ 'sections.foxify-1714720967naHvT.f-button-1714779061DG6We-button_label_html' | t }}</span></a></div></div><div id="f-grid-1714723732Nvgl3" class="f:blocks f:grid f-grid-1714723732Nvgl3 f:justify-end f:items-end" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1714723732K7eyg" class="f:blocks f:col f-col-1714723732K7eyg f:column"><h3 id="f-heading-1714723732uq1fW" class="f:blocks f:heading f-heading-1714723732uq1fW f:content-block f:gs-heading-4"><span>
+{{ 'sections.foxify-1714720967naHvT.f-heading-1714723732uq1fW-text_html' | t }}</span></h3><div id="f-list-items-1714723732mo3Gz" class="f:blocks f:list-items f-list-items-1714723732mo3Gz f:list-items--none f:list-items--vertical"><ul style="list-style-type:none;--item-spacing:20px"><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:24px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span>
+{{ 'sections.foxify-1714720967naHvT.f-list-items-1714723732mo3Gz-items-Item-1-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:24px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span>
+{{ 'sections.foxify-1714720967naHvT.f-list-items-1714723732mo3Gz-items-Item-5-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:24px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span>
+{{ 'sections.foxify-1714720967naHvT.f-list-items-1714723732mo3Gz-items-Item-4-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:24px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span>
+{{ 'sections.foxify-1714720967naHvT.f-list-items-1714723732mo3Gz-items-Item-3-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:24px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-right"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span>
+{{ 'sections.foxify-1714720967naHvT.f-list-items-1714723732mo3Gz-items-Item-2-title_html' | t }}</span></div></li></ul></div></div><div id="f-col-17147239255YpH4" class="f:blocks f:col f-col-17147239255YpH4 f:column"><div id="f-image-1714723932oXpQx" class="f:blocks f-image-1714723932oXpQx f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_13.png?v=1714725808&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_13.png?v=1714725808 302w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_13_360x.png?v=1714725808" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 13.png" loading="lazy" width="302" height="302"/></f-image></div></div></div></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "Foxify main content",
+  "class": "foxify-main f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize main content",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1714720967naHvT&type=regular) to edit this section."
+    }
+  ],
+  "locales": {
+    "en": {
+      "f-richtext-17147209340EvR7-text_html": "become an ambassador",
+      "f-heading-1714720934YDPbn-text_html": "be our rock!",
+      "f-richtext-1714720934Fthwp-text_html": "Refer your friends, family, co-workers, or anyone on your contact list and earn up to $600 for new customers you send our way. While your referral gets 10% off on their first purchase, you receive a USD $30 shopping credit.",
+      "f-heading-1714721651Bt5RU-text_html": "Rock On and Earn Big",
+      "f-heading-1714722088H3T1P-text_html": "Rock on in 3 simple steps:",
+      "f-richtext-1714723059ZgTfq-text_html": "Invite a friend with your unique referral link – the link will be shared in your “Rock On” registration confirmation email.",
+      "f-heading-17147233155II9n-text_html": "Reward Scheme",
+      "f-heading-1714723732uq1fW-text_html": "terms & conditions",
+      "f-list-items-1714723732mo3Gz-items-Item-1-title_html": "You may not send a referral to yourself. The person you refer must be a new customer outside of our database.",
+      "f-list-items-1714723732mo3Gz-items-Item-5-title_html": "If the referral link is not used at the time of purchase, the said credit cannot be transferred retroactively. ",
+      "f-list-items-1714723732mo3Gz-items-Item-4-title_html": "You and your referral will both get rewarded 30 days after the order is delivered.",
+      "f-list-items-1714723732mo3Gz-items-Item-3-title_html": "Valid in the US market only. Up to 20 successful referrals a year.",
+      "f-list-items-1714723732mo3Gz-items-Item-2-title_html": "A unique USD $30 shopping credit code will be generated per referee’s completed transaction. Accumulated shopping credits can be used by entering multiple shopping credit codes at checkout.",
+      "f-collapsible-tab-1714725270J2CYm-heading_html": "No prior spending required",
+      "f-collapsible-tab-1714725270J2CYm-content_html": "Prior spending is not mandatory for members to join our Rock On referral program.",
+      "f-collapsible-tab-1714725350AbAUU-heading_html": "Maximum referrals",
+      "f-collapsible-tab-1714725350AbAUU-content_html": "Members have a maximum of 20 referral quotas per year.",
+      "f-collapsible-tab-17147253519GR5g-heading_html": "Referee/referrer benefits",
+      "f-collapsible-tab-17147253519GR5g-content_html": "Referees get 10% off on their first purchase via referral link, while referrers get USD $30 shopping credit for every completed transaction made by their referral.",
+      "f-collapsible-tab-1714725352fRAFx-heading_html": "Earn shopping credits",
+      "f-collapsible-tab-1714725352fRAFx-content_html": "Members can accumulate up to USD $600 shopping credits (upon successful transactions made by all 20 referrals) for purchases on thefuturerocks.com within the first year of membership registration.<br /><br /><em>Example: Person A registered for the Rock On program on 30th June, 2024, and successfully referred 20 customers (with order delivered) within a year. USD $600 worth of shopping credits will expire by 30th June, 2025.</em>",
+      "f-collapsible-tab-1714725353NxQ4b-heading_html": "Get more with less",
+      "f-collapsible-tab-1714725353NxQ4b-content_html": "Shopping credits can be used in conjunction with any other promotions/ gift cards.",
+      "f-collapsible-tab-1714725579ULaX6-heading_html": "Hassle-free allocations",
+      "f-collapsible-tab-1714725579ULaX6-content_html": "Credits are allocated to the referrer’s account automatically 30 days after the referee’s order is delivered. Credits will not be allocated if the order is returned or refunded.",
+      "f-heading-1714729374JSCRQ-text_html": "1",
+      "f-heading-1714730013i8fm1-text_html": "2",
+      "f-richtext-1714730013J82Xv-text_html": "A transaction is completed via the unique referral link.",
+      "f-heading-1714730013OePpI-text_html": "3",
+      "f-richtext-1714730013kos99-text_html": "You both get rewarded 30 days after the order is delivered.",
+      "f-button-1714779061DG6We-button_label_html": "be our rock!",
+      "f-richtext-1714779279NrMEI-text_html": "Photo by <a href=\"https://unsplash.com/@brucemars\" target=\"_blank\" rel=\"noopener\">bruce mars</a> on <a href=\"https://unsplash.com\" target=\"_blank\" rel=\"noopener\">Unsplash</a>",
+      "f-richtext-1714779294xOzej-text_html": "Photo by <a href=\"https://unsplash.com/@towfiqu999999\" target=\"_blank\" rel=\"noopener\">Towfiqu barbhuiya</a> on <a href=\"https://unsplash.com\" target=\"_blank\" rel=\"noopener\">Unsplash</a>"
+    }
+  }
+}
+{% endschema %}
+  

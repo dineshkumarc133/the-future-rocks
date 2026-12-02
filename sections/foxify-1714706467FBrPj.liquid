@@ -1,0 +1,134 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['663458392a28e1411bd528ff'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['663458392a28e1411bd528ff'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1714706467FBrPj';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+<style data-foxify-editor="foxify-custom-fonts">
+  @font-face {
+    font-family: BrownProTT-Bold-17071127825LR9n;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Bold.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: BrownProTT-Regular-1707112782cX7wj;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Regular.ttf?v=1707112779');
+  }
+  </style>
+{{ 'foxify-1714706467FBrPj.css' | asset_url | stylesheet_tag }}
+<style>.f\:container {
+  padding: 0px !important;
+border-radius: 30px;
+box-shadow:  20px 20px 60px #d3d3d3,
+             -20px -20px 60px #ffffff;
+}
+body .f\:lookbook-card__product-price .f\:price {
+
+font-family: var(--f-gs-body-text-font-stack, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+
+font-size: 12px;
+
+/*color: var(--f-gs-hot-color, #1b2b27);*/
+color: #1b2b27;
+
+}
+.f\:list-items__inner {
+  line-height: 120%;
+}</style>
+<div id="f-custom-section-1714706461RBxWw" class="f:sections f:custom-section f-custom-section-1714706461RBxWw" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><div class="f:container"><div id="f-grid-1714706461ajYrE" class="f:blocks f:grid f-grid-1714706461ajYrE f:justify-center f:items-center" style="--f-grid-columns-sm:minmax(0, 11fr) minmax(0, 1fr);--f-grid-columns-md:minmax(0, 9fr) minmax(0, 3fr);--f-grid-columns-lg:minmax(0, 9fr) minmax(0, 3fr);--f-grid-columns-xl:minmax(0, 9fr) minmax(0, 3fr)"><div id="f-col-171470646155iRC" class="f:blocks f:col f-col-171470646155iRC f:column"><div id="f-image-1714706461OSSJ6" class="f:blocks f-image-1714706461OSSJ6 f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.6104218362282878"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67.png?v=1714625689 649w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_10_27c5d75b-e42f-438d-a7bc-bab7e3cdcb67_360x.png?v=1714625689" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 10.png" loading="lazy" width="649" height="403"/></f-image></div></div><div id="f-col-1714706461eEujh" class="f:blocks f:col f-col-1714706461eEujh f:column"><div id="f-richtext-1714706461CnGFR" class="f:blocks f:richtext f-richtext-1714706461CnGFR f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1714706467FBrPj.f-richtext-1714706461CnGFR-text_html' | t }}</div></div><div id="f-col-1714706461vPdXc" class="f:blocks f:col f-col-1714706461vPdXc f:column"><h3 id="f-heading-1714706461sn3Kc" class="f:blocks f:heading f-heading-1714706461sn3Kc f:content-block f:gs-heading-3" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714706467FBrPj.f-heading-1714706461sn3Kc-text_html' | t }}</span></h3><div id="f-richtext-1714706461VYIJe" class="f:blocks f:richtext f-richtext-1714706461VYIJe f:content-block f:gs-caption f:rte" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft">
+{{ 'sections.foxify-1714706467FBrPj.f-richtext-1714706461VYIJe-text_html' | t }}</div></div></div><div id="f-grid-1714706461QEpCB" class="f:blocks f:grid f-grid-1714706461QEpCB" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-xl:minmax(0, 6fr) minmax(0, 6fr)"><div id="f-col-1714706461Pi3Xx" class="f:blocks f:col f-col-1714706461Pi3Xx f:column"><div id="f-block-1714718930apN6G" class="f:blocks f:block f-block-1714718930apN6G f:block" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><div id="f-lookbook-item-1714718939QFbav" class="f:blocks f:lookbook-item f-lookbook-item-1714718939QFbav">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:0.7997054491899853"><f-image class="f:image " style="--f-aspect-ratio:0.7997054491899853"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a.jpg?v=1729738999 2172w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Blue_Ring_608_-_Shopify_Max_model_shot_only_08a25a08-22f2-4a87-b73c-9d3c05351d8a_360x.jpg?v=1729738999" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Model - Hikari Newness Blue Ring_608 - Shopify Max (model shot only).jpg" loading="lazy" width="2172" height="2716"/></f-image></div></div></div></div></div><div id="f-block-17147131265NCmz" class="f:blocks f:block f-block-17147131265NCmz f:block"><h3 id="f-heading-1714713128qHnqR" class="f:blocks f:heading f-heading-1714713128qHnqR f:content-block f:gs-heading-4" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714706467FBrPj.f-heading-1714713128qHnqR-text_html' | t }}</span></h3><div id="f-list-items-1714713981QlxGX" class="f:blocks f:list-items f-list-items-1714713981QlxGX f:list-items--none f:list-items--vertical" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><ul style="list-style-type:none;--item-spacing:20px"><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-1-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-6-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-5-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-4-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-3-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714713981QlxGX-items-Item-2-title_html' | t }}</span></div></li></ul></div></div></div><div id="f-col-1714706461dnhA2" class="f:blocks f:col f-col-1714706461dnhA2 f:column"><div id="f-block-17147131639QjDB" class="f:blocks f:block f-block-17147131639QjDB f:block"><h3 id="f-heading-1714713166vY6Qp" class="f:blocks f:heading f-heading-1714713166vY6Qp f:content-block f:gs-heading-4" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714706467FBrPj.f-heading-1714713166vY6Qp-text_html' | t }}</span></h3><div id="f-list-items-1714714161TbYXs" class="f:blocks f:list-items f-list-items-1714714161TbYXs f:list-items--none f:list-items--vertical" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><ul style="list-style-type:none;--item-spacing:20px"><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714714161TbYXs-items-Item-1-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714714161TbYXs-items-Item-3-title_html' | t }}</span></div></li><li><div class="f:list-items__inner"><span class="f:icon" style="--f-icon-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="f-icon-font-awesome f-icon-check"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span>
+{{ 'sections.foxify-1714706467FBrPj.f-list-items-1714714161TbYXs-items-Item-2-title_html' | t }}</span></div></li></ul></div></div><div id="f-block-1714719812UnPDy" class="f:blocks f:block f-block-1714719812UnPDy f:block" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInRight"><div id="f-lookbook-item-1714719816FjpSE" class="f:blocks f:lookbook-item f-lookbook-item-1714719816FjpSE">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:0.8"><f-image class="f:image " style="--f-aspect-ratio:0.8"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441.jpg?v=1729738957 2716w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Model_-_Hikari_Newness_Diamond_Ring_252_-_Shopify_Max_model_shot_only_266d6278-7b14-445f-a789-4a6cdb79a441_360x.jpg?v=1729738957" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Model - Hikari Newness Diamond Ring_252 - Shopify Max (model shot only).jpg" loading="lazy" width="2716" height="3395"/></f-image></div></div></div></div></div></div></div><div id="f-grid-17147064612jheE" class="f:blocks f:grid f-grid-17147064612jheE" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-xl:minmax(0, 6fr) minmax(0, 6fr)"><div id="f-col-1714706461ifWKc" class="f:blocks f:col f-col-1714706461ifWKc f:column"><div id="f-block-1714706461m8VSq" class="f:blocks f:block f-block-1714706461m8VSq f:block"><h3 id="f-heading-1714706461tXSZp" class="f:blocks f:heading f-heading-1714706461tXSZp f:content-block f:gs-heading-3" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714706467FBrPj.f-heading-1714706461tXSZp-text_html' | t }}</span></h3><div id="f-richtext-1714706461rVkTz" class="f:blocks f:richtext f-richtext-1714706461rVkTz f:content-block f:gs-subheading f:rte" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft">
+{{ 'sections.foxify-1714706467FBrPj.f-richtext-1714706461rVkTz-text_html' | t }}</div><div id="f-richtext-17147064618SUv2" class="f:blocks f:richtext f-richtext-17147064618SUv2 f:content-block f:gs-body-text f:rte" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft">
+{{ 'sections.foxify-1714706467FBrPj.f-richtext-17147064618SUv2-text_html' | t }}</div><a id="f-button-1714712768uID1h" class="f:blocks f:button f-button-1714712768uID1h f:gs-outline-button f:btn" href="mailto:media@thefuturerocks.com?Subject=I want to become an affiliate." data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><span>
+{{ 'sections.foxify-1714706467FBrPj.f-button-1714712768uID1h-button_label_html' | t }}</span></a></div></div><div id="f-col-1714706461jIAek" class="f:blocks f:col f-col-1714706461jIAek f:column">{{ 'foxify-multicolumn.css' | asset_url | stylesheet_tag }}<div id="f-icon-box-1714706461oWrOH" class="f:blocks f:icon-box f-icon-box-1714706461oWrOH f:multicolumn-items--vertical f:multicolumn-items--vertical-middle"><div class="f:column" style="--blocks-count:1"><div class="f:multicolumn-block"><div id="f-image-1714706461068Mp" class="f:blocks f-image-1714706461068Mp f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:0.9966996699669967"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050.png?v=1714627449&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050.png?v=1714627449 302w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050_360x.png?v=1714627449" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 11.png" loading="lazy" width="302" height="303"/></f-image></div></div></div></div></div></div></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "Foxify main content",
+  "class": "foxify-main f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize main content",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1714706467FBrPj&type=regular) to edit this section."
+    }
+  ],
+  "locales": {
+    "en": {
+      "f-richtext-1714706461CnGFR-text_html": "affiliates",
+      "f-heading-1714706461sn3Kc-text_html": "Affiliates Program",
+      "f-richtext-1714706461VYIJe-text_html": "Welcome to The Future Rocks - we collaborate with a new generation of conscious jewellers, while celebrating the synergy of technology, emotions and scientific innovation. We are excited to partner with websites, blogs, and influencers from all over the world who share our passion for sustainable and future-forward jewelry.",
+      "f-heading-1714706461tXSZp-text_html": "How to join our Affiliate Program?",
+      "f-richtext-1714706461rVkTz-text_html": "We are committed to ensuring that our Affiliate Program is aligned with the values and standards of our brand. Therefore, we reserve the right to review and approve all applications to ensure that our brand is appropriately represented.",
+      "f-richtext-17147064618SUv2-text_html": "If you have any questions about our Affiliate Program, please email us at <a href=\"mailto:media@thefuturerocks.com\">media@thefuturerocks.com</a> with your name, email address, website URL, or social media handle. We will review your application and respond within five business days with additional information on further actions.",
+      "f-button-1714712768uID1h-button_label_html": "become our affiliate",
+      "f-heading-1714713128qHnqR-text_html": "What are the benefits of joining our Affiliate Program?",
+      "f-heading-1714713166vY6Qp-text_html": "What do you need to do as an affiliate?",
+      "f-list-items-1714713981QlxGX-items-Item-1-title_html": "Free membership",
+      "f-list-items-1714713981QlxGX-items-Item-6-title_html": "30-day cookie window",
+      "f-list-items-1714713981QlxGX-items-Item-5-title_html": "Earn commission on global approved sales, excluding shipping, taxes, and returns",
+      "f-list-items-1714713981QlxGX-items-Item-4-title_html": "Our affiliate network partner provides you with real-time reporting and sales tracking",
+      "f-list-items-1714713981QlxGX-items-Item-3-title_html": "Personal support from our dedicated affiliate team",
+      "f-list-items-1714713981QlxGX-items-Item-2-title_html": "Regular updates on new arrivals, exclusive collections, and the latest jewelry trends",
+      "f-list-items-1714714161TbYXs-items-Item-1-title_html": "Having unlimited access to our pool of creative materials, you can enrich the content diversity of your blog posts effortlessly.",
+      "f-list-items-1714714161TbYXs-items-Item-3-title_html": "Inspire your readers with The Future Rocks’ mission to envision a more honest future by supporting our long list of socially responsible jewelers. ",
+      "f-list-items-1714714161TbYXs-items-Item-2-title_html": "Stay on top of limited drops and promotions and spread the word around."
+    }
+  }
+}
+{% endschema %}
+  

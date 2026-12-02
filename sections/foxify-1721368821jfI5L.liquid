@@ -1,0 +1,229 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['669a00f405ad271be095da96'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['669a00f405ad271be095da96'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1721368821jfI5L';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+<link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do:wght@400&display=swap" id="Nothing You Could Do" rel="stylesheet">
+<style data-foxify-editor="foxify-custom-fonts">
+  @font-face {
+    font-family: BrownProTT-Regular-1707112782cX7wj;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Regular.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: BrownProTT-Bold-17071127825LR9n;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Bold.ttf?v=1707112779');
+  }
+  </style>
+{{ 'foxify-1721368821jfI5L.css' | asset_url | stylesheet_tag }}
+<style>
+body .f\:lookbook-card__product-price .f\:price {
+
+font-family: var(--f-gs-body-text-font-stack, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif);
+
+font-size: 12px;
+
+/*color: var(--f-gs-hot-color, #1b2b27);*/
+color: #1b2b27;
+
+}
+.sec-container {
+  padding: 8%;
+}
+.section-line {
+  width: 100%;
+  height: 1px;
+  background-color: #cccccc;
+}
+.f\:icon {
+  color: #009e2d;
+}
+.f\:list-items__inner {
+  line-height: 120%;
+}
+@media screen and (min-width: 1024px) {
+.f\:tabs__list {
+border: 0.5px #1b2b27 solid;
+}
+}
+@media screen and (max-width: 1024px) {
+.f\:tabs__list {
+border-radius: 0px;
+background: white;
+}
+}
+.f\:container-extended {
+  padding: 0px !important;
+}
+.f\:tabs__button {
+  margin: 0px 15px 0px 15px !important;
+}
+.f\:tabs__header-wrapper {
+  gap: 0px !important;
+}
+.solid-icon {
+  width: 20px !important;
+}
+.f-button-1715123327gqWYj .f\:icon, .f-button-1717132417zT81r .f\:icon {
+  color: #FF6666;
+}
+.date-ref::after {
+  content: "08.05.2024";
+}
+.pre-date::after {
+  content: "Updated";
+}
+.tab-logo-ref::after {
+  content: "IDENTITY";
+}
+.tab-visual-ref::after {
+  content: "VISUAL";
+}
+.tab-application-ref::after {
+  content: "APPLICATION";
+}
+.tab-overview-ref::after {
+  content: "GET STARTED";
+}
+.tab-typo-ref::after {
+  content: "DESIGN";
+}
+.title-ref::after {
+  content: "The Future Rocks Design System";
+}
+a:link {
+  text-decoration: none;
+}
+.en-sample-title::after {
+  content: "Future";
+}
+.en-sample-ref::after {
+  content: "We don't sell sustainability, WE ACT WITH CONSCIENCE.";
+}
+.ja-sample-title::after {
+  content: "未来";
+}
+.ja-sample-ref::after {
+  content: "私たちは持続可能性を売っているのではなく、良心をもって行動をしています。";
+}
+.ko-sample-title::after {
+  content: "미래";
+}
+.ko-sample-ref::after {
+  content: "우리는 지속 가능성을 판매하지 않습니다. 다만, 지속 가능하게 행동합니다.";
+}</style>
+<div id="f-custom-section-1721368777QgFY0" class="f:sections f:custom-section f-custom-section-1721368777QgFY0"><div class="f:container-full"><div id="f-grid-1721368777J8Im8" class="f:blocks f:grid f-grid-1721368777J8Im8" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-lg:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-xl:minmax(0, 8fr) minmax(0, 4fr)"><div id="f-col-1721368777VwFVy" class="f:blocks f:col f-col-1721368777VwFVy f:column"><div id="f-richtext-1721368777n8Dqq" class="f:blocks f:richtext f-richtext-1721368777n8Dqq f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777n8Dqq-text_html' | t }}</div><h1 id="f-heading-1721368777Du6iC" class="f:blocks f:heading f-heading-1721368777Du6iC f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777Du6iC-text_html' | t }}</span></h1></div><div id="f-col-1721368777K4fVy" class="f:blocks f:col f-col-1721368777K4fVy f:column"><div id="f-image-1721368777Sgh37" class="f:blocks f-image-1721368777Sgh37 f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:0.9968847352024922"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050.png?v=1714661405 40w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050_360x.png?v=1714661405" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 11.png" loading="lazy" width="40" height="40.125"/></f-image></div><div id="f-image-1721368777j0CN5" class="f:blocks f-image-1721368777j0CN5 f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:0.9968847352024922"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050.png?v=1714661405 40w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Asset_11_e9f4c860-defc-441e-b770-aa82ec6ef050_360x.png?v=1714661405" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Asset 11.png" loading="lazy" width="40" height="40.125"/></f-image></div><div id="f-richtext-1721368777Dvl3V" class="f:blocks f:richtext f-richtext-1721368777Dvl3V f:content-block f:gs-subheading f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777Dvl3V-text_html' | t }}</div></div></div><div id="f-grid-1721368777WSBIz" class="f:blocks f:grid f-grid-1721368777WSBIz" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1721368777w4QO6" class="f:blocks f:col f-col-1721368777w4QO6 f:column"><a id="f-button-1721368777G55AZ" class="f:blocks f:button f-button-1721368777G55AZ f:gs-primary-button f:btn" href="/pages/tfr-brand-guideline-get-started"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777G55AZ-button_label_html' | t }}</span></a><a id="f-button-1721368777Mpsts" class="f:blocks f:button f-button-1721368777Mpsts f:gs-outline-button f:btn" href="/pages/tfr-brand-guideline-identity"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777Mpsts-button_label_html' | t }}</span></a><a id="f-button-1721368777t7x5p" class="f:blocks f:button f-button-1721368777t7x5p f:gs-outline-button f:btn" href="/pages/tfr-brand-guideline-design"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777t7x5p-button_label_html' | t }}</span></a><a id="f-button-1721368777hOsLx" class="f:blocks f:button f-button-1721368777hOsLx f:gs-outline-button f:btn" href="/pages/tfr-brand-guideline-visual"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777hOsLx-button_label_html' | t }}</span></a><a id="f-button-1721380828J7AbN" class="f:blocks f:button f-button-1721380828J7AbN f:gs-outline-button f:btn" href="/pages/tfr-brand-guideline-do-not"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721380828J7AbN-button_label_html' | t }}</span></a><a id="f-button-1721380828YdhbO" class="f:blocks f:button f-button-1721380828YdhbO f:gs-outline-button f:btn" href="/pages/tfr-brand-guideline-resources"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721380828YdhbO-button_label_html' | t }}</span></a></div></div></div></div>{{ 'foxify-component-tabs.css' | asset_url | stylesheet_tag }}<script src="{{ 'foxify-tabs-component.js' | asset_url }}" defer=""></script><div id="f-content-tabs-1721368777ZhQ9E" class="f:sections f:content-tabs f-content-tabs-1721368777ZhQ9E"><div class="f:container-extended"><tabs-component class="f:tabs f:tabs--inline-style-1"><div class="f:tabs__header f:flex" role="tablist"><div class="f:tabs__header-wrapper"><button aria-selected="true" class="f:tabs__button" role="tab">
+{{ 'sections.foxify-1721368821jfI5L.f-content-tab-1721368777ILsmM-title_html' | t }}</button></div></div><div class="f:tabs__list"><div class="f:tabs__content" role="tabpanel"><div id="f-grid-1721368777sgLfH" class="f:blocks f:grid f-grid-1721368777sgLfH" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777nqFCA" class="f:blocks f:col f-col-1721368777nqFCA f:column"><div id="f-custom-code-1721368777X7agH" class="f:blocks f:custom-code f-custom-code-1721368777X7agH"><div class="title-ref"></div></div></div><div id="f-col-1721368777DA6I1" class="f:blocks f:col f-col-1721368777DA6I1 f:column"><div id="f-custom-code-1721368777IJIrw" class="f:blocks f:custom-code f-custom-code-1721368777IJIrw"><span class="tab-overview-ref"></span></div></div><div id="f-col-1721368777aoPPK" class="f:blocks f:col f-col-1721368777aoPPK f:column"><div id="f-custom-code-17213687771f4gd" class="f:blocks f:custom-code f-custom-code-17213687771f4gd"><span class="date-ref"><div class="pre-date"></div>  </span></div></div></div><div id="f-grid-1721368777CxCZa" class="f:blocks f:grid f-grid-1721368777CxCZa" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 8fr) minmax(0, 4fr);--f-grid-columns-lg:minmax(0, 8fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 8fr) minmax(0, 4fr)"><div id="f-col-1721368777shiwZ" class="f:blocks f:col f-col-1721368777shiwZ f:column"><h2 id="f-heading-1721368777CbSxP" class="f:blocks f:heading f-heading-1721368777CbSxP f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777CbSxP-text_html' | t }}</span></h2><div id="f-richtext-17213687770ydqH" class="f:blocks f:richtext f-richtext-17213687770ydqH f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-17213687770ydqH-text_html' | t }}</div></div><div id="f-col-1721368777HaYlU" class="f:blocks f:col f-col-1721368777HaYlU f:column"><span id="f-icon-1721368777twask" class="f:blocks f:icon f-icon-1721368777twask" style="--f-icon-size:30px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-down"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></span></div></div><div id="f-image-1721368777PT6CF" class="f:blocks f-image-1721368777PT6CF f:content-tabs__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.4998125234345707"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=3000 3000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327&width=3840 3840w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94.jpg?v=1717133327 4000w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/Future_Rocks--4234_c0cd05b5-1c6d-4ca5-9eb8-e0b182244f94_360x.jpg?v=1717133327" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="Future_Rocks--4234.jpg" loading="lazy" width="4000" height="2667"/></f-image></div><div id="f-grid-1721368777h5eQk" class="f:blocks f:grid f-grid-1721368777h5eQk f:justify-center f:items-end" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-lg:minmax(0, 6fr) minmax(0, 6fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777yqFLX" class="f:blocks f:col f-col-1721368777yqFLX f:column"><a id="f-button-1721368777PUQAC" class="f:blocks f:button f-button-1721368777PUQAC f:gs-outline-button f:btn" href="#anchorwhatistfr"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777PUQAC-button_label_html' | t }}</span></a></div><div id="f-col-1721368777Xmwnl" class="f:blocks f:col f-col-1721368777Xmwnl f:column"><a id="f-button-1721368777Gefzw" class="f:blocks f:button f-button-1721368777Gefzw f:gs-outline-button f:btn" href="#anchorourposition"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777Gefzw-button_label_html' | t }}</span></a></div><div id="f-col-1721368777aLmJX" class="f:blocks f:col f-col-1721368777aLmJX f:column"><a id="f-button-1721368777DXyIP" class="f:blocks f:button f-button-1721368777DXyIP f:gs-outline-button f:btn" href="#anchorourvoice"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777DXyIP-button_label_html' | t }}</span></a></div><div id="f-col-1721368777NrjRZ" class="f:blocks f:col f-col-1721368777NrjRZ f:column"><a id="f-button-1721368777EFhV3" class="f:blocks f:button f-button-1721368777EFhV3 f:gs-outline-button f:btn" href="#anchorcuratorofstyle"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-1721368777EFhV3-button_label_html' | t }}</span></a></div><div id="f-col-1721368777xmvwd" class="f:blocks f:col f-col-1721368777xmvwd f:column"><a id="f-button-17213687778qxOt" class="f:blocks f:button f-button-17213687778qxOt f:gs-outline-button f:btn" href="#anchorweareacommunity"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-button-17213687778qxOt-button_label_html' | t }}</span></a></div></div><div id="f-custom-code-1721368777c2CDU" class="f:blocks f:custom-code f-custom-code-1721368777c2CDU"><div class="section-line"></div>
+</div><div id="anchorwhatistfr" class="f:blocks f:grid f-grid-1721368777Rlg0z" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777exfP9" class="f:blocks f:col f-col-1721368777exfP9 f:column"><h2 id="f-heading-1721368777yqJhO" class="f:blocks f:heading f-heading-1721368777yqJhO f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777yqJhO-text_html' | t }}</span></h2></div><div id="f-col-1721368777OQmK0" class="f:blocks f:col f-col-1721368777OQmK0 f:column"><div id="f-richtext-1721368777QBX4P" class="f:blocks f:richtext f-richtext-1721368777QBX4P f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777QBX4P-text_html' | t }}</div></div><div id="f-col-17213687773dWZT" class="f:blocks f:col f-col-17213687773dWZT f:column"><span id="f-icon-1721368777UeNeP" class="f:blocks f:icon f-icon-1721368777UeNeP" style="--f-icon-size:30px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-down"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></span></div></div><div id="anchorourposition" class="f:blocks f:grid f-grid-1721368777o1MZy" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777QuoYG" class="f:blocks f:col f-col-1721368777QuoYG f:column"><h2 id="f-heading-1721368777PJkZZ" class="f:blocks f:heading f-heading-1721368777PJkZZ f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777PJkZZ-text_html' | t }}</span></h2></div><div id="f-col-1721368777GLzJE" class="f:blocks f:col f-col-1721368777GLzJE f:column"><h3 id="f-heading-1721368777ZjfGe" class="f:blocks f:heading f-heading-1721368777ZjfGe f:content-block f:gs-mega-title"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777ZjfGe-text_html' | t }}</span></h3></div><div id="f-col-1721368777jWDFE" class="f:blocks f:col f-col-1721368777jWDFE f:column"><span id="f-icon-1721368777D97x6" class="f:blocks f:icon f-icon-1721368777D97x6" style="--f-icon-size:30px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-down"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></span></div></div><div id="anchorcuratorofstyle" class="f:blocks f:grid f-grid-1721368777zCGYK" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777OT0eR" class="f:blocks f:col f-col-1721368777OT0eR f:column"><h2 id="f-heading-1721368777Mf18k" class="f:blocks f:heading f-heading-1721368777Mf18k f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777Mf18k-text_html' | t }}</span></h2></div><div id="f-col-1721368777Edy6c" class="f:blocks f:col f-col-1721368777Edy6c f:column"><div id="f-richtext-1721368777pcigl" class="f:blocks f:richtext f-richtext-1721368777pcigl f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777pcigl-text_html' | t }}</div></div><div id="f-col-17213687774rEMv" class="f:blocks f:col f-col-17213687774rEMv f:column"><span id="f-icon-1721368777fyM33" class="f:blocks f:icon f-icon-1721368777fyM33" style="--f-icon-size:30px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-down"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></span></div></div><div id="anchorweareacommunity" class="f:blocks f:grid f-grid-1721368777wDtti" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777d66sW" class="f:blocks f:col f-col-1721368777d66sW f:column"><h2 id="f-heading-1721368777YBauD" class="f:blocks f:heading f-heading-1721368777YBauD f:content-block f:gs-heading-3"><span>
+{{ 'sections.foxify-1721368821jfI5L.f-heading-1721368777YBauD-text_html' | t }}</span></h2></div><div id="f-col-1721368777vLpx4" class="f:blocks f:col f-col-1721368777vLpx4 f:column"><div id="f-richtext-1721368777o65Ds" class="f:blocks f:richtext f-richtext-1721368777o65Ds f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777o65Ds-text_html' | t }}</div></div><div id="f-col-172136877782DWd" class="f:blocks f:col f-col-172136877782DWd f:column"><span id="f-icon-1721368777XO5kv" class="f:blocks f:icon f-icon-1721368777XO5kv" style="--f-icon-size:30px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="f-icon-feather f-icon-arrow-down"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></span></div></div><div id="f-grid-1721368777bmF26" class="f:blocks f:grid f-grid-1721368777bmF26" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777U1gjB" class="f:blocks f:col f-col-1721368777U1gjB f:column"></div><div id="f-col-172136877729kYQ" class="f:blocks f:col f-col-172136877729kYQ f:column"><div id="f-richtext-1721368777Lbds2" class="f:blocks f:richtext f-richtext-1721368777Lbds2 f:content-block f:gs-body-text f:rte">
+{{ 'sections.foxify-1721368821jfI5L.f-richtext-1721368777Lbds2-text_html' | t }}</div></div><div id="f-col-1721368777WivmU" class="f:blocks f:col f-col-1721368777WivmU f:column"></div></div><div id="f-grid-1721368777xWoq7" class="f:blocks f:grid f-grid-1721368777xWoq7" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-1721368777ubE7q" class="f:blocks f:col f-col-1721368777ubE7q f:column"><div id="f-custom-code-1721368777X7pGd" class="f:blocks f:custom-code f-custom-code-1721368777X7pGd"><div class="title-ref"></div></div></div><div id="f-col-1721368777PiBwN" class="f:blocks f:col f-col-1721368777PiBwN f:column"><div id="f-custom-code-17213687778Mn1D" class="f:blocks f:custom-code f-custom-code-17213687778Mn1D"><div class="tab-overview-ref"></div></div></div><div id="f-col-1721368777OGOUN" class="f:blocks f:col f-col-1721368777OGOUN f:column"><div id="f-custom-code-1721368777CdQEE" class="f:blocks f:custom-code f-custom-code-1721368777CdQEE"><span class="date-ref"><div class="pre-date"></div>  </span></div></div></div></div></div></tabs-component></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "Foxify main content",
+  "class": "foxify-main f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize main content",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1721368821jfI5L&type=regular) to edit this section."
+    }
+  ],
+  "locales": {
+    "en": {
+      "f-richtext-1721368777n8Dqq-text_html": "visual identity standards",
+      "f-heading-1721368777Du6iC-text_html": "brand guidelines",
+      "f-richtext-1721368777Dvl3V-text_html": "This document contains the rules of the communication system. Follow these rules strictly to maintain brand consistency.",
+      "f-button-1721368777G55AZ-button_label_html": "get started",
+      "f-button-1721368777Mpsts-button_label_html": "identity",
+      "f-button-1721368777t7x5p-button_label_html": "design",
+      "f-button-1721368777hOsLx-button_label_html": "visual",
+      "f-heading-1721368777CbSxP-text_html": "We don't sell sustainability, we act with conscience.",
+      "f-richtext-17213687770ydqH-text_html": "At The Future Rocks, we’re not selling sustainability, we’re implementing it. We’re setting the stage for a new generation of creative and conscious, future-forward jewelry designers with innovative practices.",
+      "f-button-1721368777PUQAC-button_label_html": "what is the future rocks?",
+      "f-button-1721368777Gefzw-button_label_html": "our position",
+      "f-button-1721368777DXyIP-button_label_html": "our voice",
+      "f-button-1721368777EFhV3-button_label_html": "curator of style",
+      "f-button-17213687778qxOt-button_label_html": "we are a community",
+      "f-heading-1721368777yqJhO-text_html": "what is the future rocks?",
+      "f-richtext-1721368777QBX4P-text_html": "THE FUTURE ROCKS is an e-commerce marketplace specializing in designer jewelry made from science-driven materials ​that share values of sustainability, innovation, and creativity. ​",
+      "f-heading-1721368777PJkZZ-text_html": "our position",
+      "f-heading-1721368777ZjfGe-text_html": "#vanitywithaconscience",
+      "f-heading-1721368777Mf18k-text_html": "curator of style",
+      "f-richtext-1721368777pcigl-text_html": "Science-driven materials are revolutionizing the jewelry industry by addressing traditional design limitations and introducing new possibilities for creativity and functionality. We are the pioneers and advocates of this transformative movement.",
+      "f-heading-1721368777YBauD-text_html": "we are a community",
+      "f-richtext-1721368777o65Ds-text_html": "Our mission is to accelerate the recognition of conscious and future-forward jewelry design that aligns perfectly with the growing consumer demand for sustainability and ethical practices.<br /><br />This mission requires collective effort and collaboration across various disciplines.",
+      "f-richtext-1721368777Lbds2-text_html": "<ul>\n<li>Industry Partnerships</li>\n<li>Alliances with Sustainability Organizations</li>\n<li>Community and Customer Engagement</li>\n<li>Educational Collaborations</li>\n<li>Advocacy and Public Relations</li>\n<li>Technological Collaboration</li>\n<li>Consumer Awareness Campaigns</li>\n</ul>",
+      "f-content-tab-1721368777ILsmM-title_html": "GET STARTED",
+      "f-button-1721380828J7AbN-button_label_html": "do not",
+      "f-button-1721380828YdhbO-button_label_html": "resources"
+    }
+  }
+}
+{% endschema %}
+  

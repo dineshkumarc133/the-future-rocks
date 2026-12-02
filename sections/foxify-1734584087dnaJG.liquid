@@ -1,0 +1,1667 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['6763a717b078d0a2a1be5b5a'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['6763a717b078d0a2a1be5b5a'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1734584087dnaJG';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+<style data-foxify-editor="foxify-custom-fonts">
+  @font-face {
+    font-family: BrownProTT-Bold-17071127825LR9n;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Bold.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: BrownProTT-Regular-1707112782cX7wj;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/BrownProTT-Regular.ttf?v=1707112779');
+  }
+  
+  @font-face {
+    font-family: Signifier-Regular-1707359576L18zD;
+    src: url('https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Signifier-Regular.otf?v=1707359573');
+  }
+  </style>
+{{ 'foxify-1734584087dnaJG.css' | asset_url | stylesheet_tag }}
+<style>a:link {
+text-decoration: none;
+}
+  .f\:maps__box .gm-style iframe+div{
+  border: none!important;
+}
+
+.f\:modal__content {
+  height: auto;
+  width: 100vw;
+}
+
+
+.f\:maps__inner .f\:maps__content, .f\:maps__inner, .f\:maps__content {
+  background-color: #1b2b27;
+}
+.f\:maps__content-wrapper, .f\:maps__content--left-middle .f\:flex .f\:inset-full .f\:container-extended{
+  border-top-color: #f8f8f8;
+  border-top-width: 10px;
+  border-top-style: solid;
+}
+.running-banner {
+  rotate: -2deg;
+  width: 130%;
+  position: relative;
+  z-index: 2;
+}
+.end-canvas {
+  position: relative;
+  z-index: 2;
+}
+.glow {
+  font-size: 14px;
+  color: #fff;
+  text-align: right;
+  -webkit-animation: glow .01s ease-in-out infinite alternate;
+  -moz-animation: glow .01s ease-in-out infinite alternate;
+  animation: glow .01s ease-in-out infinite alternate;
+}
+
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 1px rgba(255,255,255,0.2), 0 0 2px rgba(255,255,255,0.2), 0 0 3px rgba(255,255,255,0.2), 0 0 4px rgba(255,255,255,0.2), 0 0 5px rgba(255,255,255,0.2), 0 0 6px rgba(255,255,255,0.2), 0 0 7px rgba(255,255,255,0.2);
+  }
+  to {
+    text-shadow: 0 0 2px rgba(255,255,255,0.4), 0 0 3px rgba(255,255,255,0.4), 0 0 4px rgba(255,255,255,0.4), 0 0 5px rgba(255,255,255,0.4), 0 0 6px rgba(255,255,255,0.4), 0 0 7px rgba(255,255,255,0.4), 0 0 8px rgba(255,255,255,0.4);
+  }
+}
+.glow-header {
+  padding: 6%;
+  display: flex;
+  aspect-ratio: 16 / 6;
+}
+.mega-wrapper {
+  align-self: flex-end;
+}
+text-form-1:lang(ja) {
+  font-weight: 600;
+  font-size: 0.76em;
+}
+text-form-1:lang(ko) {
+  font-weight: 800;
+  font-size: 0.9em;
+}
+text-form-1{
+  color: #fff;
+  cursor: pointer
+  text-align: justify;
+  
+}
+text-form-1 span{
+  transition: .5s linear
+}
+text-form-1:hover span{
+  text-decoration: none;
+  color: #fff;
+  text-shadow: 0 0 10px #fff,
+               0 0 20px #fff, 
+               0 0 40px #fff;
+}</style>
+<div id="f-custom-code-1711090419ufiP8" class="f:blocks f:custom-code f-custom-code-1711090419ufiP8 f:mobile-hidden f:tablet-hidden f:laptop-hidden f:desk-hidden f:animated" data-animate-trigger="page_load" data-animate-name="fFadeInLeft"><style>
+html:not([lang|="en"]) #myDiv-en-form,html:not([lang|="ja"]) #myDiv-ja-form, html:not([lang|="ko"]) #myDiv-ko-form
+    { display: none!important; }
+</style> 
+
+<div lang="en" id="myDiv-en-form" class="glow-header">
+  <div class="mega-wrapper">
+  <text-form-1><span>WE</span></text-form-1>
+  <text-form-1><span>DON'T</span></text-form-1>
+  <text-form-1><span>SELL</span></text-form-1>
+  <text-form-1><span>SUSTAINABILITY</span>,</text-form-1>
+<text-form-1><span>WE</span></text-form-1>
+  <text-form-1><span>ACT</span></text-form-1>
+  <text-form-1><span>WITH</span></text-form-1>
+  <text-form-1><span>CONSCIENCE</span>.</text-form-1>
+</div>
+</div>
+
+<div lang="ja" id="myDiv-ja-form" class="glow-header">
+  <div class="mega-wrapper">
+  <text-form-1><span>私たちは</span></text-form-1>
+  <text-form-1><span>持続可能性を</span></text-form-1>
+  <text-form-1><span>販売する</span></text-form-1>
+  <text-form-1><span>のではなく</span>、</text-form-1>
+<text-form-1><span>良心をもって</span></text-form-1>
+  <text-form-1><span>行動を</span></text-form-1>
+  <text-form-1><span>しています</span>。</text-form-1>
+</div>
+</div>
+
+<div lang="ko" id="myDiv-ko-form" class="glow-header">
+  <div class="mega-wrapper">
+  <text-form-1><span>우리는</span></text-form-1>
+  <text-form-1><span>지속</span></text-form-1>
+  <text-form-1><span>가능성을</span></text-form-1>
+  <text-form-1><span>판매하는</span></text-form-1>
+<text-form-1><span>것이</span></text-form-1>
+  <text-form-1><span>아닙니다</span>.</text-form-1>
+  <text-form-1><span>다만</span>,</text-form-1>
+  <text-form-1><span>양심에</span></text-form-1>
+    <text-form-1><span>따라</span></text-form-1>
+    <text-form-1><span>행동합니다</span>.</text-form-1>
+</div>
+</div></div>{{ 'foxify-hero.css' | asset_url | stylesheet_tag }}<div id="f-hero-1734333993FL9BB" class="f:sections f:hero f-hero-1734333993FL9BB f:section--no-margin"><div class="f:container-full"><div class="f:hero__wrapper f:hero--adapt" style="--f-aspect-ratio:3;--f-aspect-ratio-mobile:0.8"><div class="f:hero__inner"><div class="f:hero__bg f:bg-image f:hero__image--desktop f:hidden md:f:block"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:3"><img srcSet="{%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=165 165w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=360 360w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=533 533w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=720 720w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=940 940w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=1066 1066w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=1500 1500w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=1780 1780w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=2000 2000w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=3000 3000w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%}&width=3840 3840w, {%- if section.settings.f-hero-1734333993FL9BB-image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/hp_laptop_kv.jpg?v=1734491042{%- endif -%} 6000w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="" loading="lazy" width="6000" height="2000"/></f-image></div><div class="f:hero__bg f:bg-image f:hero__image--mobile md:f:hidden"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=165 165w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=360 360w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=533 533w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=720 720w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=940 940w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=1066 1066w, {%- if section.settings.f-hero-1734333993FL9BB-mobile_image != blank -%}{{ section.settings.f-hero-1734333993FL9BB-mobile_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%} 1440w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="VS model_crop_10.jpg" loading="lazy" width="1440" height="1800"/></f-image></div><div class="f:hero__content-wrapper f:hero__content--middle-left f:flex f:inset-full f:container-extended"><div class="f:hero__content"></div></div></div></div></div></div><div id="f-text-section-17112370007FDCe" class="f:sections f:text-section f-text-section-17112370007FDCe f:animated" data-animate-trigger="page_load" data-animate-name="fFadeInLeft"><div class="f:container-full"><div id="f-grid-1711237011FjLOz" class="f:blocks f:grid f-grid-1711237011FjLOz" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1711237011C2zt4" class="f:blocks f:col f-col-1711237011C2zt4 f:column"><div id="f-richtext-1711237011j24ud" class="f:blocks f:richtext f-richtext-1711237011j24ud f:content-block f:gs-subheading f:rte">{{ section.settings.f-richtext-1711237011j24ud-text }}</div><h1 id="f-heading-1711237011OpzA6" class="f:blocks f:heading f-heading-1711237011OpzA6 f:content-block f:gs-mega-title"><span>{{ section.settings.f-heading-1711237011OpzA6-text }}</span></h1><div id="f-richtext-1711237011XYTwx" class="f:blocks f:richtext f-richtext-1711237011XYTwx f:content-block f:gs-body-text f:rte">{{ section.settings.f-richtext-1711237011XYTwx-text }}</div><a id="f-button-1734334637U9WoZ" class="f:blocks f:button f-button-1734334637U9WoZ f:gs-outline-button f:btn"><span>{{ section.settings.f-button-1734334637U9WoZ-button_label }}</span></a></div></div></div></div><div id="f-custom-section-1711238351Kgk8d" class="f:sections f:custom-section f-custom-section-1711238351Kgk8d"><div class="f:container-full"><div id="f-grid-1711238351YiV6I" class="f:blocks f:grid f-grid-1711238351YiV6I" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 7fr) minmax(0, 5fr);--f-grid-columns-lg:minmax(0, 7fr) minmax(0, 5fr);--f-grid-columns-xl:minmax(0, 7fr) minmax(0, 5fr)"><div id="f-col-1711238351BfFs2" class="f:blocks f:col f-col-1711238351BfFs2 f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><div id="f-image-1734335647eiNMa" class="f:blocks f-image-1734335647eiNMa f:custom-section__image f:image-block"><f-image class="f:image " style="--f-aspect-ratio:1.2493677288821448"><img srcSet="{%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=165 165w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=360 360w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=533 533w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=720 720w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=940 940w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=1500 1500w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=1780 1780w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%}&width=2000 2000w, {%- if section.settings.f-image-1734335647eiNMa-image != blank -%}{{ section.settings.f-image-1734335647eiNMa-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/greek_model.jpg?v=1735609932{%- endif -%} 2470w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="greek_model.jpg" loading="lazy" width="2470" height="1977"/></f-image></div></div><div id="f-col-1711238351TCeBB" class="f:blocks f:col f-col-1711238351TCeBB f:column" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInLeft"><h2 id="f-heading-1711238432GDcds" class="f:blocks f:heading f-heading-1711238432GDcds f:content-block f:gs-heading-1"><span>{{ section.settings.f-heading-1711238432GDcds-text }}</span></h2>{{ 'foxify-swiper.css' | asset_url | stylesheet_tag }}{{ 'foxify-testimonials.css' | asset_url | stylesheet_tag }}<div id="f-testimonial-items-1734578199lHLrV" class="f:testimonial f:testimonial--layout-2 f:blocks f:testimonial-items f-testimonial-items-1734578199lHLrV f:mobile-hidden f:tablet-hidden" data-layout="2"><f-testimonial class="f:testimonial__wrapper" data-child-length="13"><f-swiper-component class="f:swiper f:testimonial__main-content f:swiper__controls-center" data-child-order="" data-child-length="13" data-swiper-options="{&quot;slidesPerView&quot;:1,&quot;navigation&quot;:true,&quot;pagination&quot;:false,&quot;loop&quot;:false,&quot;autoplay&quot;:false,&quot;paginationType&quot;:&quot;fraction&quot;,&quot;breakpoints&quot;:{&quot;768&quot;:{&quot;slidesPerView&quot;:1},&quot;1280&quot;:{&quot;slidesPerView&quot;:1}}}" data-pagination-type="fraction" data-layout="2" data-enable-custom-controls="false" data-custom-navigation-id=""><div class="f:swiper-container"><div class="f:swiper-wrapper"><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-1" data-slide-index="0"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-1" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Hebe neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-2" data-slide-index="1"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-2" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%} 1080w" alt="Hera neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-3" data-slide-index="2"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-3" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Athena neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-4" data-slide-index="3"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-4" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Phoebe neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-5" data-slide-index="4"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-5" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Gaia neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-6" data-slide-index="5"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-6" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%} 1080w" alt="Artemis neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-7" data-slide-index="6"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-7" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Nyx charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-8" data-slide-index="7"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-8" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Astra charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-9" data-slide-index="8"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-9" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Perse charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-10" data-slide-index="9"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-10" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Clio charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-11" data-slide-index="10"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-11" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%} 1080w" alt="Iris charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-12" data-slide-index="11"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-12" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%} 1080w" alt="Aphrodite charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734578199lHLrV-Item-13" data-slide-index="12"><div data-block-id="f-testimonial-items-1734578199lHLrV" data-item-id="Item-13" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Selene charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-bio }}</div></div></div></div></div></div></div><div class="f:swiper-controls f:swiper-pagination--fraction"><div class="f:swiper-controls__inner"><div class="f:swiper-button f:swiper-button-prev"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1875 9H2.8125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.875 3.9375L2.8125 9L7.875 14.0625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="f:swiper-pagination f:hidden"></div><div class="f:swiper-button f:swiper-button-next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.8125 9H15.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.125 3.9375L15.1875 9L10.125 14.0625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div></div></f-swiper-component></f-testimonial></div><div id="f-richtext-1711238435JkWyc" class="f:blocks f:richtext f-richtext-1711238435JkWyc f:content-block f:gs-body-text f:rte">{{ section.settings.f-richtext-1711238435JkWyc-text }}</div></div></div></div></div><div id="f-testimonial-1734576007mxwR3" class="f:sections f:testimonial f-testimonial-1734576007mxwR3 f:laptop-hidden f:desk-hidden"><div class="f:container-full">{{ 'foxify-swiper.css' | asset_url | stylesheet_tag }}{{ 'foxify-testimonials.css' | asset_url | stylesheet_tag }}<div id="f-testimonial-items-1734576007Kn84n" class="f:testimonial f:testimonial--layout-2 f:blocks f:testimonial-items f-testimonial-items-1734576007Kn84n" data-layout="2"><f-testimonial class="f:testimonial__wrapper" data-child-length="13"><f-swiper-component class="f:swiper f:testimonial__main-content f:swiper__controls-center" data-child-order="" data-child-length="13" data-swiper-options="{&quot;slidesPerView&quot;:1,&quot;navigation&quot;:true,&quot;pagination&quot;:false,&quot;loop&quot;:true,&quot;autoplay&quot;:false,&quot;paginationType&quot;:&quot;fraction&quot;,&quot;breakpoints&quot;:{&quot;768&quot;:{&quot;slidesPerView&quot;:2},&quot;1280&quot;:{&quot;slidesPerView&quot;:3}}}" data-pagination-type="fraction" data-layout="2" data-enable-custom-controls="false" data-custom-navigation-id=""><div class="f:swiper-container"><div class="f:swiper-wrapper"><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-1" data-slide-index="0"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-1" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hebe_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Hebe neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-2" data-slide-index="1"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-2" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Hera_neckalce.jpg?v=1734575842{%- endif -%} 1080w" alt="Hera neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-3" data-slide-index="2"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-3" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Athena_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Athena neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-4" data-slide-index="3"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-4" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Phoebe_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Phoebe neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-5" data-slide-index="4"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-5" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Gaia_neckalce.jpg?v=1734575843{%- endif -%} 1080w" alt="Gaia neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-6" data-slide-index="5"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-6" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Artemis_neckalce.jpg?v=1734575842{%- endif -%} 1080w" alt="Artemis neckalce.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-7" data-slide-index="6"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-7" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Nyx_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Nyx charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-8" data-slide-index="7"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-8" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Astra_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Astra charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-9" data-slide-index="8"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-9" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Perse_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Perse charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-10" data-slide-index="9"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-10" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Clio_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Clio charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-11" data-slide-index="10"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-11" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Iris_charm_EN.jpg?v=1734575843{%- endif -%} 1080w" alt="Iris charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-12" data-slide-index="11"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-12" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Aphrodite_charm_EN.jpg?v=1734575843{%- endif -%} 1080w" alt="Aphrodite charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-bio }}</div></div></div></div></div></div><div class="f:swiper-slide" data-slide-id="f-testimonial-items-1734576007Kn84n-Item-13" data-slide-index="12"><div data-block-id="f-testimonial-items-1734576007Kn84n" data-item-id="Item-13" class="f:testimonial-item"><div class="f:testimonial-item__thumbnail"><div class="f:image f:w-full f:h-full" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=165 165w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=360 360w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=533 533w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=720 720w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=940 940w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%}&width=1066 1066w, {%- if section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image != blank -%}{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/Selene_charm_EN.jpg?v=1734575842{%- endif -%} 1080w" alt="Selene charm_EN.jpg" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" width="1080" height="1350"/></div></div><div class="f:testimonial-item__inner f:testimonial__box"><div class="f:testimonial-item__bottom"><div class="f:testimonial-item__info"><div class="f:testimonial-item__author">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-author }}</div><div class="f:testimonial-item__bio">{{ section.settings.f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-bio }}</div></div></div></div></div></div></div><div class="f:swiper-controls f:swiper-pagination--fraction"><div class="f:swiper-controls__inner"><div class="f:swiper-button f:swiper-button-prev"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.1875 9H2.8125" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.875 3.9375L2.8125 9L7.875 14.0625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="f:swiper-pagination f:hidden"></div><div class="f:swiper-button f:swiper-button-next"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.8125 9H15.1875" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.125 3.9375L15.1875 9L10.125 14.0625" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div></div></div></f-swiper-component></f-testimonial></div></div></div><div id="f-text-section-1734666561jYuKG" class="f:sections f:text-section f-text-section-1734666561jYuKG f:animated" data-animate-trigger="page_load" data-animate-name="fFadeInLeft"><div class="f:container-full"><div id="f-grid-1734666561iaaCr" class="f:blocks f:grid f-grid-1734666561iaaCr" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1734666561TkxNO" class="f:blocks f:col f-col-1734666561TkxNO f:column"><h1 id="f-heading-1734666561u6g64" class="f:blocks f:heading f-heading-1734666561u6g64 f:content-block f:gs-heading-1"><span>{{ section.settings.f-heading-1734666561u6g64-text }}</span></h1><div id="f-richtext-1734666561ny0rv" class="f:blocks f:richtext f-richtext-1734666561ny0rv f:content-block f:gs-body-text f:rte">{{ section.settings.f-richtext-1734666561ny0rv-text }}</div></div></div></div></div><div id="f-custom-section-1734579838q1uDB" class="f:sections f:custom-section f-custom-section-1734579838q1uDB"><div class="f:container-full"><div id="f-grid-17345798389GWww" class="f:blocks f:grid f-grid-17345798389GWww" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-lg:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);--f-grid-columns-xl:minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)"><div id="f-col-17345802558Lhcf" class="f:blocks f:col f-col-17345802558Lhcf f:column"><div id="f-lookbook-item-1734580255NGmey" class="f:blocks f:lookbook-item f-lookbook-item-1734580255NGmey">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:0.8"><f-image class="f:image " style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=165 165w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=360 360w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=533 533w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=720 720w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=940 940w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%}&width=1066 1066w, {%- if section.settings.f-lookbook-item-1734580255NGmey-image != blank -%}{{ section.settings.f-lookbook-item-1734580255NGmey-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_16_b0a7ea69-cd75-4545-b1db-a5bc2bdf7c04.jpg?v=1734580364{%- endif -%} 1440w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="VS model_crop_16.jpg" loading="lazy" width="1440" height="1800"/></f-image></div></div></div></div><h3 id="f-heading-1734666937JSMUZ" class="f:blocks f:heading f-heading-1734666937JSMUZ f:content-block f:gs-heading-2"><span>{{ section.settings.f-heading-1734666937JSMUZ-text }}</span></h3></div><div id="f-col-1734579838r8dL5" class="f:blocks f:col f-col-1734579838r8dL5 f:column"><div id="f-lookbook-item-1734579842B9ryv" class="f:blocks f:lookbook-item f-lookbook-item-1734579842B9ryv">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:0.8"><f-image class="f:image " style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=165 165w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=360 360w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=533 533w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=720 720w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=940 940w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%}&width=1066 1066w, {%- if section.settings.f-lookbook-item-1734579842B9ryv-image != blank -%}{{ section.settings.f-lookbook-item-1734579842B9ryv-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_10_b4c25bd1-7f01-4ad0-91b4-9fc4df1e0ca2.jpg?v=1734580598{%- endif -%} 1440w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="VS model_crop_10.jpg" loading="lazy" width="1440" height="1800"/></f-image></div></div></div></div><h3 id="f-heading-1734666940IpGOk" class="f:blocks f:heading f-heading-1734666940IpGOk f:content-block f:gs-heading-2"><span>{{ section.settings.f-heading-1734666940IpGOk-text }}</span></h3></div><div id="f-col-17345802400gmWL" class="f:blocks f:col f-col-17345802400gmWL f:column"><div id="f-lookbook-item-1734580240FRfEn" class="f:blocks f:lookbook-item f-lookbook-item-1734580240FRfEn">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:0.8"><f-image class="f:image " style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=165 165w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=360 360w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=533 533w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=720 720w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=940 940w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%}&width=1066 1066w, {%- if section.settings.f-lookbook-item-1734580240FRfEn-image != blank -%}{{ section.settings.f-lookbook-item-1734580240FRfEn-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_4_6b0e358c-29cb-457e-84bd-3fa4fdcc9193.jpg?v=1734580687{%- endif -%} 1440w" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="VS model_crop_4.jpg" loading="lazy" width="1440" height="1800"/></f-image></div></div></div></div><h3 id="f-heading-1734666944tOuZe" class="f:blocks f:heading f-heading-1734666944tOuZe f:content-block f:gs-heading-2"><span>{{ section.settings.f-heading-1734666944tOuZe-text }}</span></h3></div></div></div></div><div id="f-text-section-1734340529Ch1OH" class="f:sections f:text-section f-text-section-1734340529Ch1OH"><div class="f:container-narrow"><div id="f-grid-1734340529FHfVW" class="f:blocks f:grid f-grid-1734340529FHfVW" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1734340529TsD36" class="f:blocks f:col f-col-1734340529TsD36 f:column"><h2 id="f-heading-1734340529lOYvA" class="f:blocks f:heading f-heading-1734340529lOYvA f:content-block f:gs-heading-1"><span>{{ section.settings.f-heading-1734340529lOYvA-text }}</span></h2><div id="f-richtext-1734340529CV9P5" class="f:blocks f:richtext f-richtext-1734340529CV9P5 f:content-block f:gs-body-text f:rte">{{ section.settings.f-richtext-1734340529CV9P5-text }}</div></div></div></div></div><div id="f-image-cards-1734579147RZ1rD" class="f:sections f:image-cards f-image-cards-1734579147RZ1rD" data-animate-trigger="scroll_into_view" data-animate-name="fFadeInUp"><div class="f:container"><div class="f:image-cards__wrapper f:image-cards__layout-2 f:mobile-swiper" style="--f-grid-gap:20px;--f-grid-gap-mobile:10px;--swiper-column-width:66vw"><div id="f-image-card-block-17345791470uTmX" class="f:blocks f:image-card-block f-image-card-block-17345791470uTmX">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper" style="--f-aspect-ratio:0.8;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=165 165w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=360 360w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=533 533w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=720 720w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=940 940w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-card-block-17345791470uTmX-image != blank -%}{{ section.settings.f-image-card-block-17345791470uTmX-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_01.jpg?v=1734581072{%- endif -%} 1080w" sizes="100vw" alt="material_p_01.jpg" loading="lazy" width="1080" height="1350"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--right-bottom f:flex f:inset-full"><div class="f:image-card__content"><div id="f-richtext-1735551297BfIfJ" class="f:blocks f:richtext f-richtext-1735551297BfIfJ f:content-block f:gs-body-text f:rte">{{ section.settings.f-richtext-1735551297BfIfJ-text }}</div></div></div></div></div></div></div><div id="f-image-card-block-17345791475jcqb" class="f:blocks f:image-card-block f-image-card-block-17345791475jcqb">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper" style="--f-aspect-ratio:0.8;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=165 165w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=360 360w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=533 533w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=720 720w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=940 940w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-card-block-17345791475jcqb-image != blank -%}{{ section.settings.f-image-card-block-17345791475jcqb-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_04_24c0adac-ca1f-4dab-bb95-2adcfb77a410.jpg?v=1734581356{%- endif -%} 1080w" sizes="100vw" alt="material_p_04.jpg" loading="lazy" width="1080" height="1350"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--right-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1734579147hBriQ" class="f:blocks f:button f-button-1734579147hBriQ f:gs-link-button f:btn f:modal-opener" aria-haspopup="true" aria-label="Open dialog modal" href="#foxify-modal-f-button-1734579147hBriQ"><span>{{ section.settings.f-button-1734579147hBriQ-button_label }}</span></a><f-modal-dialog id="foxify-modal-f-button-1734579147hBriQ" class="f:modal " style="--modal-width:550px"><div class="f:modal__content" role="dialog" aria-modal="true" tabindex="-1"><div class="f:modal__inner f:scroll-container"><button id="f:ModalClose-f-button-1734579147hBriQ" type="button" class="f:modal__close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="f-icon-svg f-icon--medium  f-icon-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div><img src="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/studio_004_foam.jpg?v=1711360158" alt="" /></div><template></template></div></div></f-modal-dialog></div></div></div></div></div></div><div id="f-image-card-block-1734579147dvf5y" class="f:blocks f:image-card-block f-image-card-block-1734579147dvf5y">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper" style="--f-aspect-ratio:0.8;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=165 165w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=360 360w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=533 533w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=720 720w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=940 940w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-card-block-1734579147dvf5y-image != blank -%}{{ section.settings.f-image-card-block-1734579147dvf5y-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_11_c56a7681-87a1-4583-ad4e-ba9f7d4bf377.jpg?v=1734580399{%- endif -%} 1440w" sizes="100vw" alt="VS model_crop_11.jpg" loading="lazy" width="1440" height="1800"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--right-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1734579147jvRtr" class="f:blocks f:button f-button-1734579147jvRtr f:gs-link-button f:btn f:modal-opener" aria-haspopup="true" aria-label="Open dialog modal" href="#foxify-modal-f-button-1734579147jvRtr"><span>{{ section.settings.f-button-1734579147jvRtr-button_label }}</span></a><f-modal-dialog id="foxify-modal-f-button-1734579147jvRtr" class="f:modal " style="--modal-width:550px"><div class="f:modal__content" role="dialog" aria-modal="true" tabindex="-1"><div class="f:modal__inner f:scroll-container"><button id="f:ModalClose-f-button-1734579147jvRtr" type="button" class="f:modal__close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="f-icon-svg f-icon--medium  f-icon-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div><img src="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/PeterVinther_SHELLWARE_134.jpg?v=1711360158" alt="" /></div><template></template></div></div></f-modal-dialog></div></div></div></div></div></div><div id="f-image-card-block-1734579147TEPHN" class="f:blocks f:image-card-block f-image-card-block-1734579147TEPHN">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper" style="--f-aspect-ratio:0.8;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=165 165w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=360 360w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=533 533w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=720 720w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=940 940w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-card-block-1734579147TEPHN-image != blank -%}{{ section.settings.f-image-card-block-1734579147TEPHN-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/VS_model_crop_7_3869f64e-1cc3-480d-aa0a-dad7cc3aaabe.jpg?v=1734580487{%- endif -%} 1440w" sizes="100vw" alt="VS model_crop_7.jpg" loading="lazy" width="1440" height="1800"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--right-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1734579147UAtJu" class="f:blocks f:button f-button-1734579147UAtJu f:gs-link-button f:btn f:modal-opener" aria-haspopup="true" aria-label="Open dialog modal" href="#foxify-modal-f-button-1734579147UAtJu"><span>{{ section.settings.f-button-1734579147UAtJu-button_label }}</span></a><f-modal-dialog id="foxify-modal-f-button-1734579147UAtJu" class="f:modal " style="--modal-width:550px"><div class="f:modal__content" role="dialog" aria-modal="true" tabindex="-1"><div class="f:modal__inner f:scroll-container"><button id="f:ModalClose-f-button-1734579147UAtJu" type="button" class="f:modal__close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="f-icon-svg f-icon--medium  f-icon-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div><img src="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/IMG_5277-1_gesleept.jpg?v=1711360159" alt="" width="1486" height="2230" /></div><template></template></div></div></f-modal-dialog></div></div></div></div></div></div><div id="f-image-card-block-17345791471RFxZ" class="f:blocks f:image-card-block f-image-card-block-17345791471RFxZ">{{ 'foxify-image-card.css' | asset_url | stylesheet_tag }}<div class="f:image-card"><div class="f:image-card__wrapper" style="--f-aspect-ratio:0.8;--f-aspect-ratio-mobile:0.8"><div class="f:image-card__inner"><div class="f:image-card__bg f:bg-image"><f-image class="f:image f:bg-image" style="--f-aspect-ratio:0.8"><img srcSet="{%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=165 165w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=360 360w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=533 533w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=720 720w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=940 940w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%}&width=1066 1066w, {%- if section.settings.f-image-card-block-17345791471RFxZ-image != blank -%}{{ section.settings.f-image-card-block-17345791471RFxZ-image | image_url }}{%- else -%}https://cdn.shopify.com/s/files/1/0619/6150/2869/files/material_p_05_ad3abb47-03c0-4122-acbf-1e94a5a554bc.jpg?v=1734581881{%- endif -%} 1080w" sizes="100vw" alt="material_p_05.jpg" loading="lazy" width="1080" height="1350"/></f-image></div><div class="f:image-card__content-wrapper f:image-card__content--right-bottom f:flex f:inset-full"><div class="f:image-card__content"><a id="f-button-1734579147vznwv" class="f:blocks f:button f-button-1734579147vznwv f:gs-link-button f:btn f:modal-opener" aria-haspopup="true" aria-label="Open dialog modal" href="#foxify-modal-f-button-1734579147vznwv"><span>{{ section.settings.f-button-1734579147vznwv-button_label }}</span></a><f-modal-dialog id="foxify-modal-f-button-1734579147vznwv" class="f:modal " style="--modal-width:550px"><div class="f:modal__content" role="dialog" aria-modal="true" tabindex="-1"><div class="f:modal__inner f:scroll-container"><button id="f:ModalClose-f-button-1734579147vznwv" type="button" class="f:modal__close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="f-icon-svg f-icon--medium  f-icon-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div><img src="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/PeterVinther_SHELLWARE_153.jpg?v=1711360158" alt="" /></div><template></template></div></div></f-modal-dialog></div></div></div></div></div></div></div></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "[Foxify] Goddess LP",
+  "class": "foxify-section f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize section",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1734584087dnaJG&type=section) to edit this section."
+    },
+    {
+      "type": "image_picker",
+      "id": "f-hero-1734333993FL9BB-image",
+      "label": "Image banner: Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-hero-1734333993FL9BB-mobile_image",
+      "label": "Image banner: Mobile image"
+    },
+    {
+      "type": "richtext",
+      "id": "f-richtext-1711237011j24ud-text",
+      "label": "Text: Text",
+      "default": "<p>Design Lab</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1711237011OpzA6-text",
+      "label": "Heading: Text",
+      "default": "The Goddess Collection"
+    },
+    {
+      "type": "richtext",
+      "id": "f-richtext-1711237011XYTwx-text",
+      "label": "Text: Text",
+      "default": "<p>The Goddess Collection captures the essence of femininity, strength, and timeless beauty, empowering wearers to tap into their inner strength as the new year unfolds. It represents a journey of self-discovery, empowering wearers to express their unique beauty and radiate with confidence.</p>"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734334637U9WoZ-button_label",
+      "label": "Button: Button label",
+      "default": "View Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "f-richtext-1711170628NwKw6-text",
+      "label": "Text: Text",
+      "default": "see you soon"
+    },
+    {
+      "type": "textarea",
+      "id": "f-richtext-1711171724AxMYb-text",
+      "label": "Text: Text",
+      "default": "#vanitywithaconscience"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-1734335647eiNMa-image",
+      "label": "Image: Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1711238432GDcds-text",
+      "label": "Heading: Text",
+      "default": "Ancient Archetypes<br>Modern Design"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 3"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-author",
+      "label": "Author",
+      "default": "Hebe"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-bio",
+      "label": "Bio",
+      "default": "The goddess of youth"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 6"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-author",
+      "label": "Author",
+      "default": "Hera"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-bio",
+      "label": "Bio",
+      "default": "The goddess of marriage, family, childbirth"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 9"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-author",
+      "label": "Author",
+      "default": "Athena"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-bio",
+      "label": "Bio",
+      "default": "The goddess of wisdom"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 12"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-author",
+      "label": "Author",
+      "default": "Phoebe"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-bio",
+      "label": "Bio",
+      "default": "The goddess of intellect"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 15"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-author",
+      "label": "Author",
+      "default": "Gaia"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-bio",
+      "label": "Bio",
+      "default": "The goddess of Earth, mother of all life"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 18"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-author",
+      "label": "Author",
+      "default": "Artemis"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-bio",
+      "label": "Bio",
+      "default": "The goddess of wilderness, and wild animals"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 21"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-author",
+      "label": "Author",
+      "default": "Nyx"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-bio",
+      "label": "Bio",
+      "default": "The goddess of the night"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 24"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-author",
+      "label": "Author",
+      "default": "Astra"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-bio",
+      "label": "Bio",
+      "default": "The virgin goddess of justice"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 27"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-author",
+      "label": "Author",
+      "default": "Perse"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-bio",
+      "label": "Bio",
+      "default": "Married Helios, the sun god, and later gave birth to the goddess Circe"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 30"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-author",
+      "label": "Author",
+      "default": "Clio"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-bio",
+      "label": "Bio",
+      "default": "The goddess of music, song and dance"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 33"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-author",
+      "label": "Author",
+      "default": "Iris"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-bio",
+      "label": "Bio",
+      "default": "The goddess of the rainbow and the messenger of the Olympian gods"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 36"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-author",
+      "label": "Author",
+      "default": "Aphrodite"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-bio",
+      "label": "Bio",
+      "default": "The goddess of love and beauty"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 39"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-author",
+      "label": "Author",
+      "default": "Selene"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-bio",
+      "label": "Bio",
+      "default": "The goddess of the moon"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734578199lHLrV-heading",
+      "label": "Testimonial content: Text",
+      "default": "Example heading"
+    },
+    {
+      "type": "richtext",
+      "id": "f-testimonial-items-1734578199lHLrV-text",
+      "label": "Testimonial content: Text",
+      "default": "<p>Use this text to describe your section.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "f-richtext-1711238435JkWyc-text",
+      "label": "Text: Text",
+      "default": "Named after goddesses, this collection features six chain necklaces and seven unique modular charms. Each piece evokes a dialogue between femininity and empowerment, celebrating the strength and beauty of women throughout time."
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 3"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-author",
+      "label": "Author",
+      "default": "Hebe"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-bio",
+      "label": "Bio",
+      "default": "The goddess of youth"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 6"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-author",
+      "label": "Author",
+      "default": "Hera"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-bio",
+      "label": "Bio",
+      "default": "The goddess of marriage, family, childbirth"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 9"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-author",
+      "label": "Author",
+      "default": "Athena"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-bio",
+      "label": "Bio",
+      "default": "The goddess of wisdom"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 12"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-author",
+      "label": "Author",
+      "default": "Phoebe"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-bio",
+      "label": "Bio",
+      "default": "The goddess of intellect"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 15"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-author",
+      "label": "Author",
+      "default": "Gaia"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-bio",
+      "label": "Bio",
+      "default": "The goddess of Earth, mother of all life"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 18"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-author",
+      "label": "Author",
+      "default": "Artemis"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-bio",
+      "label": "Bio",
+      "default": "The goddess of wild animals"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 21"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-author",
+      "label": "Author",
+      "default": "Nyx"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-bio",
+      "label": "Bio",
+      "default": "The goddess of the night"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 24"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-author",
+      "label": "Author",
+      "default": "Astra"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-bio",
+      "label": "Bio",
+      "default": "The virgin goddess of justic"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 27"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-author",
+      "label": "Author",
+      "default": "Perse"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-bio",
+      "label": "Bio",
+      "default": "Married Helios, the sun god, and later gave birth to the goddess Circe"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 30"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-author",
+      "label": "Author",
+      "default": "Clio"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-bio",
+      "label": "Bio",
+      "default": "The goddess of music, song and dance"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 33"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-author",
+      "label": "Author",
+      "default": "Iris"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-bio",
+      "label": "Bio",
+      "default": "The goddess of the rainbow and the messenger of the Olympian gods"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 36"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-author",
+      "label": "Author",
+      "default": "Aphrodite"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-bio",
+      "label": "Bio",
+      "default": "The goddess of love and beauty"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial content: Item 39"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-author",
+      "label": "Author",
+      "default": "Selene"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-large_image",
+      "label": "Large image"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-bio",
+      "label": "Bio",
+      "default": "The goddess of the moon"
+    },
+    {
+      "type": "text",
+      "id": "f-testimonial-items-1734576007Kn84n-heading",
+      "label": "Testimonial content: Text",
+      "default": "Example heading"
+    },
+    {
+      "type": "richtext",
+      "id": "f-testimonial-items-1734576007Kn84n-text",
+      "label": "Testimonial content: Text",
+      "default": "<p>Use this text to describe your section.</p>"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711324026mLw9q-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711238145IY6n3-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-171136169456jk8-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711238145hcLbw-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711325929ka9ic-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711238145lScv4-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711325933NrhJj-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711238145PcuWj-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711325935sApo0-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711238145JMA7O-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-171136125344JOF-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711361253wKAYF-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-17113612537tD6M-button_label",
+      "label": "Button: Button label",
+      "default": "instagram"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253Gm6Bg-button_label",
+      "label": "Button: Button label",
+      "default": "facebook"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253aqLa4-button_label",
+      "label": "Button: Button label",
+      "default": "linkedin"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253ntO3d-button_label",
+      "label": "Button: Button label",
+      "default": "email"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-17113612530a1sX-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253tdFE8-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711361253g5L3S-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253TxgHi-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-171136125343GMp-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1711361253kqiyU-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1711361253xRtga-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734666561u6g64-text",
+      "label": "Heading: Text",
+      "default": "Change your style in a snap"
+    },
+    {
+      "type": "richtext",
+      "id": "f-richtext-1734666561ny0rv-text",
+      "label": "Text: Text",
+      "default": "<p>Mix and match charms and adjust necklace lengths for a personalized touch, making each piece ideal for any occasion.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-lookbook-item-1734580255NGmey-image",
+      "label": "Lookbook item: Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734666937JSMUZ-text",
+      "label": "Heading: Text",
+      "default": "Rest"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-lookbook-item-1734579842B9ryv-image",
+      "label": "Lookbook item: Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734666940IpGOk-text",
+      "label": "Heading: Text",
+      "default": "Work"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-lookbook-item-1734580240FRfEn-image",
+      "label": "Lookbook item: Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734666944tOuZe-text",
+      "label": "Heading: Text",
+      "default": "Workout"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-lookbook-item-1734579783rYDQQ-image",
+      "label": "Lookbook item: Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734579783W2F3B-text",
+      "label": "Heading: Text",
+      "default": "Work"
+    },
+    {
+      "type": "textarea",
+      "id": "f-richtext-17345797833uzEQ-text",
+      "label": "Text: Text",
+      "default": "Step into work with confidence."
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579783COvF9-button_label",
+      "label": "Button: Button label",
+      "default": "Get the Look"
+    },
+    {
+      "type": "richtext",
+      "id": "f-richtext-1734340529jAGEs-text",
+      "label": "Text: Text",
+      "default": "<p>Add a tagline</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1734340529lOYvA-text",
+      "label": "Heading: Text",
+      "default": "Timeless Modularity"
+    },
+    {
+      "type": "richtext",
+      "id": "f-richtext-1734340529CV9P5-text",
+      "label": "Text: Text",
+      "default": "<p>Available in 18k yellow gold vermeil and rhodium-plated sterling silver for lasting durability and a tarnish-resistant finish.</p>"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734340529c2m2Z-button_label",
+      "label": "Button: Button label",
+      "default": "Button label"
+    },
+    {
+      "type": "textarea",
+      "id": "f-richtext-1735551297BfIfJ-text",
+      "label": "Text: Text",
+      "default": "Sparkling with lab-grown white sapphires, these charms range from 0.60ct to 8cts."
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579147RZiVn-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-17345791470uTmX-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579147hBriQ-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-17345791475jcqb-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579147UAtJu-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1734579147TEPHN-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579147jvRtr-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-1734579147dvf5y-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "f-button-1734579147vznwv-button_label",
+      "label": "Button: Button label",
+      "default": "+"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-image-card-block-17345791471RFxZ-image",
+      "label": "Banner: Desktop image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1711183908vceyp-text",
+      "label": "Heading: Text",
+      "default": "what's in store"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 2"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-01-title",
+      "label": "Text",
+      "default": "<p>\"A Bacelona-based jewelry label that contributes to a positive impact on the planet, without compromising style.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-01-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 4"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-02-title",
+      "label": "Text",
+      "default": "<p>\"A French luxury label that pioneers the future of carbon-neutral jewelry.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-02-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 6"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-03-title",
+      "label": "Text",
+      "default": "<p>\"Switzerland’s LOEV offers a nod to modern icons of empowerment.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-03-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 8"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-04-title",
+      "label": "Text",
+      "default": "<p>\"Breathes new life into vintage jewelry pieces from a Hong Kong family-owned pawnshop.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-04-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 10"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-05-title",
+      "label": "Text",
+      "default": "<p>\"Parisian label Loyal.e celebrates gender-free styles that underpin the brand's liberated, convention-breaking ethos.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-05-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 12"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-1-title",
+      "label": "Text",
+      "default": "<p>\"Established in 2018, Lightbox is a cutting-edge lab-grown diamond brand that provides stylish, yet accessible jewelry.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-1-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 14"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-2-title",
+      "label": "Text",
+      "default": "<p>\"Germany-based Maren aims to tell a story about love, passion, and nature through each of the brand’s creations.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-2-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 16"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-3-title",
+      "label": "Text",
+      "default": "<p>\"Italian for \"in the balance\", Inbilico finds the balance between old traditions and futuristic designs.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-3-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 18"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-4-title",
+      "label": "Text",
+      "default": "<p>\"The Spanish jewelry label takes pride in total transparency and believing that each piece of jewelry is its objet d'art.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-1711183908qkpjM-press_list-Item-4-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 2"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-1-title",
+      "label": "Title",
+      "default": "mimoke"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-1-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 4"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-2-title",
+      "label": "Title",
+      "default": "unsaid"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-2-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 6"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-3-title",
+      "label": "Title",
+      "default": "loev"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-3-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 8"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-4-title",
+      "label": "Title",
+      "default": "maazi"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-4-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 10"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-5-title",
+      "label": "Title",
+      "default": "loyal.e paris"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-5-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 12"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-6-title",
+      "label": "Title",
+      "default": "lightbox"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-6-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 14"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-7-title",
+      "label": "Title",
+      "default": "maren"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-7-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 16"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-8-title",
+      "label": "Title",
+      "default": "inbilico"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-8-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Collection grid: Item 18"
+    },
+    {
+      "type": "text",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-9-title",
+      "label": "Title",
+      "default": "rever"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-collection-list-items-1711166635UhWvE-collection_list-Collection-9-image",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "f-heading-1711160747xAfil-text",
+      "label": "Heading: Text",
+      "default": "what's in store"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 2"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-01-title",
+      "label": "Text",
+      "default": "<p>\"A Bacelona-based jewelry label that contributes to a positive impact on the planet, without compromising style.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-01-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 4"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-02-title",
+      "label": "Text",
+      "default": "<p>\"A French luxury label that pioneers the future of carbon-neutral jewelry.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-02-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 6"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-03-title",
+      "label": "Text",
+      "default": "<p>\"Switzerland’s LOEV offers a nod to modern icons of empowerment.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-03-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 8"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-04-title",
+      "label": "Text",
+      "default": "<p>\"Breathes new life into vintage jewelry pieces from a Hong Kong family-owned pawnshop.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-04-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 10"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-05-title",
+      "label": "Text",
+      "default": "<p>\"Parisian label Loyal.e celebrates gender-free styles that underpin the brand's liberated, convention-breaking ethos.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-05-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 12"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-1-title",
+      "label": "Text",
+      "default": "<p>\"Established in 2018, Lightbox is a cutting-edge lab-grown diamond brand that provides stylish, yet accessible jewelry.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-1-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 14"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-2-title",
+      "label": "Text",
+      "default": "<p>\"Germany-based Maren aims to tell a story about love, passion, and nature through each of the brand’s creations.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-2-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 16"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-3-title",
+      "label": "Text",
+      "default": "<p>\"Italian for \"in the balance\", Inbilico finds the balance between old traditions and futuristic designs.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-3-image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Press content: Item 18"
+    },
+    {
+      "type": "richtext",
+      "id": "f-press-content-171116074741s1c-press_list-Item-4-title",
+      "label": "Text",
+      "default": "<p>\"The Spanish jewelry label takes pride in total transparency and believing that each piece of jewelry is its objet d'art.\"</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "f-press-content-171116074741s1c-press_list-Item-4-image",
+      "label": "Image"
+    }
+  ],
+  "locales": {
+    "en": {
+      "f-richtext-1711237011j24ud-text_html": "<p>Design Lab</p>",
+      "f-heading-1711237011OpzA6-text_html": "The Goddess Collection",
+      "f-richtext-1711237011XYTwx-text_html": "<p>The Goddess Collection captures the essence of femininity, strength, and timeless beauty, empowering wearers to tap into their inner strength as the new year unfolds. It represents a journey of self-discovery, empowering wearers to express their unique beauty and radiate with confidence.</p>",
+      "f-button-1734334637U9WoZ-button_label_html": "View Collection",
+      "f-richtext-1711170628NwKw6-text_html": "see you soon",
+      "f-richtext-1711171724AxMYb-text_html": "#vanitywithaconscience",
+      "f-heading-1711238432GDcds-text_html": "Ancient Archetypes<br>Modern Design",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-author_html": "Hebe",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-1-bio_html": "The goddess of youth",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-author_html": "Hera",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-2-bio_html": "The goddess of marriage, family, childbirth",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-author_html": "Athena",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-3-bio_html": "The goddess of wisdom",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-author_html": "Phoebe",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-4-bio_html": "The goddess of intellect",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-author_html": "Gaia",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-5-bio_html": "The goddess of Earth, mother of all life",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-author_html": "Artemis",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-6-bio_html": "The goddess of wilderness, and wild animals",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-author_html": "Nyx",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-7-bio_html": "The goddess of the night",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-author_html": "Astra",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-8-bio_html": "The virgin goddess of justice",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-author_html": "Perse",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-9-bio_html": "Married Helios, the sun god, and later gave birth to the goddess Circe",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-author_html": "Clio",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-10-bio_html": "The goddess of music, song and dance",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-author_html": "Iris",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-11-bio_html": "The goddess of the rainbow and the messenger of the Olympian gods",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-author_html": "Aphrodite",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-12-bio_html": "The goddess of love and beauty",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-author_html": "Selene",
+      "f-testimonial-items-1734578199lHLrV-testimonial_list-Item-13-bio_html": "The goddess of the moon",
+      "f-testimonial-items-1734578199lHLrV-heading_html": "Example heading",
+      "f-testimonial-items-1734578199lHLrV-text_html": "<p>Use this text to describe your section.</p>",
+      "f-richtext-1711238435JkWyc-text_html": "Named after goddesses, this collection features six chain necklaces and seven unique modular charms. Each piece evokes a dialogue between femininity and empowerment, celebrating the strength and beauty of women throughout time.",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-author_html": "Hebe",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-1-bio_html": "The goddess of youth",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-author_html": "Hera",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-2-bio_html": "The goddess of marriage, family, childbirth",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-author_html": "Athena",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-3-bio_html": "The goddess of wisdom",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-author_html": "Phoebe",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-4-bio_html": "The goddess of intellect",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-author_html": "Gaia",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-5-bio_html": "The goddess of Earth, mother of all life",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-author_html": "Artemis",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-6-bio_html": "The goddess of wild animals",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-author_html": "Nyx",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-7-bio_html": "The goddess of the night",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-author_html": "Astra",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-8-bio_html": "The virgin goddess of justic",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-author_html": "Perse",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-9-bio_html": "Married Helios, the sun god, and later gave birth to the goddess Circe",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-author_html": "Clio",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-10-bio_html": "The goddess of music, song and dance",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-author_html": "Iris",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-11-bio_html": "The goddess of the rainbow and the messenger of the Olympian gods",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-author_html": "Aphrodite",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-12-bio_html": "The goddess of love and beauty",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-author_html": "Selene",
+      "f-testimonial-items-1734576007Kn84n-testimonial_list-Item-13-bio_html": "The goddess of the moon",
+      "f-testimonial-items-1734576007Kn84n-heading_html": "Example heading",
+      "f-testimonial-items-1734576007Kn84n-text_html": "<p>Use this text to describe your section.</p>",
+      "f-button-1711324026mLw9q-button_label_html": "+",
+      "f-button-171136169456jk8-button_label_html": "+",
+      "f-button-1711325929ka9ic-button_label_html": "+",
+      "f-button-1711325933NrhJj-button_label_html": "+",
+      "f-button-1711325935sApo0-button_label_html": "+",
+      "f-button-171136125344JOF-button_label_html": "+",
+      "f-button-17113612537tD6M-button_label_html": "instagram",
+      "f-button-1711361253Gm6Bg-button_label_html": "facebook",
+      "f-button-1711361253aqLa4-button_label_html": "linkedin",
+      "f-button-1711361253ntO3d-button_label_html": "email",
+      "f-button-1711361253tdFE8-button_label_html": "+",
+      "f-button-1711361253TxgHi-button_label_html": "+",
+      "f-button-1711361253kqiyU-button_label_html": "+",
+      "f-heading-1734579783W2F3B-text_html": "Work",
+      "f-richtext-17345797833uzEQ-text_html": "Step into work with confidence.",
+      "f-button-1734579783COvF9-button_label_html": "Get the Look",
+      "f-richtext-1734340529jAGEs-text_html": "<p>Add a tagline</p>",
+      "f-heading-1734340529lOYvA-text_html": "Timeless Modularity",
+      "f-richtext-1734340529CV9P5-text_html": "<p>Available in 18k yellow gold vermeil and rhodium-plated sterling silver for lasting durability and a tarnish-resistant finish.</p>",
+      "f-button-1734340529c2m2Z-button_label_html": "Button label",
+      "f-button-1734579147RZiVn-button_label_html": "+",
+      "f-button-1734579147hBriQ-button_label_html": "+",
+      "f-button-1734579147UAtJu-button_label_html": "+",
+      "f-button-1734579147vznwv-button_label_html": "+",
+      "f-button-1734579147jvRtr-button_label_html": "+",
+      "f-heading-1711183908vceyp-text_html": "what's in store",
+      "f-press-content-1711183908qkpjM-press_list-Item-01-title_html": "<p>\"A Bacelona-based jewelry label that contributes to a positive impact on the planet, without compromising style.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-02-title_html": "<p>\"A French luxury label that pioneers the future of carbon-neutral jewelry.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-03-title_html": "<p>\"Switzerland’s LOEV offers a nod to modern icons of empowerment.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-04-title_html": "<p>\"Breathes new life into vintage jewelry pieces from a Hong Kong family-owned pawnshop.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-05-title_html": "<p>\"Parisian label Loyal.e celebrates gender-free styles that underpin the brand's liberated, convention-breaking ethos.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-1-title_html": "<p>\"Established in 2018, Lightbox is a cutting-edge lab-grown diamond brand that provides stylish, yet accessible jewelry.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-2-title_html": "<p>\"Germany-based Maren aims to tell a story about love, passion, and nature through each of the brand’s creations.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-3-title_html": "<p>\"Italian for \"in the balance\", Inbilico finds the balance between old traditions and futuristic designs.\"</p>",
+      "f-press-content-1711183908qkpjM-press_list-Item-4-title_html": "<p>\"The Spanish jewelry label takes pride in total transparency and believing that each piece of jewelry is its objet d'art.\"</p>",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-1-title_html": "mimoke",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-2-title_html": "unsaid",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-3-title_html": "loev",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-4-title_html": "maazi",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-5-title_html": "loyal.e paris",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-6-title_html": "lightbox",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-7-title_html": "maren",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-8-title_html": "inbilico",
+      "f-collection-list-items-1711166635UhWvE-collection_list-Collection-9-title_html": "rever",
+      "f-heading-1711160747xAfil-text_html": "what's in store",
+      "f-press-content-171116074741s1c-press_list-Item-01-title_html": "<p>\"A Bacelona-based jewelry label that contributes to a positive impact on the planet, without compromising style.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-02-title_html": "<p>\"A French luxury label that pioneers the future of carbon-neutral jewelry.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-03-title_html": "<p>\"Switzerland’s LOEV offers a nod to modern icons of empowerment.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-04-title_html": "<p>\"Breathes new life into vintage jewelry pieces from a Hong Kong family-owned pawnshop.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-05-title_html": "<p>\"Parisian label Loyal.e celebrates gender-free styles that underpin the brand's liberated, convention-breaking ethos.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-1-title_html": "<p>\"Established in 2018, Lightbox is a cutting-edge lab-grown diamond brand that provides stylish, yet accessible jewelry.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-2-title_html": "<p>\"Germany-based Maren aims to tell a story about love, passion, and nature through each of the brand’s creations.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-3-title_html": "<p>\"Italian for \"in the balance\", Inbilico finds the balance between old traditions and futuristic designs.\"</p>",
+      "f-press-content-171116074741s1c-press_list-Item-4-title_html": "<p>\"The Spanish jewelry label takes pride in total transparency and believing that each piece of jewelry is its objet d'art.\"</p>",
+      "f-heading-1734666561u6g64-text_html": "Change your style in a snap",
+      "f-richtext-1734666561ny0rv-text_html": "<p>Mix and match charms and adjust necklace lengths for a personalized touch, making each piece ideal for any occasion.</p>",
+      "f-heading-1734666937JSMUZ-text_html": "Rest",
+      "f-heading-1734666940IpGOk-text_html": "Work",
+      "f-heading-1734666944tOuZe-text_html": "Workout",
+      "f-richtext-1735551297BfIfJ-text_html": "Sparkling with lab-grown white sapphires, these charms range from 0.60ct to 8cts."
+    }
+  },
+  "presets": [
+    {
+      "name": "[Foxify] Goddess LP"
+    }
+  ]
+}
+{% endschema %}
+  

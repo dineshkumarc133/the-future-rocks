@@ -1,0 +1,1265 @@
+{%- liquid
+  assign sid = section.id
+-%}
+
+<section
+  id="sg-section-{{ sid }}"
+  class="sg-section"
+  data-sg-section="{{ sid }}"
+  style="
+    --sg-bg: {{ section.settings.bg_color }};
+    --sg-text: {{ section.settings.text_color }};
+    --sg-accent-bg: {{ section.settings.highlight_bg }};
+    --sg-accent-text: {{ section.settings.highlight_text }};
+    --sg-max-width: {{ section.settings.container_width }}px;
+  "
+>
+  <div class="sg-container">
+    {%- comment -%} TAB NAVIGATION {%- endcomment -%}
+    <div class="sg-tabs__header" role="tablist" aria-label="Size Guide Categories">
+      <button
+        type="button"
+        class="sg-tabs__btn sg-tabs__btn--tab_1{% if section.settings.tab_1_btn_class != blank %} {{ section.settings.tab_1_btn_class }}{% endif %} is-active"
+        role="tab"
+        aria-selected="true"
+        data-sg-tab="tab_1"
+      >
+        {{ section.settings.tab_1_label | default: 'RINGS' }}
+      </button>
+      <button
+        type="button"
+        class="sg-tabs__btn sg-tabs__btn--tab_2{% if section.settings.tab_2_btn_class != blank %} {{ section.settings.tab_2_btn_class }}{% endif %}"
+        role="tab"
+        aria-selected="false"
+        tabindex="-1"
+        data-sg-tab="tab_2"
+      >
+        {{ section.settings.tab_2_label | default: 'HOOP EARRINGS' }}
+      </button>
+      <button
+        type="button"
+        class="sg-tabs__btn sg-tabs__btn--tab_3{% if section.settings.tab_3_btn_class != blank %} {{ section.settings.tab_3_btn_class }}{% endif %}"
+        role="tab"
+        aria-selected="false"
+        tabindex="-1"
+        data-sg-tab="tab_3"
+      >
+        {{ section.settings.tab_3_label | default: 'NECKLACES' }}
+      </button>
+    </div>
+
+    {%- comment -%} TAB PANELS {%- endcomment -%}
+    {%- assign tab_keys = 'tab_1,tab_2,tab_3' | split: ',' -%}
+    {%- for tab_key in tab_keys -%}
+      {%- assign custom_class_key = tab_key | append: '_custom_class' -%}
+      {%- assign block_index = 0 -%}
+      {%- assign main_block_open = 0 -%}
+      <div
+        class="sg-tabs__panel sg-tabs__panel--{{ tab_key }}{% if section.settings[custom_class_key] != blank %} {{ section.settings[custom_class_key] }}{% endif %}{% if forloop.first %} is-active{% endif %}"
+        role="tabpanel"
+        data-sg-panel="{{ tab_key }}"
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        {%- for block in section.blocks -%}
+          {%- if block.settings.tab == tab_key -%}
+            {%- assign block_index = block_index | plus: 1 -%}
+            <div
+              class="sg-block sg-block--{{ block.type }} sg-{{ tab_key }}-block-{{ block_index }}{% if block.settings.custom_class != blank %} {{ block.settings.custom_class }}{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+
+              {%- case block.type -%}
+
+                {%- comment -%} 1. HERO / SPLIT LOOKBOOK {%- endcomment -%}
+                {%- when 'hero_split' -%}
+                  <div class="sg-hero sg-hero--{{ block.settings.layout }}">
+                    <div class="sg-hero__media">
+                      <div class="sg-lookbook">
+                        {%- if block.settings.image != blank -%}
+                          {{
+                            block.settings.image
+                            | image_url: width: 1600
+                            | image_tag: loading: 'lazy', class: 'sg-lookbook__img', alt: block.settings.image.alt | default: block.settings.mega_title
+                          }}
+                        {%- else -%}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'sg-placeholder-svg' }}
+                        {%- endif -%}
+
+                        {%- for i in (1..8) -%}
+                          {%- assign prod_key = 'pin_' | append: i | append: '_product' -%}
+                          {%- assign top_key = 'pin_' | append: i | append: '_top' -%}
+                          {%- assign left_key = 'pin_' | append: i | append: '_left' -%}
+                          {%- assign pin_product = block.settings[prod_key] -%}
+                          {%- if pin_product != blank -%}
+                            <div
+                              class="sg-pin-wrap"
+                              style="top: {{ block.settings[top_key] }}%; left: {{ block.settings[left_key] }}%;"
+                              data-sg-pin
+                            >
+                              <button
+                                type="button"
+                                class="sg-pin__dot"
+                                aria-label="View {{ pin_product.title | escape }}"
+                                aria-expanded="false"
+                              >
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                </svg>
+                              </button>
+                              <div class="sg-pin__card" hidden>
+                                {%- if pin_product.featured_image != blank -%}
+                                  <a href="{{ pin_product.url }}" class="sg-pin__thumb">
+                                    {{ pin_product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: pin_product.title }}
+                                  </a>
+                                {%- endif -%}
+                                <div class="sg-pin__info">
+                                  <a href="{{ pin_product.url }}" class="sg-pin__title">{{ pin_product.title }}</a>
+                                  <div class="sg-pin__price">{{ pin_product.price | money }}</div>
+                                  <a href="{{ pin_product.url }}" class="sg-pin__link">View full details</a>
+                                </div>
+                              </div>
+                            </div>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    </div>
+
+                    <div class="sg-hero__content">
+                      {%- if block.settings.subheading != blank -%}
+                        <p class="sg-subheading">{{ block.settings.subheading }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.mega_title != blank -%}
+                        <h2 class="sg-mega-title">{{ block.settings.mega_title }}</h2>
+                      {%- endif -%}
+                      {%- if block.settings.heading != blank -%}
+                        <h3 class="sg-h3">{{ block.settings.heading }}</h3>
+                      {%- endif -%}
+                      {%- if block.settings.body != blank -%}
+                        <div class="sg-body">{{ block.settings.body }}</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+                {%- comment -%} 2. 3-COLUMN TEXT GRID {%- endcomment -%}
+                {%- when 'text_columns' -%}
+                  <div class="sg-grid sg-grid--3">
+                    {%- for i in (1..3) -%}
+                      {%- assign t_key = 'col_' | append: i | append: '_title' -%}
+                      {%- assign b_key = 'col_' | append: i | append: '_text' -%}
+                      {%- if block.settings[t_key] != blank or block.settings[b_key] != blank -%}
+                        <div class="sg-text-col">
+                          {%- if block.settings[t_key] != blank -%}
+                            <h4 class="sg-h4">{{ block.settings[t_key] }}</h4>
+                          {%- endif -%}
+                          {%- if block.settings[b_key] != blank -%}
+                            <p class="sg-body">{{ block.settings[b_key] }}</p>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+
+                {%- comment -%} 3. COLLAPSIBLE SIZE CHART TABLE {%- endcomment -%}
+                {%- when 'collapsible_table' -%}
+                {%- assign main_block_open = main_block_open | plus: 1 -%}
+                <div class="main-block">
+                  {%- if block.settings.section_heading != blank -%}
+                    <h3 class="sg-h3 sg-mb-md">{{ block.settings.section_heading }}</h3>
+                  {%- endif -%}
+
+                  <div class="sg-accordion" data-sg-accordion>
+                    <button type="button" class="sg-accordion__trigger" aria-expanded="false">
+                      <span class="sg-accordion__label">
+                        <span class="sg-accordion__icon" aria-hidden="true">
+                          {%- if block.settings.icon == 'ruler' -%}
+                            <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor">
+                              <path d="M 0 8 L 0 24 L 32 24 L 32 8 Z M 2 10 L 5 10 L 5 17 L 7 17 L 7 10 L 9 10 L 9 14 L 11 14 L 11 10 L 13 10 L 13 17 L 15 17 L 15 10 L 17 10 L 17 14 L 19 14 L 19 10 L 21 10 L 21 17 L 23 17 L 23 10 L 25 10 L 25 14 L 27 14 L 27 10 L 30 10 L 30 22 L 2 22 Z"/>
+                            </svg>
+                          {%- else -%}
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                          {%- endif -%}
+                        </span>
+                        <span>{{ block.settings.title }}</span>
+                      </span>
+                      <span class="sg-accordion__plus" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="sg-accordion__content" hidden>
+                      <div class="sg-table-wrap">
+                        <table class="sg-table" data-sg-table>
+                          {%- assign headers = block.settings.headers | split: '|' -%}
+                          <thead>
+                            <tr>
+                              {%- for h in headers -%}
+                                <th><div class="sg-liner">{{ h | strip }}</div></th>
+                              {%- endfor -%}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+                            {%- for row in rows -%}
+                              {%- assign clean_row = row | strip -%}
+                              {%- if clean_row != blank -%}
+                                {%- assign cells = clean_row | split: '|' -%}
+                                <tr>
+                                  {%- for cell in cells -%}
+                                    {%- assign is_circle = false -%}
+                                    {%- if block.settings.circle_column == 'first' and forloop.first -%}
+                                      {%- assign is_circle = true -%}
+                                    {%- elsif block.settings.circle_column == 'last' and forloop.last -%}
+                                      {%- assign is_circle = true -%}
+                                    {%- endif -%}
+
+                                    {%- if is_circle -%}
+                                      <th><div class="sg-maru">{{ cell | strip }}</div></th>
+                                    {%- else -%}
+                                      <td><div class="sg-liner">{{ cell | strip }}</div></td>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                </tr>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+
+                {%- comment -%} 4. NUMBERED MEASUREMENT STEPS {%- endcomment -%}
+                {%- when 'steps_grid' -%}
+                  <div class="sg-section-head">
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="sg-h3">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.intro != blank -%}
+                      <p class="sg-body">{{ block.settings.intro }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.caption != blank -%}
+                      <p class="sg-caption">{{ block.settings.caption }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="sg-grid sg-grid--3">
+                    {%- for i in (1..3) -%}
+                      {%- assign img_key = 'step_' | append: i | append: '_image' -%}
+                      {%- assign num_key = 'step_' | append: i | append: '_num' -%}
+                      {%- assign txt_key = 'step_' | append: i | append: '_text' -%}
+                      {%- if block.settings[txt_key] != blank or block.settings[img_key] != blank -%}
+                        <div class="sg-step-card">
+                          <div class="sg-card-media sg-aspect-square">
+                            {%- if block.settings[img_key] != blank -%}
+                              {{ block.settings[img_key] | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings[img_key].alt | default: block.settings.heading }}
+                            {%- else -%}
+                              {{ 'image' | placeholder_svg_tag: 'sg-placeholder-svg' }}
+                            {%- endif -%}
+                          </div>
+                          {%- if block.settings[num_key] != blank -%}
+                            <h4 class="sg-h4">{{ block.settings[num_key] }}</h4>
+                          {%- endif -%}
+                          {%- if block.settings[txt_key] != blank -%}
+                            <p class="sg-body">{{ block.settings[txt_key] }}</p>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- if main_block_open > 0 -%}
+                </div>
+                {%- assign main_block_open = main_block_open | minus: 1 -%}
+                {%- endif -%}
+
+                {%- comment -%} 5. TWO-COLUMN COMPARISON LIST (CARAT / CHAIN LENGTH) {%- endcomment -%}
+                {%- when 'comparison_list' -%}
+                  <div class="sg-section-head">
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="sg-h3">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.intro != blank -%}
+                      <p class="sg-body">{{ block.settings.intro }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.subheading != blank -%}
+                      <p class="sg-subheading">{{ block.settings.subheading }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="sg-compare">
+                    <div class="sg-compare__col">
+                      <h4 class="sg-h4">{{ block.settings.left_title }}</h4>
+                      <ul class="sg-compare__list">
+                        {%- assign pairs = block.settings.rows | newline_to_br | split: '<br />' -%}
+                        {%- for pair in pairs -%}
+                          {%- assign clean_pair = pair | strip -%}
+                          {%- if clean_pair != blank -%}
+                            {%- assign parts = clean_pair | split: '|' -%}
+                            <li>{{ parts[0] | strip }}</li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+
+                    <div class="sg-compare__arrow" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" width="24" height="24" fill="currentColor">
+                        <path d="M53.3,44.3c-0.4,0-0.8-0.1-1.1-0.4c-0.7-0.6-0.8-1.7-0.2-2.5l6.4-7.6H5.6l6.4,7.6c0.6,0.7,0.5,1.8-0.2,2.5c-0.7,0.6-1.8,0.5-2.5-0.2l-6.8-8.1c-1.7-2-1.7-5,0-7l6.8-8.1c0.6-0.7,1.7-0.8,2.5-0.2c0.7,0.6,0.8,1.7,0.2,2.5l-6.4,7.6h52.8L52,22.6c-0.6-0.7-0.5-1.8,0.2-2.5c0.7-0.6,1.8-0.5,2.5,0.2l6.8,8.1c1.7,2,1.7,5,0,7l-6.8,8.1C54.3,44,53.8,44.3,53.3,44.3z"/>
+                      </svg>
+                    </div>
+
+                    <div class="sg-compare__col">
+                      <h4 class="sg-h4">{{ block.settings.right_title }}</h4>
+                      <ul class="sg-compare__list">
+                        {%- for pair in pairs -%}
+                          {%- assign clean_pair = pair | strip -%}
+                          {%- if clean_pair != blank -%}
+                            {%- assign parts = clean_pair | split: '|' -%}
+                            <li>{{ parts[1] | strip }}</li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  </div>
+
+                {%- comment -%} 6. MEDIA CARDS GRID (CUTS / HOOPS / FACE SHAPES / NECKLACES) {%- endcomment -%}
+                {%- when 'media_cards' -%}
+                  {%- if block.settings.heading != blank or block.settings.intro != blank or block.settings.subheading != blank -%}
+                    <div class="sg-section-head">
+                      {%- if block.settings.heading != blank -%}
+                        <h3 class="sg-h3">{{ block.settings.heading }}</h3>
+                      {%- endif -%}
+                      {%- if block.settings.intro != blank -%}
+                        <p class="sg-body">{{ block.settings.intro }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.subheading != blank -%}
+                        <p class="sg-subheading">{{ block.settings.subheading }}</p>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  <div class="sg-grid sg-grid--{{ block.settings.columns }}">
+                    {%- for i in (1..6) -%}
+                      {%- assign img_key = 'card_' | append: i | append: '_image' -%}
+                      {%- assign title_key = 'card_' | append: i | append: '_title' -%}
+                      {%- assign text_key = 'card_' | append: i | append: '_text' -%}
+                      {%- assign prod_key = 'card_' | append: i | append: '_product' -%}
+                      {%- assign top_key = 'card_' | append: i | append: '_pin_top' -%}
+                      {%- assign left_key = 'card_' | append: i | append: '_pin_left' -%}
+
+                      {%- if block.settings[title_key] != blank or block.settings[img_key] != blank -%}
+                        <div class="sg-media-card">
+                          <div class="sg-card-media sg-aspect-{{ block.settings.aspect_ratio }} sg-lookbook">
+                            {%- if block.settings[img_key] != blank -%}
+                              {{ block.settings[img_key] | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'sg-lookbook__img', alt: block.settings[title_key] | escape }}
+                            {%- else -%}
+                              {{ 'product-1' | placeholder_svg_tag: 'sg-placeholder-svg' }}
+                            {%- endif -%}
+
+                            {%- if block.settings[prod_key] != blank -%}
+                              {%- assign card_prod = block.settings[prod_key] -%}
+                              <div
+                                class="sg-pin-wrap"
+                                style="top: {{ block.settings[top_key] }}%; left: {{ block.settings[left_key] }}%;"
+                                data-sg-pin
+                              >
+                                <button
+                                  type="button"
+                                  class="sg-pin__dot"
+                                  aria-label="View {{ card_prod.title | escape }}"
+                                  aria-expanded="false"
+                                >
+                                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                  </svg>
+                                </button>
+                                <div class="sg-pin__card" hidden>
+                                  {%- if card_prod.featured_image != blank -%}
+                                    <a href="{{ card_prod.url }}" class="sg-pin__thumb">
+                                      {{ card_prod.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: card_prod.title }}
+                                    </a>
+                                  {%- endif -%}
+                                  <div class="sg-pin__info">
+                                    <a href="{{ card_prod.url }}" class="sg-pin__title">{{ card_prod.title }}</a>
+                                    <div class="sg-pin__price">{{ card_prod.price | money }}</div>
+                                    <a href="{{ card_prod.url }}" class="sg-pin__link">View full details</a>
+                                  </div>
+                                </div>
+                              </div>
+                            {%- endif -%}
+                          </div>
+
+                          {%- if block.settings[title_key] != blank -%}
+                            <h4 class="sg-h4">{{ block.settings[title_key] }}</h4>
+                          {%- endif -%}
+                          {%- if block.settings[text_key] != blank -%}
+                            <p class="sg-body">{{ block.settings[text_key] }}</p>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+
+                {%- comment -%} 7. CTA BANNER {%- endcomment -%}
+                {%- when 'cta_banner' -%}
+                  <div class="sg-cta">
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="sg-h3">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <p class="sg-body">{{ block.settings.text }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank -%}
+                      <a href="{{ block.settings.button_link | default: '#' }}" class="sg-btn">
+                        {{ block.settings.button_label }}
+                      </a>
+                    {%- endif -%}
+                  </div>
+
+              {%- endcase -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initSizeGuide(sectionEl) {
+      if (!sectionEl || sectionEl.dataset.sgInit === 'true') return;
+      sectionEl.dataset.sgInit = 'true';
+
+      // 1. Tabs
+      const tabBtns = sectionEl.querySelectorAll('[data-sg-tab]');
+      const tabPanels = sectionEl.querySelectorAll('[data-sg-panel]');
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.sgTab;
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.tabIndex = active ? 0 : -1;
+          });
+          tabPanels.forEach((panel) => {
+            const match = panel.dataset.sgPanel === target;
+            panel.classList.toggle('is-active', match);
+            panel.hidden = !match;
+          });
+        });
+      });
+
+      // 2. Collapsible Accordions
+      sectionEl.querySelectorAll('[data-sg-accordion]').forEach((acc) => {
+        const trigger = acc.querySelector('.sg-accordion__trigger');
+        const content = acc.querySelector('.sg-accordion__content');
+        if (!trigger || !content) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          content.hidden = isOpen;
+        });
+      });
+
+      // 3. Scoped Table Crosshair Highlight
+      sectionEl.querySelectorAll('[data-sg-table]').forEach((table) => {
+        const rows = table.querySelectorAll('tr');
+        const cells = table.querySelectorAll('td, th');
+
+        cells.forEach((cell) => {
+          cell.addEventListener('mouseenter', () => {
+            const colIndex = cell.cellIndex;
+            const rowIndex = cell.parentElement.rowIndex;
+
+            rows.forEach((r) => r.classList.toggle('sg-highlight', r.rowIndex === rowIndex));
+            cells.forEach((c) => c.classList.toggle('sg-highlight', c.cellIndex === colIndex));
+          });
+        });
+
+        table.addEventListener('mouseleave', () => {
+          rows.forEach((r) => r.classList.remove('sg-highlight'));
+          cells.forEach((c) => c.classList.remove('sg-highlight'));
+        });
+      });
+
+      // 4. Lookbook Hotspot Pins
+      const pins = sectionEl.querySelectorAll('[data-sg-pin]');
+      pins.forEach((pin) => {
+        const dot = pin.querySelector('.sg-pin__dot');
+        const card = pin.querySelector('.sg-pin__card');
+        if (!dot || !card) return;
+
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = dot.getAttribute('aria-expanded') === 'true';
+          pins.forEach((other) => {
+            const oDot = other.querySelector('.sg-pin__dot');
+            const oCard = other.querySelector('.sg-pin__card');
+            if (oDot) oDot.setAttribute('aria-expanded', 'false');
+            if (oCard) oCard.hidden = true;
+          });
+          if (!wasOpen) {
+            dot.setAttribute('aria-expanded', 'true');
+            card.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener('click', () => {
+        pins.forEach((pin) => {
+          const dot = pin.querySelector('.sg-pin__dot');
+          const card = pin.querySelector('.sg-pin__card');
+          if (dot) dot.setAttribute('aria-expanded', 'false');
+          if (card) card.hidden = true;
+        });
+      });
+    }
+
+    const currentSection = document.querySelector('[data-sg-section="{{ sid }}"]');
+    initSizeGuide(currentSection);
+
+    document.addEventListener('shopify:section:load', (e) => {
+      const reloaded = e.target.querySelector('[data-sg-section="{{ sid }}"]');
+      if (reloaded) initSizeGuide(reloaded);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Size Guide Tabs",
+  "tag": "div",
+  "class": "custom-size-guide",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Tab 1 Settings"
+    },
+    {
+      "type": "text",
+      "id": "tab_1_label",
+      "label": "Tab 1 Label",
+      "default": "RINGS"
+    },
+    {
+      "type": "text",
+      "id": "tab_1_btn_class",
+      "label": "Tab 1 Button Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "tab_1_custom_class",
+      "label": "Tab 1 Panel Custom Class"
+    },
+    {
+      "type": "header",
+      "content": "Tab 2 Settings"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_label",
+      "label": "Tab 2 Label",
+      "default": "HOOP EARRINGS"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_btn_class",
+      "label": "Tab 2 Button Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_custom_class",
+      "label": "Tab 2 Panel Custom Class"
+    },
+    {
+      "type": "header",
+      "content": "Tab 3 Settings"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_label",
+      "label": "Tab 3 Label",
+      "default": "NECKLACES"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_btn_class",
+      "label": "Tab 3 Button Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_custom_class",
+      "label": "Tab 3 Panel Custom Class"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Colors"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Max Width (px)",
+      "min": 960,
+      "max": 1440,
+      "step": 40,
+      "default": 1200
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1b2b27"
+    },
+    {
+      "type": "color",
+      "id": "highlight_bg",
+      "label": "Table Hover Background",
+      "default": "#F2E5D9"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text",
+      "label": "Table Hover Text Color",
+      "default": "#f75c03"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_split",
+      "name": "Hero / Lookbook Split",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Layout",
+          "options": [
+            { "value": "image_left", "label": "Image Left / Text Right" },
+            { "value": "image_right", "label": "Text Left / Image Right" },
+            { "value": "stacked", "label": "Full Width Image Top / Text Bottom" }
+          ],
+          "default": "image_left"
+        },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "subheading", "label": "Subheading" },
+        { "type": "text", "id": "mega_title", "label": "Mega Title" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "body", "label": "Body Text" },
+        { "type": "header", "content": "Lookbook Pin 1" },
+        { "type": "product", "id": "pin_1_product", "label": "Product 1" },
+        { "type": "range", "id": "pin_1_top", "label": "Pin 1 Top (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "range", "id": "pin_1_left", "label": "Pin 1 Left (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "header", "content": "Lookbook Pin 2" },
+        { "type": "product", "id": "pin_2_product", "label": "Product 2" },
+        { "type": "range", "id": "pin_2_top", "label": "Pin 2 Top (%)", "min": 0, "max": 100, "step": 1, "default": 40 },
+        { "type": "range", "id": "pin_2_left", "label": "Pin 2 Left (%)", "min": 0, "max": 100, "step": 1, "default": 40 },
+        { "type": "header", "content": "Lookbook Pin 3" },
+        { "type": "product", "id": "pin_3_product", "label": "Product 3" },
+        { "type": "range", "id": "pin_3_top", "label": "Pin 3 Top (%)", "min": 0, "max": 100, "step": 1, "default": 70 },
+        { "type": "range", "id": "pin_3_left", "label": "Pin 3 Left (%)", "min": 0, "max": 100, "step": 1, "default": 70 },
+        { "type": "header", "content": "Lookbook Pin 4" },
+        { "type": "product", "id": "pin_4_product", "label": "Product 4" },
+        { "type": "range", "id": "pin_4_top", "label": "Pin 4 Top (%)", "min": 0, "max": 100, "step": 1, "default": 20 },
+        { "type": "range", "id": "pin_4_left", "label": "Pin 4 Left (%)", "min": 0, "max": 100, "step": 1, "default": 60 },
+        { "type": "header", "content": "Lookbook Pin 5" },
+        { "type": "product", "id": "pin_5_product", "label": "Product 5" },
+        { "type": "range", "id": "pin_5_top", "label": "Pin 5 Top (%)", "min": 0, "max": 100, "step": 1, "default": 30 },
+        { "type": "range", "id": "pin_5_left", "label": "Pin 5 Left (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "header", "content": "Lookbook Pin 6" },
+        { "type": "product", "id": "pin_6_product", "label": "Product 6" },
+        { "type": "range", "id": "pin_6_top", "label": "Pin 6 Top (%)", "min": 0, "max": 100, "step": 1, "default": 60 },
+        { "type": "range", "id": "pin_6_left", "label": "Pin 6 Left (%)", "min": 0, "max": 100, "step": 1, "default": 20 },
+        { "type": "header", "content": "Lookbook Pin 7" },
+        { "type": "product", "id": "pin_7_product", "label": "Product 7" },
+        { "type": "range", "id": "pin_7_top", "label": "Pin 7 Top (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "range", "id": "pin_7_left", "label": "Pin 7 Left (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "header", "content": "Lookbook Pin 8" },
+        { "type": "product", "id": "pin_8_product", "label": "Product 8" },
+        { "type": "range", "id": "pin_8_top", "label": "Pin 8 Top (%)", "min": 0, "max": 100, "step": 1, "default": 85 },
+        { "type": "range", "id": "pin_8_left", "label": "Pin 8 Left (%)", "min": 0, "max": 100, "step": 1, "default": 65 }
+      ]
+    },
+    {
+      "type": "text_columns",
+      "name": "3-Column Info Text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "col_1_title", "label": "Column 1 Title" },
+        { "type": "textarea", "id": "col_1_text", "label": "Column 1 Text" },
+        { "type": "text", "id": "col_2_title", "label": "Column 2 Title" },
+        { "type": "textarea", "id": "col_2_text", "label": "Column 2 Text" },
+        { "type": "text", "id": "col_3_title", "label": "Column 3 Title" },
+        { "type": "textarea", "id": "col_3_text", "label": "Column 3 Text" }
+      ]
+    },
+    {
+      "type": "collapsible_table",
+      "name": "Collapsible Size Table",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "section_heading", "label": "Optional Section Heading Above" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Accordion Icon",
+          "options": [
+            { "value": "check", "label": "Check Circle" },
+            { "value": "ruler", "label": "Ruler" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Accordion Title", "default": "I know my ring size" },
+        {
+          "type": "text",
+          "id": "headers",
+          "label": "Column Headers (separate with |)",
+          "default": "TFR | US | UK | FR | JP"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Table Rows (one row per line, separate columns with |)"
+        },
+        {
+          "type": "select",
+          "id": "circle_column",
+          "label": "Circle Badge Column",
+          "options": [
+            { "value": "first", "label": "First Column" },
+            { "value": "last", "label": "Last Column" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "first"
+        }
+      ]
+    },
+    {
+      "type": "steps_grid",
+      "name": "Measurement Steps",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "heading", "label": "Section Heading" },
+        { "type": "textarea", "id": "intro", "label": "Intro Text" },
+        { "type": "text", "id": "caption", "label": "Sub Caption" },
+        { "type": "image_picker", "id": "step_1_image", "label": "Step 1 Image" },
+        { "type": "text", "id": "step_1_num", "label": "Step 1 Number", "default": "1" },
+        { "type": "textarea", "id": "step_1_text", "label": "Step 1 Text" },
+        { "type": "image_picker", "id": "step_2_image", "label": "Step 2 Image" },
+        { "type": "text", "id": "step_2_num", "label": "Step 2 Number", "default": "2" },
+        { "type": "textarea", "id": "step_2_text", "label": "Step 2 Text" },
+        { "type": "image_picker", "id": "step_3_image", "label": "Step 3 Image" },
+        { "type": "text", "id": "step_3_num", "label": "Step 3 Number", "default": "3" },
+        { "type": "textarea", "id": "step_3_text", "label": "Step 3 Text" }
+      ]
+    },
+    {
+      "type": "comparison_list",
+      "name": "2-Col Comparison List",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "intro", "label": "Intro Text" },
+        { "type": "text", "id": "subheading", "label": "Subheading" },
+        { "type": "text", "id": "left_title", "label": "Left Column Heading" },
+        { "type": "text", "id": "right_title", "label": "Right Column Heading" },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Pairs (one per line, format: Left | Right)"
+        }
+      ]
+    },
+    {
+      "type": "media_cards",
+      "name": "Media Cards Grid",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "heading", "label": "Section Heading" },
+        { "type": "textarea", "id": "intro", "label": "Intro Text" },
+        { "type": "text", "id": "subheading", "label": "Subheading" },
+        {
+          "type": "select",
+          "id": "columns",
+          "label": "Desktop Columns",
+          "options": [
+            { "value": "2", "label": "2 Columns" },
+            { "value": "3", "label": "3 Columns" }
+          ],
+          "default": "3"
+        },
+        {
+          "type": "select",
+          "id": "aspect_ratio",
+          "label": "Image Aspect Ratio",
+          "options": [
+            { "value": "square", "label": "Square (1:1)" },
+            { "value": "portrait", "label": "Portrait (2:3)" }
+          ],
+          "default": "square"
+        },
+        { "type": "header", "content": "Card 1" },
+        { "type": "image_picker", "id": "card_1_image", "label": "Image" },
+        { "type": "text", "id": "card_1_title", "label": "Title" },
+        { "type": "textarea", "id": "card_1_text", "label": "Description" },
+        { "type": "product", "id": "card_1_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_1_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "range", "id": "card_1_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 45 },
+
+        { "type": "header", "content": "Card 2" },
+        { "type": "image_picker", "id": "card_2_image", "label": "Image" },
+        { "type": "text", "id": "card_2_title", "label": "Title" },
+        { "type": "textarea", "id": "card_2_text", "label": "Description" },
+        { "type": "product", "id": "card_2_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_2_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 60 },
+        { "type": "range", "id": "card_2_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 60 },
+
+        { "type": "header", "content": "Card 3" },
+        { "type": "image_picker", "id": "card_3_image", "label": "Image" },
+        { "type": "text", "id": "card_3_title", "label": "Title" },
+        { "type": "textarea", "id": "card_3_text", "label": "Description" },
+        { "type": "product", "id": "card_3_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_3_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 67 },
+        { "type": "range", "id": "card_3_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 46 },
+
+        { "type": "header", "content": "Card 4" },
+        { "type": "image_picker", "id": "card_4_image", "label": "Image" },
+        { "type": "text", "id": "card_4_title", "label": "Title" },
+        { "type": "textarea", "id": "card_4_text", "label": "Description" },
+        { "type": "product", "id": "card_4_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_4_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "range", "id": "card_4_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 45 },
+
+        { "type": "header", "content": "Card 5" },
+        { "type": "image_picker", "id": "card_5_image", "label": "Image" },
+        { "type": "text", "id": "card_5_title", "label": "Title" },
+        { "type": "textarea", "id": "card_5_text", "label": "Description" },
+        { "type": "product", "id": "card_5_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_5_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "range", "id": "card_5_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 45 },
+
+        { "type": "header", "content": "Card 6" },
+        { "type": "image_picker", "id": "card_6_image", "label": "Image" },
+        { "type": "text", "id": "card_6_title", "label": "Title" },
+        { "type": "textarea", "id": "card_6_text", "label": "Description" },
+        { "type": "product", "id": "card_6_product", "label": "Optional Lookbook Product" },
+        { "type": "range", "id": "card_6_pin_top", "label": "Pin Top (%)", "min": 0, "max": 100, "step": 1, "default": 75 },
+        { "type": "range", "id": "card_6_pin_left", "label": "Pin Left (%)", "min": 0, "max": 100, "step": 1, "default": 45 }
+      ]
+    },
+    {
+      "type": "cta_banner",
+      "name": "CTA Block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tab",
+          "label": "Assign to Tab",
+          "options": [
+            { "value": "tab_1", "label": "Tab 1 (Rings)" },
+            { "value": "tab_2", "label": "Tab 2 (Hoop Earrings)" },
+            { "value": "tab_3", "label": "Tab 3 (Necklaces)" }
+          ],
+          "default": "tab_1"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "You're all set" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button Label", "default": "Shop now" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Size Guide Tabs",
+      "blocks": [
+        {
+          "type": "hero_split",
+          "settings": {
+            "tab": "tab_1",
+            "layout": "image_left",
+            "subheading": "size guide",
+            "mega_title": "rings",
+            "heading": "What diamond size works best on my finger?",
+            "body": "It isn't always the bigger the better when it comes to the size of a diamond. A few other factors may also contribute to how a piece of diamond is perceived on the wearer.",
+            "pin_1_top": 70,
+            "pin_1_left": 76
+          }
+        },
+        {
+          "type": "text_columns",
+          "settings": {
+            "tab": "tab_1",
+            "col_1_title": "Finger proportions",
+            "col_1_text": "Slender fingers benefit from elongated diamond shapes like ovals, marquise, or pear, creating the illusion of length. Wider fingers, on the other hand, can be complemented by round, princess, or cushion-cut diamonds, offering a balanced and symmetrical look.",
+            "col_2_title": "Diamond Shape",
+            "col_2_text": "Different diamond shapes of the same carat weight impact perceived size. Round brilliant cut appears larger due to optimal light reflection. Elongated shapes like ovals and marquise create the illusion of greater size, while emerald and princess cuts may appear slightly smaller.",
+            "col_3_title": "Setting",
+            "col_3_text": "The choice of setting influences perceived size. High-profile settings like halo settings create the illusion of a larger diamond, while lower-profile settings like bezel settings may make the center stone appear slightly smaller."
+          }
+        },
+        {
+          "type": "collapsible_table",
+          "settings": {
+            "tab": "tab_1",
+            "section_heading": "find my ring size",
+            "icon": "check",
+            "title": "I know my ring size",
+            "headers": "TFR | US | UK | FR | JP",
+            "rows": "3 | 3 | F | 44 | 4\n3.5 | 3.5 | G 1/4 | 45 1/4 | 5 ~ 6\n4 | 4 | H 1/2 | 46 1/2 | 7\n4.5 | 4.5 | I 1/2 | 49 | 8\n5 | 5 | J 1/2 | 50 | 9 ~ 10\n5.5 | 5.5 | L | 51 3/4 | 11\n6 | 6 | M | 52 3/4 | 12\n6.5 | 6.5 | N | 54 | 13\n7 | 7 | O | 55 1/4 | 14\n7.5 | 7.5 | P | 56 1/2 | 15\n8 | 8 | Q | 57 3/4 | 16\n8.5 | 8.5 | Q 3/4 | 59 | 17\n9 | 9 | R 3/4 | 59 | 18\n9.5 | 9.5 | S 3/4 | 61 1/2 | 19\n10 | 10 | T 1/2 | 62 3/4 | 20 ~ 21\n10.5 | 10.5 | U 1/2 | 63 | 22\n11 | 11 | V 1/2 | 65 | 23",
+            "circle_column": "first"
+          }
+        },
+        {
+          "type": "collapsible_table",
+          "settings": {
+            "tab": "tab_1",
+            "icon": "ruler",
+            "title": "Use measurement to determine your ring size.",
+            "headers": "Finger Size | Inside Diameter | SELECT",
+            "rows": "43.8 ~ 45.3 mm | 14.1 mm | 3\n45.3 ~ 46.4 mm | 14.5 mm | 3.5\n46.4 ~ 47.6 mm | 14.9 mm | 4\n47.6 ~ 49.1 mm | 15.3 mm | 4.5\n49.1 ~ 50.4 mm | 15.7 mm | 5\n50.4 ~ 51.7 mm | 16.1 mm | 5.5\n51.7 ~ 52.8 mm | 16.5 mm | 6\n52.8 ~ 54.2 mm | 16.9 mm | 6.5\n54.2 ~ 55.3 mm | 17.4 mm | 7\n55.3 ~ 56.8 mm | 17.8 mm | 7.5\n56.8 ~ 59.2 mm | 18.2 mm | 8\n57.9 ~ 59.2 mm | 18.5 mm | 8.5\n59.2 ~ 60.8 mm | 18.9 mm | 9\n60.8 ~ 62.0 mm | 19.4 mm | 9.5\n62.0 ~ 63.2 mm | 19.8 mm | 10\n63.2 ~ 64.6 mm | 20.2 mm | 10.5\n64.6 ~ 66.0 mm | 20.7 mm | 11",
+            "circle_column": "last"
+          }
+        },
+        {
+          "type": "steps_grid",
+          "settings": {
+            "tab": "tab_1",
+            "heading": "Measure inside diameter",
+            "step_1_num": "1",
+            "step_1_text": "Using an existing ring that fits you well, place a ruler in front of the ring to measure the inside diameter.",
+            "step_2_num": "2",
+            "step_2_text": "Match it to the closest size in the chart above. If you are between sizes, we recommend choosing the larger size.",
+            "step_3_num": "",
+            "step_3_text": ""
+          }
+        },
+        {
+          "type": "steps_grid",
+          "settings": {
+            "tab": "tab_1",
+            "heading": "Measure finger size",
+            "step_1_num": "1",
+            "step_1_text": "Cut a thin strip of paper or ribbon.",
+            "step_2_num": "2",
+            "step_2_text": "Wrap the strip of paper or ribbon snugly around your finger, then use a pen to mark where the strip overlaps.",
+            "step_3_num": "3",
+            "step_3_text": "Measure the marked strip with a ruler - ensure it's exact and don't round up! The ribbon or paper strip should be comfortable enough to slip on and off your finger easily."
+          }
+        },
+        {
+          "type": "media_cards",
+          "settings": {
+            "tab": "tab_1",
+            "heading": "Diamond size on finger",
+            "intro": "Choosing the right diamond carat size is crucial when it comes to finding the perfect fit for your diamond rings or other jewelry. While personal preference plays a significant role, understanding how diamond carat sizes complement different finger sizes and shapes can help you make an informed decision.",
+            "columns": "2",
+            "aspect_ratio": "square",
+            "card_1_title": "Emerald cut",
+            "card_1_text": "0.25 - 3.00 carats",
+            "card_2_title": "Brilliant cut",
+            "card_2_text": "0.25 - 3.00 carats",
+            "card_3_title": "Oval cut",
+            "card_3_text": "0.25 - 3.00 carats",
+            "card_4_title": "Princess cut",
+            "card_4_text": "0.25 - 3.00 carats"
+          }
+        },
+        {
+          "type": "comparison_list",
+          "settings": {
+            "tab": "tab_1",
+            "heading": "Diamond carat weights",
+            "intro": "A diamond carat is a unit of weight used to measure diamonds. One carat equals to 200 milligrams or 0.2 grams. Here's a general table that shows the approximate relationship between carat weight and diamond diameter. Please note that these diamond measurements are approximate and can vary based on the specific cut, shape, and proportions of the diamond.",
+            "subheading": "as offered by The Future Rocks",
+            "left_title": "carat weight",
+            "right_title": "diamond diameter",
+            "rows": "0.25 ct | 4.1 mm\n0.50 ct | 5.2 mm\n1.00 ct | 6.5 mm\n1.50 ct | 7.4 mm\n2.00 ct | 8.2 mm\n2.50 ct | 8.9 mm\n3.00 ct | 9.4 mm"
+          }
+        },
+        {
+          "type": "cta_banner",
+          "settings": {
+            "tab": "tab_1",
+            "heading": "You're all set",
+            "text": "Ready to find the perfect ring? Explore our collection of beautifully crafted rings and make your special moment even more memorable. Shop now and create a lasting symbol of love.",
+            "button_label": "shop rings",
+            "button_link": "/collections/rings"
+          }
+        },
+        {
+          "type": "hero_split",
+          "settings": {
+            "tab": "tab_2",
+            "layout": "image_right",
+            "subheading": "Size Guide",
+            "mega_title": "Hoop Earrings",
+            "pin_1_top": 51,
+            "pin_1_left": 66
+          }
+        },
+        {
+          "type": "hero_split",
+          "settings": {
+            "tab": "tab_2",
+            "layout": "image_left",
+            "heading": "Considering your comfort",
+            "body": "Factors such as earring thickness, weight, closure type, and material should be taken into account. Lightweight earrings are generally more comfortable for extended wear, while secure closures, like butterfly backs or lever-backs, offer peace of mind. Moreover, hypoallergenic materials such as nickel-free titanium and platinum are suitable for sensitive ears, minimizing the risk of irritation.",
+            "pin_1_top": 20,
+            "pin_1_left": 24,
+            "pin_2_top": 40,
+            "pin_2_left": 48,
+            "pin_3_top": 70,
+            "pin_3_left": 40
+          }
+        },
+        {
+          "type": "media_cards",
+          "settings": {
+            "tab": "tab_2",
+            "heading": "hoop Earring size chart",
+            "intro": "Choosing the right earrings can make a significant difference in how they complement your overall look. Whether you're a jewelry enthusiast or a first-time buyer, our comprehensive earring size guide will help you navigate the world of earrings and find the perfect fit for your style and comfort.",
+            "subheading": "as offered by The Future Rocks",
+            "columns": "3",
+            "aspect_ratio": "square",
+            "card_1_title": "small hoop",
+            "card_1_text": "0.75 inches",
+            "card_2_title": "medium hoop",
+            "card_2_text": "1.00 inches",
+            "card_3_title": "large hoop",
+            "card_3_text": "1.50 inches"
+          }
+        },
+        {
+          "type": "media_cards",
+          "settings": {
+            "tab": "tab_2",
+            "heading": "Face shape",
+            "intro": "Considering your face shape when landing on the right pair of earrings can help enhance your natural features. Remember, these are general guidelines and personal preference should always be considered when choosing earrings that make you feel confident and beautiful.",
+            "columns": "3",
+            "aspect_ratio": "square",
+            "card_1_title": "round face",
+            "card_1_text": "Long drop earrings or angular designs like teardrops can create the illusion of length, making your face appear slimmer.",
+            "card_2_title": "oval face",
+            "card_2_text": "Oval faces can pull off almost any earring style. Experiment with different shapes and sizes to find your favourites.",
+            "card_3_title": "square face",
+            "card_3_text": "Soften the angles of a square face with rounded or curved earrings, such as hoops or oval-shaped studs.",
+            "card_4_title": "heart-shaped face",
+            "card_4_text": "Balance a wider forehead and narrower chin with earrings that widen at the bottom, like triangular or chandelier styles.",
+            "card_5_title": "rectangular face",
+            "card_5_text": "Soften the angles of a rectangular face with rounded or curved earrings, such as hoops or oval-shaped studs.",
+            "card_6_title": "diamond-shaped face",
+            "card_6_text": "Complement your cheekbones with earrings that are wider at the top and bottom, such as dangle earrings or studs with embellishments."
+          }
+        },
+        {
+          "type": "cta_banner",
+          "settings": {
+            "tab": "tab_2",
+            "heading": "You're all set",
+            "text": "Ready to explore more stunning earrings? Visit our website to browse our wide selection of earrings in various sizes, styles, and materials. Discover the perfect pair of earrings mindfully made from lab-grown diamonds, recycled metals, and more.",
+            "button_label": "SHOP HOOP EARRINGS",
+            "button_link": "/collections/hoop-earrings"
+          }
+        },
+        {
+          "type": "hero_split",
+          "settings": {
+            "tab": "tab_3",
+            "layout": "stacked",
+            "subheading": "Size Guide",
+            "mega_title": "Necklaces",
+            "body": "Whether you're on a quest to find your perfect necklace fit or looking to surprise someone with a thoughtful gift, our necklace size guide is here to point you in the right direction. In this guide, we will explore how to measure and determine the ideal necklace chain length for any occasion.",
+            "pin_1_top": 32,
+            "pin_1_left": 72
+          }
+        },
+        {
+          "type": "comparison_list",
+          "settings": {
+            "tab": "tab_3",
+            "heading": "necklace size chart",
+            "intro": "A 14-inch chain is typically a choker length, perfect for a trendy and close-fitting style. A 16 to 18-inch chain falls around the collarbone, offering versatility for everyday wear. Longer chains, such as 20 inches or more, create an elegant and dramatic effect for special occasions or layering purposes.",
+            "left_title": "chain type",
+            "right_title": "chain length",
+            "rows": "Choker chain | 14 inches\nShort chain | 16 inches\nMedium chain | 18 inches\nLong chain | 20 inches"
+          }
+        },
+        {
+          "type": "media_cards",
+          "settings": {
+            "tab": "tab_3",
+            "columns": "3",
+            "aspect_ratio": "square",
+            "card_1_title": "choker chain",
+            "card_1_text": "14 inches",
+            "card_2_title": "short chain",
+            "card_2_text": "16 inches",
+            "card_3_title": "medium chain",
+            "card_3_text": "18 inches",
+            "card_4_title": "long chain",
+            "card_4_text": "20 inches",
+            "card_5_title": "size comparison",
+            "card_5_text": "All chain lengths"
+          }
+        },
+        {
+          "type": "steps_grid",
+          "settings": {
+            "tab": "tab_3",
+            "heading": "How to measure your necklace length",
+            "intro": "Finding the right necklace length is essential in achieving your desired look. The circumference of your neck and the size of the pendant will impact how the necklace sits both on its own and when layered with other styles.",
+            "caption": "Follow these steps to determine your ideal necklace and pendant length:",
+            "step_1_num": "1",
+            "step_1_text": "Use a piece of string to measure and cut it to the same length as the necklace you're considering.",
+            "step_2_num": "2",
+            "step_2_text": "Place the string around your neck to see where it falls. Finding the right balance is crucial, especially when layering necklaces. Take into account the size and shape of the pendant you plan to wear.",
+            "step_3_num": "3",
+            "step_3_text": "Use a tape measure or a piece of string to measure the distance from the desired starting point to the desired endpoint of the necklace. Make sure the tape or string is held taut but not too tight."
+          }
+        },
+        {
+          "type": "media_cards",
+          "settings": {
+            "tab": "tab_3",
+            "heading": "What to consider when deciding on the right necklace length",
+            "subheading": "There are several factors to consider:",
+            "columns": "3",
+            "aspect_ratio": "portrait",
+            "card_1_title": "neck size",
+            "card_1_text": "Consider the circumference and size of your neck. A shorter chain length may be more suitable for those with smaller necks, while a longer chain can complement a larger neck size.",
+            "card_1_pin_top": 78,
+            "card_1_pin_left": 42,
+            "card_2_title": "Neckline and style",
+            "card_2_text": "Take into account the neckline and style of the clothing you'll be wearing with the necklace. Different chain lengths pair better with specific necklines, such as shorter chains for low-cut tops and longer chains for high-neck or scoop-neck outfits.",
+            "card_2_pin_top": 60,
+            "card_2_pin_left": 60,
+            "card_3_title": "Pendant or charm size",
+            "card_3_text": "If you plan to wear a pendant or charm with your necklace, consider its size. A longer chain length may be necessary to ensure the pendant hangs at the desired position without being too close to the neckline.",
+            "card_3_pin_top": 67,
+            "card_3_pin_left": 46,
+            "card_4_title": "Personal preference",
+            "card_4_text": "Ultimately, choose a chain length that aligns with your personal style and comfort. Try on different lengths or use a necklace length chart to get a visual representation and determine which length feels most flattering and reflects your individual taste.",
+            "card_4_pin_top": 78,
+            "card_4_pin_left": 40,
+            "card_5_title": "Layering potential",
+            "card_5_text": "If you intend to layer necklaces, consider how the chain length of one necklace will interact with others. Opt for varying chain lengths to create a stylish and layered look without tangling or overlapping excessively."
+          }
+        },
+        {
+          "type": "cta_banner",
+          "settings": {
+            "tab": "tab_3",
+            "heading": "You're all set",
+            "text": "Ready to find the perfect necklace with the desired length? Explore our collection of stunning necklaces and discover the one that matches your style and preference. Shop now to elevate your jewelry collection.",
+            "button_label": "shop necklaces",
+            "button_link": "/collections/necklaces"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

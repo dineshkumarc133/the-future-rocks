@@ -1,0 +1,100 @@
+
+{% liquid
+  
+    assign locales = shop.metafields.foxify.locales.value
+    assign current_locale = request.locale.iso_code
+    assign primary_locale = current_locale
+    for locale in shop.published_locales
+    if locale.primary
+        assign primary_locale = locale.iso_code
+        break
+    endif
+    endfor
+    assign translation = locales[current_locale] | default: locales[primary_locale]
+
+    assign theme_settings = shop.metafields.foxify.theme_settings.value
+    assign productCard = theme_settings.productCard
+  
+  
+      assign foxifyCustomCss = shop.metafields.foxify['6750272fe6a7006a67c5b05a'].value.customCss
+      assign foxifyCustomJs = shop.metafields.foxify['6750272fe6a7006a67c5b05a'].value.customJs
+    
+%}
+
+      <script>
+        window.Foxify = window.Foxify || {}
+        Foxify.ThemeStyles = {
+          product: "https:{{ 'foxify-product.css' | asset_url }}",
+          swiper: "https:{{ 'foxify-swiper.css' | asset_url }}",
+        }
+
+        Foxify.ThemeScripts = {
+          productModel: "https:{{ 'foxify-product-model.js' | asset_url }}",
+          productMedia: "https:{{ 'foxify-media-gallery.js' | asset_url }}",
+          variantPicker: "https:{{ 'foxify-variant-picker.js' | asset_url }}"
+        }
+
+        Foxify.pageId = '1733306160fqiC4';
+        Foxify.default = false;
+      </script>
+    
+<div class="f-app f:content">
+{{ 'foxify-1733306160fqiC4.css' | asset_url | stylesheet_tag }}
+{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div id="f-lookbook-1733306143VbBmK" class="f:sections f:lookbook f-lookbook-1733306143VbBmK f:mobile-hidden f:animated" data-animate-trigger="page_load" data-animate-name="fFadeIn"><div class="f:container-full"><div id="f-grid-1733306143ARHf0" class="f:blocks f:grid f-grid-1733306143ARHf0" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1733306143wHisU" class="f:blocks f:col f-col-1733306143wHisU f:column"><div id="f-lookbook-item-1733306143J1Z2b" class="f:blocks f:lookbook-item f-lookbook-item-1733306143J1Z2b">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:2"><f-image class="f:image " style="--f-aspect-ratio:2"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=1066 1066w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=1500 1500w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=1780 1780w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353&width=2000 2000w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab.jpg?v=1733307353 2048w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/KV_f6ec019a-26e7-452e-87bd-e23a99c30dab_360x.jpg?v=1733307353" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="" loading="lazy" width="2048" height="1024"/></f-image></div>
+        {% liquid
+          assign product_f-lookbook-item-1733306143J1Z2b_0 = all_products['sphere-stud-earrings']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:15%;left:42%" data-lookbook-top="15" data-lookbook-left="42" data-lookbook-index="0"><span class="f:lookbook-card__pin f:lookbook-card__pin--undefined"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733306143J1Z2b_0.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733306143J1Z2b_0.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733306143J1Z2b_0.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733306143J1Z2b_0.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733306143J1Z2b_0.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733306143J1Z2b_0.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733306143J1Z2b_0 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733306143J1Z2b_0.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-1733306143J1Z2b_1 = all_products['cosmic-infinity-ring']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:80%;left:32%" data-lookbook-top="80" data-lookbook-left="32" data-lookbook-index="1"><span class="f:lookbook-card__pin f:lookbook-card__pin--undefined"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733306143J1Z2b_1.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733306143J1Z2b_1.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733306143J1Z2b_1.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733306143J1Z2b_1.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733306143J1Z2b_1.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733306143J1Z2b_1.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733306143J1Z2b_1 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733306143J1Z2b_1.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-1733306143J1Z2b_2 = all_products['stardust-pendant']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:63%;left:67%" data-lookbook-top="63" data-lookbook-left="67" data-lookbook-index="2"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733306143J1Z2b_2.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733306143J1Z2b_2.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733306143J1Z2b_2.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733306143J1Z2b_2.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733306143J1Z2b_2.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733306143J1Z2b_2.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733306143J1Z2b_2 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733306143J1Z2b_2.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-1733306143J1Z2b_3 = all_products['stardust-necklace']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:43%;left:71%" data-lookbook-top="43" data-lookbook-left="71" data-lookbook-index="3"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733306143J1Z2b_3.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733306143J1Z2b_3.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733306143J1Z2b_3.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733306143J1Z2b_3.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733306143J1Z2b_3.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733306143J1Z2b_3.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733306143J1Z2b_3 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733306143J1Z2b_3.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-1733306143J1Z2b_4 = all_products['sphere-bead-ring-gold']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:88%;left:29%" data-lookbook-top="88" data-lookbook-left="29" data-lookbook-index="4"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733306143J1Z2b_4.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733306143J1Z2b_4.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733306143J1Z2b_4.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733306143J1Z2b_4.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733306143J1Z2b_4.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733306143J1Z2b_4.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733306143J1Z2b_4 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733306143J1Z2b_4.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon></div></div></div></div></div></div></div>{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div id="f-lookbook-1733307217rosBZ" class="f:sections f:lookbook f-lookbook-1733307217rosBZ f:tablet-hidden f:laptop-hidden f:desk-hidden f:animated" data-animate-trigger="page_load" data-animate-name="fFadeIn"><div class="f:container-full"><div id="f-grid-17333072171OaTH" class="f:blocks f:grid f-grid-17333072171OaTH" style="--f-grid-columns-sm:minmax(0, 12fr);--f-grid-columns-md:minmax(0, 12fr);--f-grid-columns-lg:minmax(0, 12fr);--f-grid-columns-xl:minmax(0, 12fr)"><div id="f-col-1733307217k1jW2" class="f:blocks f:col f-col-1733307217k1jW2 f:column"><div id="f-lookbook-item-1733307217bbon4" class="f:blocks f:lookbook-item f-lookbook-item-1733307217bbon4">{{ 'foxify-lookbook.css' | asset_url | stylesheet_tag }}<div class="f:lookbook-card"><div class="f:lookbook-card__inner" data-lookbook-inner="true"><div class="f:lookbook-card__image " style="--f-aspect-ratio:1"><f-image class="f:image " style="--f-aspect-ratio:1"><img srcSet="https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370&width=165 165w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370&width=360 360w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370&width=533 533w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370&width=720 720w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370&width=940 940w, https://cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile.jpg?v=1733305370 1024w" src="//cdn.shopify.com/s/files/1/0619/6150/2869/files/HP_mobile_360x.jpg?v=1733305370" sizes="(min-width: 1200px) 533px, (min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)" alt="HP mobile.jpg" loading="lazy" width="1024" height="1024"/></f-image></div>
+        {% liquid
+          assign product_f-lookbook-item-1733307217bbon4_0 = all_products['stardust-necklace']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:53%;left:37%" data-lookbook-top="53" data-lookbook-left="37" data-lookbook-index="0"><span class="f:lookbook-card__pin f:lookbook-card__pin--undefined"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733307217bbon4_0.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733307217bbon4_0.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733307217bbon4_0.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733307217bbon4_0.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733307217bbon4_0.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733307217bbon4_0.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733307217bbon4_0 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733307217bbon4_0.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon>
+        {% liquid
+          assign product_f-lookbook-item-1733307217bbon4_1 = all_products['stardust-pendant']
+        %}
+      <f-lookbook-icon class="f:lookbook-card__annotation" style="top:72%;left:26%" data-lookbook-top="72" data-lookbook-left="26" data-lookbook-index="1"><span class="f:lookbook-card__pin f:lookbook-card__pin--white"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><div class="f:lookbook-card__product f:flex" data-lookbook-product="true"><div class="f:lookbook-card__product-image f:image--hover-effect relative"><a class="f:full-width-link" href="{{ product_f-lookbook-item-1733307217bbon4_1.url }}"><span class="f:visually-hidden">{{ product_f-lookbook-item-1733307217bbon4_1.title }}</span></a><div class="f:image" style="--f-aspect-ratio:1"><img src="{{ product_f-lookbook-item-1733307217bbon4_1.featured_media | image_url: width: 400 }}" alt="{{ product_f-lookbook-item-1733307217bbon4_1.featured_media.alt }}" loading="lazy"/></div></div><div class="f:lookbook-card__product-info f:flex-1"><a href="{{ product_f-lookbook-item-1733307217bbon4_1.url }}" class="f:lookbook-card__product-title">{{ product_f-lookbook-item-1733307217bbon4_1.title }}</a><div class="f:lookbook-card__product-price">{% render 'foxify-price', product: product_f-lookbook-item-1733307217bbon4_1 %}</div><a class="f:lookbook-card__product-btn f:gs-link-button" href="{{ product_f-lookbook-item-1733307217bbon4_1.url }}">{{ translation.products.product.view_full_details }}</a></div></div></f-lookbook-icon></div></div></div></div></div></div></div>
+{% liquid
+        assign theme_settings = shop.metafields.foxify.theme_settings.value
+        assign customCodeBody = theme_settings.customCodeBody
+        echo customCodeBody
+      %}
+
+</div>
+{% schema %}
+  {
+  "name": "[Foxify] Holiday'24 LP ",
+  "class": "foxify-section f-app",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Customize section",
+      "info": "Go to [Foxify app](https://admin.shopify.com/store/the-future-rocks/apps/foxify-builder/editor?id=1733306160fqiC4&type=section) to edit this section."
+    }
+  ],
+  "locales": {
+    "en": {}
+  },
+  "presets": [
+    {
+      "name": "[Foxify] Holiday'24 LP "
+    }
+  ]
+}
+{% endschema %}
+  
