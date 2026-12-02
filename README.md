@@ -91,14 +91,1848 @@ Do not commit store credentials, private app secrets, access tokens or customer 
 - Test on an unpublished Shopify theme before merging.
 - Record any required metafield definitions, app dependencies and Theme Editor steps in the relevant documentation.
 
-## Documentation map
-
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — runtime rendering flow and component responsibilities.
-- [`docs/SECTION_ARCHITECTURE_DIAGRAMS.md`](docs/SECTION_ARCHITECTURE_DIAGRAMS.md) — diagrams covering every section file and template-to-section composition.
-- [`docs/FILE_CATALOG.md`](docs/FILE_CATALOG.md) — section, snippet, template and asset inventory.
-- [`docs/FEATURE_WORKFLOWS.md`](docs/FEATURE_WORKFLOWS.md) — how key storefront experiences work.
-- [`docs/DEVELOPMENT_AND_RELEASE.md`](docs/DEVELOPMENT_AND_RELEASE.md) — setup, testing, Git and release checklist.
-
 ## Scope and verification
 
 This is a static source-code review of the supplied theme export. No live Shopify Admin, storefront session, checkout, app credentials, analytics account or production data were accessed. Any runtime-dependent behavior should be confirmed on a development theme before release.
+
+---
+
+# Full Technical Documentation
+
+
+---
+
+## Architecture and Runtime Flow
+
+## High-level architecture
+
+```mermaid
+flowchart TD
+  A[Customer browser] --> B[Shopify storefront request]
+  B --> C[Shopify route and template resolution]
+  C --> D[JSON or Liquid template in templates/]
+  D --> E[Active layout in layout/]
+  E --> F[Sections in sections/]
+  F --> G[Reusable snippets in snippets/]
+  F --> H[Shopify objects and theme settings]
+  G --> H
+  E --> I[CSS and JavaScript assets]
+  I --> J[Interactive browser behavior]
+  F --> K[Rendered storefront HTML]
+  J --> K
+```
+
+## Responsibilities by directory
+
+| Directory | Responsibility | Examples |
+|---|---|---|
+| `layout/` | HTML document shell and global page wrappers | `theme.liquid`, `theme.foxify.liquid` |
+| `templates/` | URL/page-type composition; JSON templates select sections | `product.json`, `collection.json`, `page.faq.json` |
+| `sections/` | Configurable page modules and major page components | `main-product.liquid`, `header.liquid`, `size-guide-tabs.liquid` |
+| `snippets/` | Reusable Liquid fragments | `product-block.liquid`, `variant-picker.liquid`, `social-icons.liquid` |
+| `assets/` | CSS, JavaScript, fonts, images and supporting data | `theme.js`, `custom.js`, `redesign.css` |
+| `config/` | Theme settings schema and saved values | `settings_schema.json`, `settings_data.json` |
+| `locales/` | Translatable storefront strings | `en.default.json`, `fr.json`, `ja.json` |
+
+## Rendering lifecycle
+
+1. Shopify maps the request URL to a page resource and template.
+2. A JSON template identifies the sections and their saved settings/blocks. Alternate templates allow different layouts for products, collections and pages.
+3. The selected layout prints the document head, global styles/scripts and shared structural groups.
+4. Sections render Shopify Liquid using page objects and section settings. Sections may render snippets to avoid repeating markup.
+5. Browser assets initialize interactive behavior after markup is delivered. Theme JavaScript handles theme-level interactions; Foxify scripts support corresponding Foxify modules.
+6. Shopify handles platform-owned operations such as cart endpoints, product/variant data, customer account routes, localization and checkout.
+
+## Page-level flows
+
+### Product page
+
+`templates/product*.json` → `sections/main-product.liquid` (or other sections declared by the selected template) → product snippets such as variant picker, price, media and product blocks → browser scripts/CSS. The main product section initializes the selected/available variant and featured media, and its block structure controls the product information layout. The exported source also includes alternate product templates such as `product.final-sale.json`, `product.flatback.json`, `product.gwp.json`, `product.nova-preorder.json`, `product.pet-bowl.json` and `product.context.japan.json`.
+
+### Collection page
+
+`templates/collection*.json` → `sections/main-collection.liquid` → product-card/filter/pagination snippets and assets. The section reads collection filter data, sort state and pagination settings. Collection-specific templates customize the composition for selected collections.
+
+### Cart
+
+`templates/cart.json` → `sections/main-cart.liquid`; the cart drawer is provided by `sections/cart-drawer.liquid` when the configured cart mode/layout includes it. The source uses Shopify cart data and cart routes for item rendering and updates. Validate drawer opening, quantity changes, discounts and checkout handoff on a development store.
+
+### Content and campaign pages
+
+`templates/page*.json` → selected content sections. The export includes standard content modules plus campaign/editorial sections and many Foxify-generated sections. Page templates preserve campaign-specific compositions without requiring a separate application backend.
+
+## External platform and app touchpoints observed in source
+
+- **Klaviyo:** footer contains a form class hook based on a section setting (`klaviyo_form_id`). Confirm the corresponding form exists and loads in the live storefront.
+- **Google Tag Manager:** a GTM loader is embedded in `layout/theme.liquid`; verify the container ID and consent configuration with the store owner.
+- **Tapita SEO:** layout checks for a Tapita script marker and conditionally includes the SEO schema snippet.
+- **Foxify:** dedicated layout, sections, snippets and assets exist. Treat generated-ID files as dependencies of saved page compositions; do not remove based only on filenames.
+- **Product metafields:** custom product content is read by `second-meta-section-custom.liquid`. Definitions and data live in Shopify Admin, not in the theme ZIP.
+
+These are code-level integration points only; this source inspection does not validate live credentials, app status or successful data exchange.
+
+## Complete section diagrams
+
+For the full inventory diagram of every section file and the template-by-template section composition diagrams, see [`SECTION_ARCHITECTURE_DIAGRAMS.md`](SECTION_ARCHITECTURE_DIAGRAMS.md).
+
+
+---
+
+## Feature Workflows and Functional Notes
+
+This document explains the source-level behavior visible in the supplied theme. It is not a substitute for a live functional QA pass.
+
+## 1. Header and navigation
+
+- Main header markup and Theme Editor settings are in `sections/header.liquid`.
+- Foxify has a separate `sections/foxify-header.liquid` and supporting assets.
+- `assets/foxify-header.js` and `assets/foxify-mobile-nav.js` are present for Foxify/header navigation behavior.
+- Sticky header behavior is controlled by section settings in the main header implementation.
+
+**Runtime check:** desktop/mobile menus, sticky state, search entry, localization, keyboard navigation and overlay close behavior.
+
+## 2. Product details and purchase controls
+
+- `sections/main-product.liquid` is the main product-page section. Its Liquid setup chooses the current variant and featured media, checks preorder template suffixes and inspects configured blocks such as variant picker and buy buttons.
+- `snippets/variant-picker.liquid`, `snippets/product-block.liquid`, `snippets/product-info-dropdowns.liquid`, price/media snippets and Foxify variant-picker assets support reusable product UI.
+- Product templates select different page compositions for product types/campaign requirements.
+- `sections/product-mini-recommendations.liquid` renders Shopify product recommendations when the recommendation request has completed and products are available.
+- `sections/second-meta-section-custom.liquid` reads product metafields for an additional editorial/text-and-link block.
+- `sections/text-custom-section-product.liquid` provides a configurable rich-text custom description section.
+
+**Runtime check:** changing variants updates price/media/availability; add-to-cart sends the selected variant and quantity; preorder labels and product-specific templates behave as intended; metafields render only when populated.
+
+## 3. Collections, filters and product discovery
+
+- `sections/main-collection.liquid` renders collection products and reads Shopify's collection filter data, sort state and pagination settings.
+- `snippets/faceted-filters.liquid`, `snippets/foxify-facets.liquid`, `snippets/price-range.liquid` and related assets provide filtering controls.
+- Rapid-search snippets and Foxify predictive-search assets are included in the export.
+- Numerous `collection.*.json` templates provide specialized collection layouts.
+
+**Runtime check:** filters apply and clear correctly, sorting persists, pagination/load-more works, empty states render, and mobile filter drawers remain usable.
+
+## 4. Cart and shipping information
+
+- `sections/main-cart.liquid` renders the full cart page.
+- `sections/cart-drawer.liquid` provides a drawer UI outside the cart-page context when configured.
+- `snippets/cart-item.liquid`, `snippets/free-shipping-bar.liquid` and `snippets/shipping-calculator.liquid` support cart-line and shipping-related UI.
+- `assets/shipping-calculator.v1.0.min.js` is included as a supporting script.
+
+**Runtime check:** add/remove items, quantity changes, cart note updates, free-shipping progress, shipping estimates and checkout navigation.
+
+## 5. Footer and newsletter
+
+- `sections/footer.liquid` includes a Klaviyo embed placeholder based on the `klaviyo_form_id` section setting.
+- Footer navigation is configured through menu blocks; social icons use theme snippets/settings; legal links use a separate lower-footer menu.
+- The footer source comments describe the redesigned footer and its data sources.
+
+**Runtime check:** correct menu links, newsletter form load/submission, social destinations, legal links and mobile country/language controls.
+
+## 6. Size guide
+
+- `sections/size-guide-tabs.liquid` is a large custom section with tab navigation and configurable styles/content.
+- `templates/page.custom-size-guide.json` and related page templates can compose this section into the relevant content page.
+
+**Runtime check:** each tab selects the matching panel, active states and accessibility attributes update, and table interactions work on mobile.
+
+## 7. Search, content and campaign sections
+
+- Search templates include `templates/search.json`, `templates/search.data.liquid` and `templates/page.rapid-search-results-page.liquid`.
+- Content templates cover pages, blogs, articles, customer accounts, gift cards and 404.
+- The section directory includes banners, slideshows, gallery, video, text/media, multi-column, testimonials, newsletter, FAQ and other content sections.
+- Many `foxify-*.liquid` sections are generated campaign modules. Their opaque filenames should be mapped to their actual JSON template references before cleanup.
+
+## 8. Analytics and SEO integration points
+
+- `layout/theme.liquid` includes a Google Tag Manager bootstrap snippet.
+- The layout conditionally includes `tapita-seo-schema` when the Tapita marker is detected in Shopify's header content.
+- Structured data snippets exist for product and article content.
+- The layout contains page-specific `noindex` conditions for two Flourishan paths.
+
+**Runtime check:** verify the GTM container, consent mode, duplicate tracking prevention, canonical/robots metadata and rendered JSON-LD using the live storefront and approved analytics tools.
+
+## 9. Important dependencies outside the theme
+
+The ZIP does not include Shopify Admin data or third-party app configuration. The following may be required to reproduce all behavior:
+
+- Products, variants, collections, navigation menus, pages and blog content.
+- Product metafield definitions and populated values.
+- Klaviyo form configuration and any app embed settings.
+- Foxify app configuration/metafields and generated page content.
+- GTM container configuration and any analytics/consent apps.
+- Shipping, markets, localization, checkout and payment settings.
+
+Document and validate these dependencies before migrating the theme to another store.
+
+
+---
+
+## Complete Section Architecture and Diagrams
+
+> This document enumerates every Liquid section file found in the supplied theme export. Grouping is based on filenames for navigation; exact behavior must be read from each section source and its schema.
+
+## 1. Storefront composition flow
+
+```mermaid
+flowchart TD
+  A[Shopify storefront request] --> B[Resolved JSON / Liquid template]
+  B --> C[Layout shell]
+  C --> D[Header group / shared sections]
+  C --> E[Template section sequence]
+  E --> F[Reusable snippets]
+  E --> G[Shopify objects + section settings]
+  F --> G
+  D --> H[Rendered storefront HTML]
+  E --> H
+  H --> I[CSS and JavaScript assets]
+  I --> J[Browser interactions]
+```
+
+## 2. All theme sections — complete section map
+
+The following diagram includes **all 121 section files** from `sections/`. Node labels are the exact filenames (without the `.liquid` extension).
+
+```mermaid
+flowchart TB
+  subgraph G1["Global / Header / Footer — 8 sections"]
+    SEC001["announcement-bar"]
+    SEC011["faq-header"]
+    SEC015["footer"]
+    SEC059["foxify-footer"]
+    SEC060["foxify-header"]
+    SEC068["header"]
+    SEC099["newsletter"]
+    SEC101["popup"]
+  end
+  subgraph G2["Other / Utility — 17 sections"]
+    SEC002["apps"]
+    SEC005["collapsible-tabs"]
+    SEC009["custom-row"]
+    SEC073["infographic"]
+    SEC075["main-404"]
+    SEC076["main-account"]
+    SEC077["main-activate_account"]
+    SEC078["main-addresses"]
+    SEC088["main-login"]
+    SEC089["main-order"]
+    SEC091["main-password"]
+    SEC093["main-register"]
+    SEC094["main-reset_password"]
+    SEC106["quick-links"]
+    SEC112["second-meta-section-custom"]
+    SEC115["spacer"]
+    SEC116["store-availability"]
+  end
+  subgraph G3["Editorial / Content / Campaign — 76 sections"]
+    SEC003["background-video"]
+    SEC007["contact-form"]
+    SEC008["custom-liquid"]
+    SEC010["editorial-column"]
+    SEC012["featured-blog"]
+    SEC016["foxify-1707113659YnWk3"]
+    SEC017["foxify-17096112925iF0r"]
+    SEC018["foxify-170986201903bu8"]
+    SEC019["foxify-1711089221vK6Ws"]
+    SEC020["foxify-1711428472L2wdg"]
+    SEC021["foxify-1712289545znCoa"]
+    SEC022["foxify-1713238407fEc8v"]
+    SEC023["foxify-17134070483LauH"]
+    SEC024["foxify-1713495244hzpDT"]
+    SEC025["foxify-17141141850VjOk"]
+    SEC026["foxify-1714706467FBrPj"]
+    SEC027["foxify-1714720967naHvT"]
+    SEC028["foxify-1714967006cqFgL"]
+    SEC029["foxify-1715582115lxsYw"]
+    SEC030["foxify-1717045922UYntJ"]
+    SEC031["foxify-1717650158jlnDm"]
+    SEC032["foxify-1721189783cxZVD"]
+    SEC033["foxify-1721368821jfI5L"]
+    SEC034["foxify-1721369026WT8NR"]
+    SEC035["foxify-1721369118LSsQn"]
+    SEC036["foxify-1721380064kTU5m"]
+    SEC037["foxify-1721380459eLXgz"]
+    SEC038["foxify-1721625979d56EC"]
+    SEC039["foxify-1722482510WV1dG"]
+    SEC040["foxify-1723525968EHW5b"]
+    SEC041["foxify-1723528481rKp62"]
+    SEC042["foxify-1723606216m9KMp"]
+    SEC043["foxify-1723699073N67SX"]
+    SEC044["foxify-17254167701I7v4"]
+    SEC045["foxify-17255232831V4Ua"]
+    SEC046["foxify-1727040525tfavj"]
+    SEC047["foxify-1727065078bx5j8"]
+    SEC048["foxify-1727542401cYyKE"]
+    SEC049["foxify-1731656061sekjB"]
+    SEC050["foxify-1732000518i4f8P"]
+    SEC051["foxify-1732096642MOgwZ"]
+    SEC052["foxify-1733278784r3kkJ"]
+    SEC053["foxify-1733306160fqiC4"]
+    SEC054["foxify-1733990125z9qWN"]
+    SEC055["foxify-17343338267Yfx7"]
+    SEC056["foxify-1734584087dnaJG"]
+    SEC057["foxify-1737000875xpFGC"]
+    SEC058["foxify-1749437913qB7oq"]
+    SEC061["foxify-preview"]
+    SEC065["foxify-quickview-gen2"]
+    SEC066["foxify-storefront-data"]
+    SEC067["gallery"]
+    SEC069["hero-banner"]
+    SEC070["image-banner"]
+    SEC071["image-with-text-custom-meta"]
+    SEC072["image-with-text-overlay"]
+    SEC074["logo-carousel"]
+    SEC079["main-article"]
+    SEC080["main-blog"]
+    SEC081["main-bloggle-article"]
+    SEC082["main-bloggle-blog"]
+    SEC085["main-contact"]
+    SEC090["main-page"]
+    SEC096["map"]
+    SEC097["media-with-text"]
+    SEC098["multi-column"]
+    SEC100["numbered-columns"]
+    SEC105["promotion"]
+    SEC108["rich-text"]
+    SEC109["scrolling-banner"]
+    SEC110["scrolling-columns"]
+    SEC114["slideshow"]
+    SEC117["testimonials"]
+    SEC118["text-banner"]
+    SEC120["text-with-media"]
+    SEC121["video"]
+  end
+  subgraph G4["Cart / Purchase — 3 sections"]
+    SEC004["cart-drawer"]
+    SEC083["main-cart"]
+    SEC086["main-gift-card"]
+  end
+  subgraph G5["Collection / Search / Discovery — 6 sections"]
+    SEC006["collection-list"]
+    SEC013["featured-collection"]
+    SEC084["main-collection"]
+    SEC087["main-list-collections"]
+    SEC095["main-search"]
+    SEC111["search-suggestions"]
+  end
+  subgraph G6["Product experience — 11 sections"]
+    SEC014["featured-product"]
+    SEC062["foxify-product-card-section"]
+    SEC063["foxify-product-quickview-gen2"]
+    SEC064["foxify-product-quickview"]
+    SEC092["main-product"]
+    SEC102["product-list"]
+    SEC103["product-mini-recommendations"]
+    SEC104["product-template-product-list"]
+    SEC107["related-products"]
+    SEC113["size-guide-tabs"]
+    SEC119["text-custom-section-product"]
+  end
+```
+
+## 3. Section file catalogue
+
+| # | Section file | Group |
+|---:|---|---|
+| 1 | `sections/announcement-bar.liquid` | Global / Header / Footer |
+| 2 | `sections/apps.liquid` | Other / Utility |
+| 3 | `sections/background-video.liquid` | Editorial / Content / Campaign |
+| 4 | `sections/cart-drawer.liquid` | Cart / Purchase |
+| 5 | `sections/collapsible-tabs.liquid` | Other / Utility |
+| 6 | `sections/collection-list.liquid` | Collection / Search / Discovery |
+| 7 | `sections/contact-form.liquid` | Editorial / Content / Campaign |
+| 8 | `sections/custom-liquid.liquid` | Editorial / Content / Campaign |
+| 9 | `sections/custom-row.liquid` | Other / Utility |
+| 10 | `sections/editorial-column.liquid` | Editorial / Content / Campaign |
+| 11 | `sections/faq-header.liquid` | Global / Header / Footer |
+| 12 | `sections/featured-blog.liquid` | Editorial / Content / Campaign |
+| 13 | `sections/featured-collection.liquid` | Collection / Search / Discovery |
+| 14 | `sections/featured-product.liquid` | Product experience |
+| 15 | `sections/footer.liquid` | Global / Header / Footer |
+| 16 | `sections/foxify-1707113659YnWk3.liquid` | Editorial / Content / Campaign |
+| 17 | `sections/foxify-17096112925iF0r.liquid` | Editorial / Content / Campaign |
+| 18 | `sections/foxify-170986201903bu8.liquid` | Editorial / Content / Campaign |
+| 19 | `sections/foxify-1711089221vK6Ws.liquid` | Editorial / Content / Campaign |
+| 20 | `sections/foxify-1711428472L2wdg.liquid` | Editorial / Content / Campaign |
+| 21 | `sections/foxify-1712289545znCoa.liquid` | Editorial / Content / Campaign |
+| 22 | `sections/foxify-1713238407fEc8v.liquid` | Editorial / Content / Campaign |
+| 23 | `sections/foxify-17134070483LauH.liquid` | Editorial / Content / Campaign |
+| 24 | `sections/foxify-1713495244hzpDT.liquid` | Editorial / Content / Campaign |
+| 25 | `sections/foxify-17141141850VjOk.liquid` | Editorial / Content / Campaign |
+| 26 | `sections/foxify-1714706467FBrPj.liquid` | Editorial / Content / Campaign |
+| 27 | `sections/foxify-1714720967naHvT.liquid` | Editorial / Content / Campaign |
+| 28 | `sections/foxify-1714967006cqFgL.liquid` | Editorial / Content / Campaign |
+| 29 | `sections/foxify-1715582115lxsYw.liquid` | Editorial / Content / Campaign |
+| 30 | `sections/foxify-1717045922UYntJ.liquid` | Editorial / Content / Campaign |
+| 31 | `sections/foxify-1717650158jlnDm.liquid` | Editorial / Content / Campaign |
+| 32 | `sections/foxify-1721189783cxZVD.liquid` | Editorial / Content / Campaign |
+| 33 | `sections/foxify-1721368821jfI5L.liquid` | Editorial / Content / Campaign |
+| 34 | `sections/foxify-1721369026WT8NR.liquid` | Editorial / Content / Campaign |
+| 35 | `sections/foxify-1721369118LSsQn.liquid` | Editorial / Content / Campaign |
+| 36 | `sections/foxify-1721380064kTU5m.liquid` | Editorial / Content / Campaign |
+| 37 | `sections/foxify-1721380459eLXgz.liquid` | Editorial / Content / Campaign |
+| 38 | `sections/foxify-1721625979d56EC.liquid` | Editorial / Content / Campaign |
+| 39 | `sections/foxify-1722482510WV1dG.liquid` | Editorial / Content / Campaign |
+| 40 | `sections/foxify-1723525968EHW5b.liquid` | Editorial / Content / Campaign |
+| 41 | `sections/foxify-1723528481rKp62.liquid` | Editorial / Content / Campaign |
+| 42 | `sections/foxify-1723606216m9KMp.liquid` | Editorial / Content / Campaign |
+| 43 | `sections/foxify-1723699073N67SX.liquid` | Editorial / Content / Campaign |
+| 44 | `sections/foxify-17254167701I7v4.liquid` | Editorial / Content / Campaign |
+| 45 | `sections/foxify-17255232831V4Ua.liquid` | Editorial / Content / Campaign |
+| 46 | `sections/foxify-1727040525tfavj.liquid` | Editorial / Content / Campaign |
+| 47 | `sections/foxify-1727065078bx5j8.liquid` | Editorial / Content / Campaign |
+| 48 | `sections/foxify-1727542401cYyKE.liquid` | Editorial / Content / Campaign |
+| 49 | `sections/foxify-1731656061sekjB.liquid` | Editorial / Content / Campaign |
+| 50 | `sections/foxify-1732000518i4f8P.liquid` | Editorial / Content / Campaign |
+| 51 | `sections/foxify-1732096642MOgwZ.liquid` | Editorial / Content / Campaign |
+| 52 | `sections/foxify-1733278784r3kkJ.liquid` | Editorial / Content / Campaign |
+| 53 | `sections/foxify-1733306160fqiC4.liquid` | Editorial / Content / Campaign |
+| 54 | `sections/foxify-1733990125z9qWN.liquid` | Editorial / Content / Campaign |
+| 55 | `sections/foxify-17343338267Yfx7.liquid` | Editorial / Content / Campaign |
+| 56 | `sections/foxify-1734584087dnaJG.liquid` | Editorial / Content / Campaign |
+| 57 | `sections/foxify-1737000875xpFGC.liquid` | Editorial / Content / Campaign |
+| 58 | `sections/foxify-1749437913qB7oq.liquid` | Editorial / Content / Campaign |
+| 59 | `sections/foxify-footer.liquid` | Global / Header / Footer |
+| 60 | `sections/foxify-header.liquid` | Global / Header / Footer |
+| 61 | `sections/foxify-preview.liquid` | Editorial / Content / Campaign |
+| 62 | `sections/foxify-product-card-section.liquid` | Product experience |
+| 63 | `sections/foxify-product-quickview-gen2.liquid` | Product experience |
+| 64 | `sections/foxify-product-quickview.liquid` | Product experience |
+| 65 | `sections/foxify-quickview-gen2.liquid` | Editorial / Content / Campaign |
+| 66 | `sections/foxify-storefront-data.liquid` | Editorial / Content / Campaign |
+| 67 | `sections/gallery.liquid` | Editorial / Content / Campaign |
+| 68 | `sections/header.liquid` | Global / Header / Footer |
+| 69 | `sections/hero-banner.liquid` | Editorial / Content / Campaign |
+| 70 | `sections/image-banner.liquid` | Editorial / Content / Campaign |
+| 71 | `sections/image-with-text-custom-meta.liquid` | Editorial / Content / Campaign |
+| 72 | `sections/image-with-text-overlay.liquid` | Editorial / Content / Campaign |
+| 73 | `sections/infographic.liquid` | Other / Utility |
+| 74 | `sections/logo-carousel.liquid` | Editorial / Content / Campaign |
+| 75 | `sections/main-404.liquid` | Other / Utility |
+| 76 | `sections/main-account.liquid` | Other / Utility |
+| 77 | `sections/main-activate_account.liquid` | Other / Utility |
+| 78 | `sections/main-addresses.liquid` | Other / Utility |
+| 79 | `sections/main-article.liquid` | Editorial / Content / Campaign |
+| 80 | `sections/main-blog.liquid` | Editorial / Content / Campaign |
+| 81 | `sections/main-bloggle-article.liquid` | Editorial / Content / Campaign |
+| 82 | `sections/main-bloggle-blog.liquid` | Editorial / Content / Campaign |
+| 83 | `sections/main-cart.liquid` | Cart / Purchase |
+| 84 | `sections/main-collection.liquid` | Collection / Search / Discovery |
+| 85 | `sections/main-contact.liquid` | Editorial / Content / Campaign |
+| 86 | `sections/main-gift-card.liquid` | Cart / Purchase |
+| 87 | `sections/main-list-collections.liquid` | Collection / Search / Discovery |
+| 88 | `sections/main-login.liquid` | Other / Utility |
+| 89 | `sections/main-order.liquid` | Other / Utility |
+| 90 | `sections/main-page.liquid` | Editorial / Content / Campaign |
+| 91 | `sections/main-password.liquid` | Other / Utility |
+| 92 | `sections/main-product.liquid` | Product experience |
+| 93 | `sections/main-register.liquid` | Other / Utility |
+| 94 | `sections/main-reset_password.liquid` | Other / Utility |
+| 95 | `sections/main-search.liquid` | Collection / Search / Discovery |
+| 96 | `sections/map.liquid` | Editorial / Content / Campaign |
+| 97 | `sections/media-with-text.liquid` | Editorial / Content / Campaign |
+| 98 | `sections/multi-column.liquid` | Editorial / Content / Campaign |
+| 99 | `sections/newsletter.liquid` | Global / Header / Footer |
+| 100 | `sections/numbered-columns.liquid` | Editorial / Content / Campaign |
+| 101 | `sections/popup.liquid` | Global / Header / Footer |
+| 102 | `sections/product-list.liquid` | Product experience |
+| 103 | `sections/product-mini-recommendations.liquid` | Product experience |
+| 104 | `sections/product-template-product-list.liquid` | Product experience |
+| 105 | `sections/promotion.liquid` | Editorial / Content / Campaign |
+| 106 | `sections/quick-links.liquid` | Other / Utility |
+| 107 | `sections/related-products.liquid` | Product experience |
+| 108 | `sections/rich-text.liquid` | Editorial / Content / Campaign |
+| 109 | `sections/scrolling-banner.liquid` | Editorial / Content / Campaign |
+| 110 | `sections/scrolling-columns.liquid` | Editorial / Content / Campaign |
+| 111 | `sections/search-suggestions.liquid` | Collection / Search / Discovery |
+| 112 | `sections/second-meta-section-custom.liquid` | Other / Utility |
+| 113 | `sections/size-guide-tabs.liquid` | Product experience |
+| 114 | `sections/slideshow.liquid` | Editorial / Content / Campaign |
+| 115 | `sections/spacer.liquid` | Other / Utility |
+| 116 | `sections/store-availability.liquid` | Other / Utility |
+| 117 | `sections/testimonials.liquid` | Editorial / Content / Campaign |
+| 118 | `sections/text-banner.liquid` | Editorial / Content / Campaign |
+| 119 | `sections/text-custom-section-product.liquid` | Product experience |
+| 120 | `sections/text-with-media.liquid` | Editorial / Content / Campaign |
+| 121 | `sections/video.liquid` | Editorial / Content / Campaign |
+
+## 4. Template-to-section composition diagrams
+
+Each template below is mapped to the section types explicitly referenced by its JSON `sections` object or Liquid template source. Shopify may also render shared header/footer groups through the layout.
+
+### `404.json`
+
+```mermaid
+flowchart TD
+  T["404"]
+  T --> N1["main-404"]
+```
+
+
+### `article.bloggle-custom.json`
+
+```mermaid
+flowchart TD
+  T["article.bloggle-custom"]
+  T --> N1["main-bloggle-article"]
+```
+
+
+### `article.json`
+
+```mermaid
+flowchart TD
+  T["article"]
+  T --> N1["main-article"]
+```
+
+
+### `blog.bloggle.json`
+
+```mermaid
+flowchart TD
+  T["blog.bloggle"]
+  T --> N1["main-bloggle-blog"]
+```
+
+
+### `blog.json`
+
+```mermaid
+flowchart TD
+  T["blog"]
+  T --> N1["main-blog"]
+```
+
+
+### `cart.json`
+
+```mermaid
+flowchart TD
+  T["cart"]
+  T --> N1["main-cart"]
+```
+
+
+### `collection.birthday.json`
+
+```mermaid
+flowchart TD
+  T["collection.birthday"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.black-friday-collection.json`
+
+```mermaid
+flowchart TD
+  T["collection.black-friday-collection"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["foxify-1731656061sekjB"]
+  N2 --> N3["main-collection"]
+```
+
+
+### `collection.cord-bracelets.json`
+
+```mermaid
+flowchart TD
+  T["collection.cord-bracelets"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.foxify-preview.json`
+
+```mermaid
+flowchart TD
+  T["collection.foxify-preview"]
+  T --> N1["main-collection"]
+```
+
+
+### `collection.goddess-collection.json`
+
+```mermaid
+flowchart TD
+  T["collection.goddess-collection"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.heart-jewelry.json`
+
+```mermaid
+flowchart TD
+  T["collection.heart-jewelry"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.lab-grown-diamond-jewelry.json`
+
+```mermaid
+flowchart TD
+  T["collection.lab-grown-diamond-jewelry"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+  N3 --> N4["custom-liquid"]
+```
+
+
+### `collection.mothers-day.json`
+
+```mermaid
+flowchart TD
+  T["collection.mothers-day"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.no-products.json`
+
+```mermaid
+flowchart TD
+  T["collection.no-products"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collection-list"]
+  N3 --> N4["collapsible-tabs"]
+```
+
+
+### `collection.outlab.json`
+
+```mermaid
+flowchart TD
+  T["collection.outlab"]
+  T --> N1["main-collection"]
+```
+
+
+### `collection.pink-jewelry.json`
+
+```mermaid
+flowchart TD
+  T["collection.pink-jewelry"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.solitaire-rings.json`
+
+```mermaid
+flowchart TD
+  T["collection.solitaire-rings"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+  N3 --> N4["custom-liquid"]
+```
+
+
+### `collection.statement-jewelry.json`
+
+```mermaid
+flowchart TD
+  T["collection.statement-jewelry"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `collection.zodiac-collection.json`
+
+```mermaid
+flowchart TD
+  T["collection.zodiac-collection"]
+  T --> N1["foxify-17254167701I7v4"]
+  N1 --> N2["main-collection"]
+  N2 --> N3["collapsible-tabs"]
+```
+
+
+### `gift_card.liquid`
+
+```mermaid
+flowchart TD
+  T["gift_card"]
+  T --> N1["main-gift-card"]
+```
+
+
+### `index.foxify-backup.json`
+
+```mermaid
+flowchart TD
+  T["index.foxify-backup"]
+  T --> N1["hero-banner"]
+  N1 --> N2["spacer"]
+  N2 --> N3["slideshow"]
+  N3 --> N4["scrolling-banner"]
+  N4 --> N5["rich-text"]
+  N5 --> N6["featured-collection"]
+  N6 --> N7["collection-list"]
+  N7 --> N8["text-with-media"]
+  N8 --> N9["featured-collection"]
+  N9 --> N10["quick-links"]
+  N10 --> N11["spacer"]
+  N11 --> N12["logo-carousel"]
+  N12 --> N13["custom-row"]
+  N13 --> N14["media-with-text"]
+  N14 --> N15["media-with-text"]
+```
+
+
+### `index.foxify-preview.json`
+
+```mermaid
+flowchart TD
+  T["index.foxify-preview"]
+  T --> N1["foxify-preview"]
+```
+
+
+### `index.json`
+
+```mermaid
+flowchart TD
+  T["index"]
+  T --> N1["hero-banner"]
+  N1 --> N2["spacer"]
+  N2 --> N3["quick-links"]
+  N3 --> N4["spacer"]
+  N4 --> N5["slideshow"]
+  N5 --> N6["scrolling-banner"]
+  N6 --> N7["rich-text"]
+  N7 --> N8["featured-collection"]
+  N8 --> N9["collection-list"]
+  N9 --> N10["text-with-media"]
+  N10 --> N11["featured-collection"]
+  N11 --> N12["spacer"]
+  N12 --> N13["logo-carousel"]
+  N13 --> N14["custom-row"]
+  N14 --> N15["media-with-text"]
+  N15 --> N16["media-with-text"]
+```
+
+
+### `list-collections.json`
+
+```mermaid
+flowchart TD
+  T["list-collections"]
+  T --> N1["main-list-collections"]
+```
+
+
+### `page.2024-holiday-gift-guide.json`
+
+```mermaid
+flowchart TD
+  T["page.2024-holiday-gift-guide"]
+  T --> N1["main-page"]
+  N1 --> N2["foxify-1733306160fqiC4"]
+  N2 --> N3["image-with-text-overlay"]
+  N3 --> N4["rich-text"]
+  N4 --> N5["custom-row"]
+  N5 --> N6["product-list"]
+  N6 --> N7["rich-text"]
+  N7 --> N8["custom-row"]
+  N8 --> N9["product-list"]
+  N9 --> N10["rich-text"]
+  N10 --> N11["custom-row"]
+  N11 --> N12["product-list"]
+  N12 --> N13["rich-text"]
+  N13 --> N14["custom-row"]
+  N14 --> N15["product-list"]
+  N15 --> N16["rich-text"]
+  N16 --> N17["collection-list"]
+  N17 --> N18["rich-text"]
+  N18 --> N19["collection-list"]
+  N19 --> N20["rich-text"]
+```
+
+
+### `page.2025-goddess.json`
+
+```mermaid
+flowchart TD
+  T["page.2025-goddess"]
+  T --> N1["main-page"]
+  N1 --> N2["foxify-1733306160fqiC4"]
+  N2 --> N3["foxify-1732096642MOgwZ"]
+```
+
+
+### `page.about.json`
+
+```mermaid
+flowchart TD
+  T["page.about"]
+  T --> N1["main-page"]
+  N1 --> N2["editorial-column"]
+  N2 --> N3["image-banner"]
+  N3 --> N4["numbered-columns"]
+  N4 --> N5["text-banner"]
+  N5 --> N6["quick-links"]
+  N6 --> N7["scrolling-columns"]
+  N7 --> N8["spacer"]
+  N8 --> N9["custom-row"]
+  N9 --> N10["spacer"]
+```
+
+
+### `page.contact-corporate.json`
+
+```mermaid
+flowchart TD
+  T["page.contact-corporate"]
+  T --> N1["background-video"]
+  N1 --> N2["custom-liquid"]
+  N2 --> N3["custom-liquid"]
+  N3 --> N4["main-contact"]
+  N4 --> N5["rich-text"]
+```
+
+
+### `page.contact.json`
+
+```mermaid
+flowchart TD
+  T["page.contact"]
+  T --> N1["background-video"]
+  N1 --> N2["custom-liquid"]
+  N2 --> N3["custom-liquid"]
+  N3 --> N4["main-contact"]
+```
+
+
+### `page.custom-size-guide.json`
+
+```mermaid
+flowchart TD
+  T["page.custom-size-guide"]
+  T --> N1["size-guide-tabs"]
+  N1 --> N2["main-page"]
+  N2 --> N3["rich-text"]
+  N3 --> N4["rich-text"]
+  N4 --> N5["multi-column"]
+  N5 --> N6["rich-text"]
+  N6 --> N7["multi-column"]
+  N7 --> N8["rich-text"]
+  N8 --> N9["rich-text"]
+  N9 --> N10["multi-column"]
+  N10 --> N11["multi-column"]
+  N11 --> N12["rich-text"]
+  N12 --> N13["multi-column"]
+  N13 --> N14["rich-text"]
+  N14 --> N15["multi-column"]
+```
+
+
+### `page.design-lab-clp.json`
+
+```mermaid
+flowchart TD
+  T["page.design-lab-clp"]
+  T --> N1["main-page"]
+  N1 --> N2["media-with-text"]
+  N2 --> N3["rich-text"]
+  N3 --> N4["featured-collection"]
+  N4 --> N5["rich-text"]
+  N5 --> N6["featured-collection"]
+  N6 --> N7["rich-text"]
+  N7 --> N8["featured-collection"]
+  N8 --> N9["rich-text"]
+  N9 --> N10["featured-collection"]
+  N10 --> N11["rich-text"]
+  N11 --> N12["featured-collection"]
+  N12 --> N13["rich-text"]
+  N13 --> N14["featured-collection"]
+  N14 --> N15["rich-text"]
+  N15 --> N16["featured-collection"]
+  N16 --> N17["rich-text"]
+  N17 --> N18["featured-collection"]
+  N18 --> N19["rich-text"]
+  N19 --> N20["featured-collection"]
+  N20 --> N21["rich-text"]
+  N21 --> N22["featured-collection"]
+  N22 --> N23["rich-text"]
+  N23 --> N24["featured-collection"]
+  N24 --> N25["rich-text"]
+```
+
+
+### `page.earring-won-t-close.json`
+
+```mermaid
+flowchart TD
+  T["page.earring-won-t-close"]
+  T --> N1["main-page"]
+```
+
+
+### `page.faq.json`
+
+```mermaid
+flowchart TD
+  T["page.faq"]
+  T --> N1["image-with-text-overlay"]
+  N1 --> N2["faq-header"]
+  N2 --> N3["collapsible-tabs"]
+  N3 --> N4["collapsible-tabs"]
+  N4 --> N5["collapsible-tabs"]
+  N5 --> N6["collapsible-tabs"]
+  N6 --> N7["collapsible-tabs"]
+  N7 --> N8["collapsible-tabs"]
+  N8 --> N9["collapsible-tabs"]
+  N9 --> N10["collapsible-tabs"]
+  N10 --> N11["collapsible-tabs"]
+  N11 --> N12["collapsible-tabs"]
+  N12 --> N13["collapsible-tabs"]
+  N13 --> N14["collapsible-tabs"]
+  N14 --> N15["collapsible-tabs"]
+```
+
+
+### `page.flatback-earrings.json`
+
+```mermaid
+flowchart TD
+  T["page.flatback-earrings"]
+  T --> N1["main-page"]
+  N1 --> N2["media-with-text"]
+  N2 --> N3["rich-text"]
+  N3 --> N4["rich-text"]
+  N4 --> N5["multi-column"]
+  N5 --> N6["rich-text"]
+  N6 --> N7["multi-column"]
+  N7 --> N8["foxify-1723606216m9KMp"]
+  N8 --> N9["featured-collection"]
+```
+
+
+### `page.foxify-17343338267Yfx7.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-17343338267Yfx7"]
+  T --> N1["foxify-17343338267Yfx7"]
+```
+
+
+### `page.foxify-be-our-rock.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-be-our-rock"]
+  T --> N1["foxify-1714720967naHvT"]
+```
+
+
+### `page.foxify-instagram-influencer-unique-promotion-code.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-instagram-influencer-unique-promotion-code"]
+  T --> N1["main-page"]
+```
+
+
+### `page.foxify-jewelry-care.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-jewelry-care"]
+  T --> N1["foxify-1714967006cqFgL"]
+```
+
+
+### `page.foxify-lightbox-markets.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-lightbox-markets"]
+  T --> N1["foxify-17096112925iF0r"]
+```
+
+
+### `page.foxify-member-perks.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-member-perks"]
+  T --> N1["foxify-1707113659YnWk3"]
+```
+
+
+### `page.foxify-mothers-day-jewelry-gift-guide-global.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-mothers-day-jewelry-gift-guide-global"]
+  T --> N1["foxify-17134070483LauH"]
+```
+
+
+### `page.foxify-mothers-day-jewelry-gift-guide.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-mothers-day-jewelry-gift-guide"]
+  T --> N1["foxify-header"]
+  N1 --> N2["foxify-1713238407fEc8v"]
+  N2 --> N3["foxify-footer"]
+```
+
+
+### `page.foxify-promotion-tandc.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-promotion-tandc"]
+  T --> N1["foxify-1721189783cxZVD"]
+```
+
+
+### `page.foxify-region-selector-1.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-region-selector-1"]
+  T --> N1["foxify-1727542401cYyKE"]
+```
+
+
+### `page.foxify-size-guide.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-size-guide"]
+  T --> N1["foxify-17141141850VjOk"]
+```
+
+
+### `page.foxify-tfr-brand-guideline-design.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-tfr-brand-guideline-design"]
+  T --> N1["foxify-1721369026WT8NR"]
+```
+
+
+### `page.foxify-tfr-brand-guideline-do-not-1.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-tfr-brand-guideline-do-not-1"]
+  T --> N1["foxify-1721380064kTU5m"]
+```
+
+
+### `page.foxify-tfr-brand-guideline-get-started.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-tfr-brand-guideline-get-started"]
+  T --> N1["foxify-1721368821jfI5L"]
+```
+
+
+### `page.foxify-tfr-brand-guideline-resources.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-tfr-brand-guideline-resources"]
+  T --> N1["foxify-1721380459eLXgz"]
+```
+
+
+### `page.foxify-the-future-rocks-affiliates-program-1.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-the-future-rocks-affiliates-program-1"]
+  T --> N1["foxify-1714706467FBrPj"]
+```
+
+
+### `page.foxify-the-future-rocks-k11-musea.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-the-future-rocks-k11-musea"]
+  T --> N1["foxify-1711089221vK6Ws"]
+```
+
+
+### `page.foxify-the-lab-grown-store-permanent-jewelry.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-the-lab-grown-store-permanent-jewelry"]
+  T --> N1["foxify-1712289545znCoa"]
+```
+
+
+### `page.foxify-the-ring-ii.json`
+
+```mermaid
+flowchart TD
+  T["page.foxify-the-ring-ii"]
+  T --> N1["foxify-170986201903bu8"]
+```
+
+
+### `page.jewelry-care-custom.json`
+
+```mermaid
+flowchart TD
+  T["page.jewelry-care-custom"]
+  T --> N1["main-page"]
+```
+
+
+### `page.jewelry-care.json`
+
+```mermaid
+flowchart TD
+  T["page.jewelry-care"]
+  T --> N1["main-page"]
+  N1 --> N2["scrolling-columns"]
+  N2 --> N3["infographic"]
+  N3 --> N4["text-banner"]
+```
+
+
+### `page.json`
+
+```mermaid
+flowchart TD
+  T["page"]
+  T --> N1["main-page"]
+  N1 --> N2["rich-text"]
+  N2 --> N3["rich-text"]
+  N3 --> N4["multi-column"]
+  N4 --> N5["rich-text"]
+  N5 --> N6["multi-column"]
+  N6 --> N7["rich-text"]
+  N7 --> N8["rich-text"]
+  N8 --> N9["multi-column"]
+  N9 --> N10["multi-column"]
+  N10 --> N11["rich-text"]
+  N11 --> N12["multi-column"]
+  N12 --> N13["rich-text"]
+  N13 --> N14["multi-column"]
+```
+
+
+### `page.news.json`
+
+```mermaid
+flowchart TD
+  T["page.news"]
+  T --> N1["main-page"]
+```
+
+
+### `page.promotions-t-c.json`
+
+```mermaid
+flowchart TD
+  T["page.promotions-t-c"]
+  T --> N1["image-with-text-overlay"]
+  N1 --> N2["collapsible-tabs"]
+  N2 --> N3["rich-text"]
+```
+
+
+### `page.sitemap.json`
+
+```mermaid
+flowchart TD
+  T["page.sitemap"]
+  T --> N1["main-page"]
+  N1 --> N2["apps"]
+```
+
+
+### `password.json`
+
+```mermaid
+flowchart TD
+  T["password"]
+  T --> N1["main-password"]
+```
+
+
+### `product.final-sale.json`
+
+```mermaid
+flowchart TD
+  T["product.final-sale"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+```
+
+
+### `product.flatback.json`
+
+```mermaid
+flowchart TD
+  T["product.flatback"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+  N2 --> N3["rich-text"]
+  N3 --> N4["rich-text"]
+  N4 --> N5["multi-column"]
+  N5 --> N6["rich-text"]
+  N6 --> N7["multi-column"]
+  N7 --> N8["featured-collection"]
+  N8 --> N9["featured-collection"]
+```
+
+
+### `product.gwp.json`
+
+```mermaid
+flowchart TD
+  T["product.gwp"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+```
+
+
+### `product.json`
+
+```mermaid
+flowchart TD
+  T["product"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+```
+
+
+### `product.nova-preorder.json`
+
+```mermaid
+flowchart TD
+  T["product.nova-preorder"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+```
+
+
+### `product.pet-bowl.json`
+
+```mermaid
+flowchart TD
+  T["product.pet-bowl"]
+  T --> N1["main-product"]
+  N1 --> N2["related-products"]
+```
+
+
+### `search.json`
+
+```mermaid
+flowchart TD
+  T["search"]
+  T --> N1["main-search"]
+```
+
+## 5. How to read these diagrams
+
+- **Section map:** inventory of every section file in the uploaded export, grouped by filename-based functional area.
+- **Template diagrams:** explicit section type references and their configured order where the JSON template provides an `order` array.
+- **Not inferred:** snippets called conditionally inside Liquid, app blocks rendered by Shopify apps, and sections injected by runtime settings are not represented as template-level edges unless directly declared in the template.
+- **Validation:** this is a static export analysis. Confirm actual page composition in Shopify Theme Editor and on an unpublished development theme before release.
+
+
+---
+
+## Complete File Catalogue
+
+Generated from the uploaded theme export. Filenames are retained exactly as exported.
+
+## Sections (121 Liquid files)
+
+- `sections/announcement-bar.liquid` — Announcement bar
+- `sections/apps.liquid` — Apps
+- `sections/background-video.liquid` — Background video
+- `sections/cart-drawer.liquid` — Cart drawer
+- `sections/collapsible-tabs.liquid` — Collapsible tabs
+- `sections/collection-list.liquid` — Collection list
+- `sections/contact-form.liquid` — Contact form
+- `sections/custom-liquid.liquid` — Custom Liquid
+- `sections/custom-row.liquid` — Custom content
+- `sections/editorial-column.liquid` — Editorial column
+- `sections/faq-header.liquid` — FAQ header
+- `sections/featured-blog.liquid` — Blog posts
+- `sections/featured-collection.liquid` — Featured collection
+- `sections/featured-product.liquid` — Featured product
+- `sections/footer.liquid` — Footer
+- `sections/foxify-1707113659YnWk3.liquid` — Foxify main content
+- `sections/foxify-17096112925iF0r.liquid` — Foxify main content
+- `sections/foxify-170986201903bu8.liquid` — Foxify main content
+- `sections/foxify-1711089221vK6Ws.liquid` — Foxify main content
+- `sections/foxify-1711428472L2wdg.liquid` — [Foxify] Anima-tagline
+- `sections/foxify-1712289545znCoa.liquid` — Foxify main content
+- `sections/foxify-1713238407fEc8v.liquid` — Foxify main content
+- `sections/foxify-17134070483LauH.liquid` — Foxify main content
+- `sections/foxify-1713495244hzpDT.liquid` — Foxify main content
+- `sections/foxify-17141141850VjOk.liquid` — Foxify main content
+- `sections/foxify-1714706467FBrPj.liquid` — Foxify main content
+- `sections/foxify-1714720967naHvT.liquid` — Foxify main content
+- `sections/foxify-1714967006cqFgL.liquid` — Foxify main content
+- `sections/foxify-1715582115lxsYw.liquid` — Foxify main content
+- `sections/foxify-1717045922UYntJ.liquid` — [Foxify] Summer 50
+- `sections/foxify-1717650158jlnDm.liquid` — [Foxify] Subscription SS
+- `sections/foxify-1721189783cxZVD.liquid` — Foxify main content
+- `sections/foxify-1721368821jfI5L.liquid` — Foxify main content
+- `sections/foxify-1721369026WT8NR.liquid` — Foxify main content
+- `sections/foxify-1721369118LSsQn.liquid` — Foxify main content
+- `sections/foxify-1721380064kTU5m.liquid` — Foxify main content
+- `sections/foxify-1721380459eLXgz.liquid` — Foxify main content
+- `sections/foxify-1721625979d56EC.liquid` — [Foxify] Blondie story
+- `sections/foxify-1722482510WV1dG.liquid` — [Foxify] Zodiac Promo
+- `sections/foxify-1723525968EHW5b.liquid` — [Foxify] The Necklace
+- `sections/foxify-1723528481rKp62.liquid` — Foxify main content
+- `sections/foxify-1723606216m9KMp.liquid` — [Foxify] Flatback
+- `sections/foxify-1723699073N67SX.liquid` — [Foxify] Family extend
+- `sections/foxify-17254167701I7v4.liquid` — [Foxify] A/W 2024 KV
+- `sections/foxify-17255232831V4Ua.liquid` — [Foxify] A/W 2024 Black 
+- `sections/foxify-1727040525tfavj.liquid` — [Foxify] Press logos
+- `sections/foxify-1727065078bx5j8.liquid` — Foxify main content
+- `sections/foxify-1727542401cYyKE.liquid` — Foxify main content
+- `sections/foxify-1731656061sekjB.liquid` — [Foxify] A/W 2024 BF 
+- `sections/foxify-1732000518i4f8P.liquid` — [Foxify] Warm Wishes
+- `sections/foxify-1732096642MOgwZ.liquid` — [Foxify] 2 Column L Text
+- `sections/foxify-1733278784r3kkJ.liquid` — [Foxify] Holiday 24 KV
+- `sections/foxify-1733306160fqiC4.liquid` — [Foxify] Holiday'24 LP 
+- `sections/foxify-1733990125z9qWN.liquid` — [Foxify] SS24 KV
+- `sections/foxify-17343338267Yfx7.liquid` — Foxify main content
+- `sections/foxify-1734584087dnaJG.liquid` — [Foxify] Goddess LP
+- `sections/foxify-1737000875xpFGC.liquid` — Foxify main content
+- `sections/foxify-1749437913qB7oq.liquid` — [Foxify] Butterfly Mark
+- `sections/foxify-footer.liquid` — Foxify footer
+- `sections/foxify-header.liquid` — Foxify header
+- `sections/foxify-preview.liquid`
+- `sections/foxify-product-card-section.liquid`
+- `sections/foxify-product-quickview-gen2.liquid`
+- `sections/foxify-product-quickview.liquid`
+- `sections/foxify-quickview-gen2.liquid`
+- `sections/foxify-storefront-data.liquid`
+- `sections/gallery.liquid` — Gallery
+- `sections/header.liquid` — Header
+- `sections/hero-banner.liquid` — Hero banner
+- `sections/image-banner.liquid` — Image banner
+- `sections/image-with-text-custom-meta.liquid` — cstm-image-with-text
+- `sections/image-with-text-overlay.liquid` — Image with text overlay
+- `sections/infographic.liquid` — Infographic
+- `sections/logo-carousel.liquid` — Logo carousel
+- `sections/main-404.liquid`
+- `sections/main-account.liquid`
+- `sections/main-activate_account.liquid`
+- `sections/main-addresses.liquid`
+- `sections/main-article.liquid` — Article pages
+- `sections/main-blog.liquid` — Blog pages
+- `sections/main-bloggle-article.liquid`
+- `sections/main-bloggle-blog.liquid`
+- `sections/main-cart.liquid` — Cart page
+- `sections/main-collection.liquid` — Collection pages
+- `sections/main-contact.liquid` — Contact page
+- `sections/main-gift-card.liquid` — Gift card
+- `sections/main-list-collections.liquid` — All collections
+- `sections/main-login.liquid` — Customer login
+- `sections/main-order.liquid`
+- `sections/main-page.liquid` — Page
+- `sections/main-password.liquid` — Password page
+- `sections/main-product.liquid` — Product pages
+- `sections/main-register.liquid` — Customer register
+- `sections/main-reset_password.liquid`
+- `sections/main-search.liquid` — Search results
+- `sections/map.liquid` — Map
+- `sections/media-with-text.liquid` — Media with text
+- `sections/multi-column.liquid` — Multi-column
+- `sections/newsletter.liquid` — Newsletter
+- `sections/numbered-columns.liquid` — Numbered columns
+- `sections/popup.liquid` — Popup
+- `sections/product-list.liquid` — Product list
+- `sections/product-mini-recommendations.liquid`
+- `sections/product-template-product-list.liquid` — Product list
+- `sections/promotion.liquid` — Promotion
+- `sections/quick-links.liquid` — Quick links
+- `sections/related-products.liquid` — Related products
+- `sections/rich-text.liquid` — Rich text
+- `sections/scrolling-banner.liquid` — Scrolling banner
+- `sections/scrolling-columns.liquid` — Scrolling columns
+- `sections/search-suggestions.liquid`
+- `sections/second-meta-section-custom.liquid` — custom-text-meta
+- `sections/size-guide-tabs.liquid` — Size Guide Tabs
+- `sections/slideshow.liquid` — Slideshow
+- `sections/spacer.liquid` — Spacer
+- `sections/store-availability.liquid`
+- `sections/testimonials.liquid` — Testimonials
+- `sections/text-banner.liquid` — Text banner
+- `sections/text-custom-section-product.liquid` — Custom Description
+- `sections/text-with-media.liquid` — Text with media
+- `sections/video.liquid` — Video
+
+## Snippets (112 Liquid files)
+
+- `accordion-helper-product-content.liquid`
+- `accordion-item.liquid`
+- `accordion.liquid`
+- `article-block-small.liquid`
+- `article-block.liquid`
+- `background-image.liquid`
+- `backorder.liquid`
+- `breadcrumb.liquid`
+- `cart-item.liquid`
+- `collection-block.liquid`
+- `custom-select.liquid`
+- `cwv-fix.liquid`
+- `faceted-filters.liquid`
+- `feather-printer.liquid`
+- `feature-heading-text.liquid`
+- `foxify-article-card.liquid`
+- `foxify-breadcrumbs.liquid`
+- `foxify-collection-card.liquid`
+- `foxify-color-swatch.liquid`
+- `foxify-facets.liquid`
+- `foxify-footer.liquid`
+- `foxify-head.liquid`
+- `foxify-image.liquid`
+- `foxify-localization-form.liquid`
+- `foxify-navigation.liquid`
+- `foxify-predictive-search.liquid`
+- `foxify-price.liquid`
+- `foxify-product-card-hook.liquid`
+- `foxify-product-card.liquid`
+- `foxify-variant-picker.liquid`
+- `free-shipping-bar.liquid`
+- `gift-card-recipient.liquid`
+- `head-tag.liquid`
+- `icon-3d-badge-full-color.liquid`
+- `icon-label.liquid`
+- `icon-location.liquid`
+- `icon-toggle-menu.liquid`
+- `icon-video-badge-full-color.liquid`
+- `icon.liquid`
+- `lazy-loading.liquid`
+- `line-item-properties.liquid`
+- `localization.liquid`
+- `main-nav-links.liquid`
+- `media.liquid`
+- `onboarding-collection-block.liquid`
+- `onboarding-product-block.liquid`
+- `pagination-control.liquid`
+- `popup-close.liquid`
+- `price-range.liquid`
+- `product-block.liquid`
+- `product-grid-promo.liquid`
+- `product-info-dropdowns.liquid`
+- `product-label-detail.liquid`
+- `product-label.liquid`
+- `product-mini-block.liquid`
+- `rapid-search-results-skeleton.liquid`
+- `rapid-search-results-template-v2.liquid`
+- `rapid-search-results-template.liquid`
+- `rapid-search-settings.liquid`
+- `rating-star-icon.liquid`
+- `rating.liquid`
+- `responsive-image.liquid`
+- `shipping-calculator.liquid`
+- `social-icons.liquid`
+- `social-meta-tags.liquid`
+- `social-sharing.liquid`
+- `store-availability.liquid`
+- `structured-data-article.liquid`
+- `structured-data-product.liquid`
+- `svg-bag.liquid`
+- `svg-basket.liquid`
+- `svg-box.liquid`
+- `svg-cart.liquid`
+- `svg-chevron-down-rd.liquid`
+- `svg-chevron-down.liquid`
+- `svg-chevron-left.liquid`
+- `svg-chevron-right.liquid`
+- `svg-facebook.liquid`
+- `svg-filter.liquid`
+- `svg-grid.liquid`
+- `svg-instagram.liquid`
+- `svg-linkedin.liquid`
+- `svg-map-marker.liquid`
+- `svg-menu.liquid`
+- `svg-minus.liquid`
+- `svg-pickup-available.liquid`
+- `svg-pickup-unavailable.liquid`
+- `svg-pickup-warning.liquid`
+- `svg-pinterest.liquid`
+- `svg-play.liquid`
+- `svg-plus.liquid`
+- `svg-rss.liquid`
+- `svg-search.liquid`
+- `svg-snapchat.liquid`
+- `svg-spotify.liquid`
+- `svg-star.liquid`
+- `svg-threads.liquid`
+- `svg-tiktok.liquid`
+- `svg-tumblr.liquid`
+- `svg-twitch.liquid`
+- `svg-twitter.liquid`
+- `svg-user.liquid`
+- `svg-vimeo.liquid`
+- `svg-wechat.liquid`
+- `svg-whatsapp.liquid`
+- `svg-x.liquid`
+- `svg-youtube.liquid`
+- `tapita-page-speed-status.liquid`
+- `tapita-page-speed.liquid`
+- `tapita-seo-schema.liquid`
+- `unit-price.liquid`
+- `variant-picker.liquid`
+
+## Templates (81 files)
+
+### Other templates (8)
+
+- `404.json`
+- `gift_card.liquid`
+- `index.foxify-backup.json`
+- `index.foxify-preview.json`
+- `index.json`
+- `list-collections.json`
+- `password.json`
+- `robots.txt.liquid`
+
+### Article templates (2)
+
+- `article.bloggle-custom.json`
+- `article.json`
+
+### Blog templates (2)
+
+- `blog.bloggle.json`
+- `blog.json`
+
+### Cart templates (1)
+
+- `cart.json`
+
+### Collection templates (15)
+
+- `collection.birthday.json`
+- `collection.black-friday-collection.json`
+- `collection.cord-bracelets.json`
+- `collection.foxify-preview.json`
+- `collection.goddess-collection.json`
+- `collection.heart-jewelry.json`
+- `collection.json`
+- `collection.lab-grown-diamond-jewelry.json`
+- `collection.mothers-day.json`
+- `collection.no-products.json`
+- `collection.outlab.json`
+- `collection.pink-jewelry.json`
+- `collection.solitaire-rings.json`
+- `collection.statement-jewelry.json`
+- `collection.zodiac-collection.json`
+
+### Customer account templates (7)
+
+- `customers/account.json`
+- `customers/activate_account.json`
+- `customers/addresses.json`
+- `customers/login.json`
+- `customers/order.json`
+- `customers/register.json`
+- `customers/reset_password.json`
+
+### Page templates (37)
+
+- `page.2024-holiday-gift-guide.json`
+- `page.2025-goddess.json`
+- `page.about.json`
+- `page.contact-corporate.json`
+- `page.contact.json`
+- `page.custom-size-guide.json`
+- `page.design-lab-clp.json`
+- `page.earring-won-t-close.json`
+- `page.faq.json`
+- `page.flatback-earrings.json`
+- `page.foxify-17343338267Yfx7.json`
+- `page.foxify-be-our-rock.json`
+- `page.foxify-instagram-influencer-unique-promotion-code.json`
+- `page.foxify-jewelry-care.json`
+- `page.foxify-lightbox-markets.json`
+- `page.foxify-member-perks.json`
+- `page.foxify-mothers-day-jewelry-gift-guide-global.json`
+- `page.foxify-mothers-day-jewelry-gift-guide.json`
+- `page.foxify-promotion-tandc.json`
+- `page.foxify-region-selector-1.json`
+- `page.foxify-size-guide.json`
+- `page.foxify-tfr-brand-guideline-design.json`
+- `page.foxify-tfr-brand-guideline-do-not-1.json`
+- `page.foxify-tfr-brand-guideline-get-started.json`
+- `page.foxify-tfr-brand-guideline-resources.json`
+- `page.foxify-the-future-rocks-affiliates-program-1.json`
+- `page.foxify-the-future-rocks-k11-musea.json`
+- `page.foxify-the-lab-grown-store-permanent-jewelry.json`
+- `page.foxify-the-ring-ii.json`
+- `page.jewelry-care-custom.json`
+- `page.jewelry-care.json`
+- `page.json`
+- `page.news.json`
+- `page.pet-collection.json`
+- `page.promotions-t-c.json`
+- `page.rapid-search-results-page.liquid`
+- `page.sitemap.json`
+
+### Product templates (7)
+
+- `product.context.japan.json`
+- `product.final-sale.json`
+- `product.flatback.json`
+- `product.gwp.json`
+- `product.json`
+- `product.nova-preorder.json`
+- `product.pet-bowl.json`
+
+### Search templates (2)
+
+- `search.data.liquid`
+- `search.json`
+
+## Layouts (4)
+
+- `layout/gift_card.liquid`
+- `layout/password.liquid`
+- `layout/theme.foxify.liquid`
+- `layout/theme.liquid`
+
+## Assets (123 total)
+
+- JavaScript files: 29
+- CSS/CSS Liquid files: 81
+- Other assets include fonts, images, SVGs and JSON data.
+
+### JavaScript
+
+- `assets/custom.js`
+- `assets/foxify-collapsible.gen2.js`
+- `assets/foxify-collapsible.js`
+- `assets/foxify-collection-tabs.gen2.js`
+- `assets/foxify-collection-tabs.js`
+- `assets/foxify-collections-showcase.gen2.js`
+- `assets/foxify-facets.gen2.js`
+- `assets/foxify-facets.js`
+- `assets/foxify-header.js`
+- `assets/foxify-localization-form.js`
+- `assets/foxify-media-gallery.gen2.js`
+- `assets/foxify-media-gallery.js`
+- `assets/foxify-mobile-nav.js`
+- `assets/foxify-parallax-element.js`
+- `assets/foxify-predictive-search.gen2.js`
+- `assets/foxify-product-recommendations.js`
+- `assets/foxify-recently-viewed-products.js`
+- `assets/foxify-recently-viewed.gen2.js`
+- `assets/foxify-related-products.gen2.js`
+- `assets/foxify-sticky-atc.gen2.js`
+- `assets/foxify-sticky-atc.js`
+- `assets/foxify-tabs-component.gen2.js`
+- `assets/foxify-tabs-component.js`
+- `assets/foxify-variant-picker.gen2.js`
+- `assets/foxify-variant-picker.js`
+- `assets/shipping-calculator.v1.0.min.js`
+- `assets/store-info.v1.0.0.js`
+- `assets/theme.js`
+- `assets/vendor.min.js`
+
+### Stylesheets
+
+- `assets/custom.css`
+- `assets/foxify-1707113659YnWk3.css`
+- `assets/foxify-17096112925iF0r.css`
+- `assets/foxify-170986201903bu8.css`
+- `assets/foxify-1711089221vK6Ws.css`
+- `assets/foxify-1711428472L2wdg.css`
+- `assets/foxify-1712289545znCoa.css`
+- `assets/foxify-1713238407fEc8v.css`
+- `assets/foxify-17134070483LauH.css`
+- `assets/foxify-1713495244hzpDT.css`
+- `assets/foxify-17141141850VjOk.css`
+- `assets/foxify-1714706467FBrPj.css`
+- `assets/foxify-1714720967naHvT.css`
+- `assets/foxify-17149723267rUbI.css`
+- `assets/foxify-1717045922UYntJ.css`
+- `assets/foxify-1717650158jlnDm.css`
+- `assets/foxify-1721189783cxZVD.css`
+- `assets/foxify-1721368821jfI5L.css`
+- `assets/foxify-1721369026WT8NR.css`
+- `assets/foxify-1721380064kTU5m.css`
+- `assets/foxify-1721380459eLXgz.css`
+- `assets/foxify-1721625979d56EC.css`
+- `assets/foxify-1722482510WV1dG.css`
+- `assets/foxify-1723525968EHW5b.css`
+- `assets/foxify-1723528481rKp62.css`
+- `assets/foxify-1723606216m9KMp.css`
+- `assets/foxify-1723699073N67SX.css`
+- `assets/foxify-17254167701I7v4.css`
+- `assets/foxify-17255232831V4Ua.css`
+- `assets/foxify-1727040525tfavj.css`
+- `assets/foxify-1727542401cYyKE.css`
+- `assets/foxify-1731656061sekjB.css`
+- `assets/foxify-1732000518i4f8P.css`
+- `assets/foxify-1732096642MOgwZ.css`
+- `assets/foxify-1733278784r3kkJ.css`
+- `assets/foxify-1733306160fqiC4.css`
+- `assets/foxify-1733990125z9qWN.css`
+- `assets/foxify-17343338267Yfx7.css`
+- `assets/foxify-1734584087dnaJG.css`
+- `assets/foxify-1749437913qB7oq.css`
+- `assets/foxify-collapsible-tabs.css`
+- `assets/foxify-collection-tabs.css`
+- `assets/foxify-component-article-card.css`
+- `assets/foxify-component-collection-card.css`
+- `assets/foxify-component-drawer.css`
+- `assets/foxify-component-facets.css`
+- `assets/foxify-component-maps.css`
+- `assets/foxify-component-pagination.css`
+- `assets/foxify-component-product-card.css`
+- `assets/foxify-component-product-review.css`
+- `assets/foxify-component-tabs.css`
+- `assets/foxify-contact-form.css`
+- `assets/foxify-countdown-timer.css`
+- `assets/foxify-favorite-products.css`
+- `assets/foxify-footer.css`
+- `assets/foxify-header.css`
+- `assets/foxify-hero.css`
+- `assets/foxify-image-card.css`
+- `assets/foxify-image-comparison.css`
+- `assets/foxify-localization-form.css`
+- `assets/foxify-lookbook.css`
+- `assets/foxify-loox-review.css`
+- `assets/foxify-main-collection.css`
+- `assets/foxify-modal-component.css`
+- `assets/foxify-multicolumn.css`
+- `assets/foxify-newsletter.css`
+- `assets/foxify-press.css`
+- `assets/foxify-product.css`
+- `assets/foxify-product.gen2.css`
+- `assets/foxify-scrolling-promotion.css`
+- `assets/foxify-section-footer.css`
+- `assets/foxify-section-header.css`
+- `assets/foxify-slideshow.css`
+- `assets/foxify-sticky-atc.css`
+- `assets/foxify-swiper.css`
+- `assets/foxify-testimonials.css`
+- `assets/password.css`
+- `assets/redesign.css`
+- `assets/styles.css`
+- `assets/swatches.css`
+- `assets/swatches.css.liquid`
+
+## Configuration (3)
+
+- `config/markets.json`
+- `config/settings_data.json`
+- `config/settings_schema.json`
+
+## Locales (11)
+
+- `locales/da.json`
+- `locales/de.json`
+- `locales/en.default.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/it.json`
+- `locales/ja.json`
+- `locales/ko.json`
+- `locales/nl.json`
+- `locales/pt-BR.json`
+- `locales/pt-PT.json`
+
+
+---
+
+## Development and Release Guide
+
+## Prerequisites
+
+- Access to the target Shopify store with permission to develop themes.
+- Node.js version supported by the installed Shopify CLI.
+- Shopify CLI installed and authenticated.
+- Git installed and access to the approved repository.
+
+## Preview locally
+
+```bash
+shopify auth login
+shopify theme dev --store your-store.myshopify.com
+```
+
+Use the preview URL generated by Shopify CLI. Work against a development/unpublished theme; do not experiment directly on the published theme.
+
+## Validate before pushing
+
+```bash
+shopify theme check
+```
+
+Review Liquid warnings, JSON syntax, missing assets, invalid schema settings and deprecated patterns. Run a manual QA pass for desktop/mobile and all critical purchase journeys.
+
+## Push to an unpublished theme
+
+```bash
+shopify theme push --unpublished --store your-store.myshopify.com
+```
+
+Confirm the target store and theme before accepting the upload. Publish only after stakeholder approval.
+
+## Git setup
+
+```bash
+git init
+git add .
+git commit -m "Initial Shopify theme source and documentation"
+git branch -M main
+git remote add origin <YOUR_GITHUB_REPOSITORY_URL>
+git push -u origin main
+```
+
+Replace the placeholder with the actual repository URL. Keep the repository private unless the store owner has approved public access.
+
+## Pull request checklist
+
+- [ ] Change is limited to the intended theme files.
+- [ ] No access tokens, passwords, private keys or customer data are committed.
+- [ ] `config/settings_data.json` has been reviewed for store-specific/private values.
+- [ ] Theme Check has been run and relevant warnings reviewed.
+- [ ] Desktop and mobile layouts are checked.
+- [ ] Product variant selection and add-to-cart are tested.
+- [ ] Collection filters, sorting and pagination are tested.
+- [ ] Cart drawer/page and checkout handoff are tested.
+- [ ] Header, footer, forms, localization and key campaign pages are tested.
+- [ ] Required app embeds, metafields, menus and external integrations are documented.
+- [ ] Stakeholder approval is recorded before publishing.
+
+## Rollback
+
+Keep the previously published theme available in Shopify Admin. If a release causes an issue, republish the previous approved theme and investigate the change in a separate branch. Git history is the source history; Shopify theme versions are the deployment rollback path.
